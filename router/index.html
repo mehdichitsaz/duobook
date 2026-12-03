@@ -63,6 +63,15 @@
         <p>Go to <code>router.asus.com</code> → WAN → Internet Connection → <strong>Enable UPnP: Yes</strong> → Apply.</p></details>
       <details><summary>Linksys</summary>
         <p>Go to <code>myrouter.local</code> (or the Linksys app) → Connectivity → Administration → <strong>UPnP</strong>.</p></details>
+      <details id="unifi"><summary>Ubiquiti UniFi (Dream Machine, Dream Router, Cloud Gateway)</summary>
+        <p>For the UniFi Dream Machine Pro, Dream Machine, Dream Router, Cloud Gateway and other UniFi gateways. Open <strong>UniFi Network</strong> (in the UniFi app, at <code>unifi.ui.com</code>, or at your gateway’s address in a browser) → Settings → <strong>Internet</strong> → turn on <strong>UPnP</strong> → <strong>Apply Changes</strong>.</p>
+        <p>Ubiquiti suggests keeping UPnP off unless you need it. To leave it off, forward the port yourself in UniFi Network instead:</p>
+        <ol>
+          <li>Client Devices → your Mac → Settings → turn on <strong>Fixed IP Address</strong>, so your Mac keeps the same address. (On a Mac using Wi-Fi, first set its <a href="#port-forward">Private Wi-Fi address</a> to Fixed.)</li>
+          <li>Settings → Policy Engine → <strong>Port Forwarding</strong> (UniFi Network 9.3: Settings → Policy Table → Create New Policy → Port Forwarding). Name it DuoBook, choose your WAN, From: any, port <strong>7701</strong>, Forward IP Address: your Mac’s address, Forward Port <strong>7701</strong>, Protocol <strong>TCP</strong>.</li>
+          <li>On your iPhone, type your home’s internet address in DuoBook’s <strong>Direct address</strong>, as in step 3 of <a href="#port-forward">Forward the port yourself</a>. Turn UPnP off first if you had it on: a port UPnP already uses can’t be forwarded again.</li>
+        </ol>
+        <p>Either way, your UniFi gateway needs its own public address. If its internet (WAN) address starts with 192.168, 10, 172.16 to 172.31 or 100.64 to 100.127, it sits behind your provider’s box or a shared address: see <a href="#two-routers">two routers</a> or <a href="#cgnat">shared address</a>.</p></details>
       <details><summary>FRITZ!Box</summary>
         <p>Go to <code>fritz.box</code> → Internet → Permit Access → Port Sharing → edit your Mac → turn on <strong>Permit independent port sharing for this device</strong>.</p></details>
       <details><summary>Xfinity, Rogers Ignite, Vidéotron Helix, Shaw</summary>
