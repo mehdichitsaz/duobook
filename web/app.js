@@ -1,0 +1,486 @@
+// DuoBook on the web: pair this browser with a Mac (a code from DuoBook Host), keep the Macs it
+// knows, and show one: its screen, with keyboard, mouse and touch.
+
+import { DuoConnection, MessageType, Input, ScrollPhase, MouseButton, readVideoFrame, avcConfig, macKeyCodes,
+         describeFailure, b64, unb64, dc } from "./duobook.js";
+
+const params = new URLSearchParams(location.search);
+// DuoBook's relay, through its TLS front (Caddy, port 443). ?relay= points somewhere else, for tests.
+const RELAY_URL = params.get("relay") || "wss://relay.getduobook.com/ws";
+const STORE_KEY = "duobook.web.v1";
+const $ = (id) => document.getElementById(id);
+
+// MARK: What this browser remembers (only here, in this browser's storage)
+
+function load() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORE_KEY));
+    if (saved && saved.deviceID) return saved;
+  } catch { /* nothing saved yet */ }
+  return { deviceID: "web-" + dc.hex(dc.randomBytes(16)), name: guessName(), macs: [] };
+}
+const store = load();
+const save = () => localStorage.setItem(STORE_KEY, JSON.stringify(store));
+
+function guessName() {
+  const ua = navigator.userAgent;
+  if (/Tesla/i.test(ua)) return "Tesla";
+  const browser = /Edg\//.test(ua) ? "Edge" : /Firefox\//.test(ua) ? "Firefox" : /Chrome\//.test(ua) ? "Chrome" : /Safari\//.test(ua) ? "Safari" : "Browser";
+  const system = /Windows/.test(ua) ? "Windows" : /CrOS/.test(ua) ? "Chromebook" : /Android/.test(ua) ? "Android"
+    : /iPhone|iPad/.test(ua) ? "iPad" : /Mac OS X/.test(ua) ? "Mac" : /Linux/.test(ua) ? "Linux" : "";
+  return system ? `${browser} on ${system}` : browser;
+}
+
+// MARK: Screens
+
+function show(screen) {
+  for (const el of document.querySelectorAll("main[data-screen]")) el.hidden = el.dataset.screen !== screen;
+  document.body.dataset.screen = screen;
+}
+
+function home(message) {
+  disconnectQuietly();
+  $("home-message").textContent = message || "";
+  $("home-message").hidden = !message;
+  const list = $("mac-list");
+  list.replaceChildren();
+  for (const mac of store.macs) {
+    const row = document.createElement("li");
+    row.className = "mac-row";
+    const name = document.createElement("button");
+    name.className = "mac-connect";
+    name.innerHTML = `<span class="mac-icon" aria-hidden="true"></span><span></span>`;
+    name.lastChild.textContent = mac.hostName;
+    name.onclick = () => connect(mac);
+    const remove = document.createElement("button");
+    remove.className = "mac-remove";
+    remove.textContent = "Remove";
+    remove.onclick = () => {
+      if (!confirm(`Remove “${mac.hostName}” from this browser? To use it here again, pair again with a code from DuoBook Host.`)) return;
+      store.macs = store.macs.filter((m) => m.hostID !== mac.hostID);
+      save(); home();
+    };
+    row.append(name, remove);
+    list.append(row);
+  }
+  $("macs-section").hidden = store.macs.length === 0;
+  $("pair-title").textContent = store.macs.length ? "Add a Mac" : "Use your Mac in this browser";
+  $("browser-name").value = store.name;
+  show("home");
+}
+
+// MARK: Pairing
+
+let pairing = null;
+
+function startPairing(event) {
+  event.preventDefault();
+  const code = $("pair-code").value.replace(/\D/g, "");
+  if (code.length !== 8) {
+    $("pair-error").textContent = "The code has 8 digits. It’s in DuoBook Host on your Mac: Use in a Browser.";
+    return;
+  }
+  store.name = $("browser-name").value.trim().slice(0, 60) || guessName();
+  save();
+  $("pair-error").textContent = "";
+  $("pair-compare").textContent = "…";
+  $("pair-status").textContent = "Finding your Mac…";
+  show("pairing");
+  pairing = new DuoConnection({ relayURL: RELAY_URL, room: dc.pairingRoom(code), mode: "pair",
+                                deviceID: store.deviceID, deviceName: store.name, psk: null });
+  pairing.onCode = (sas) => {
+    $("pair-compare").textContent = `${sas.slice(0, 3)} ${sas.slice(3)}`;
+    $("pair-status").textContent = "Your Mac shows a code too. If it’s the same, click Pair on the Mac.";
+  };
+  pairing.onMessage = (type, payload) => {
+    if (type !== MessageType.pairingResult) return;
+    const result = JSON.parse(new TextDecoder().decode(payload));
+    const done = pairing;
+    pairing = null;
+    done.close();
+    if (!result.accepted) return home(result.reason || "Pairing was declined on the Mac.");
+    const mac = { hostID: result.hostID, hostName: result.hostName, secret: result.secret };
+    store.macs = [mac, ...store.macs.filter((m) => m.hostID !== mac.hostID)];
+    save();
+    $("pair-code").value = "";
+    connect(mac);
+  };
+  pairing.onClose = (reason) => {
+    if (!pairing) return;
+    pairing = null;
+    home(reason === "offline"
+      ? "No Mac is showing that code. Check the code in DuoBook Host (Use in a Browser), and that it hasn’t run out."
+      : describeFailure(reason));
+  };
+  pairing.start();
+}
+
+// MARK: A session
+
+let session = null;
+
+function disconnectQuietly() {
+  if (pairing) { const p = pairing; pairing = null; p.close(); }
+  if (session) { const s = session; session = null; s.end(); }
+}
+
+function connect(mac) {
+  disconnectQuietly();
+  if (!("VideoDecoder" in window)) {
+    return home("This browser can’t show your Mac’s screen: it doesn’t have WebCodecs video. Try a recent Chrome, Edge or Safari.");
+  }
+  $("session-title").textContent = mac.hostName;
+  $("session-status").textContent = `Connecting to ${mac.hostName}…`;
+  $("session-status").hidden = false;
+  show("session");
+  session = new Session(mac);
+}
+
+class Session {
+  constructor(mac) {
+    this.mac = mac;
+    this.canvas = $("screen");
+    this.context = this.canvas.getContext("2d");
+    this.decoder = null;
+    this.waitingForKeyframe = true;
+    this.lastKeyframeAsk = 0;
+    this.conn = new DuoConnection({ relayURL: RELAY_URL, room: dc.roomID(mac.hostID), mode: "session",
+                                    deviceID: store.deviceID, deviceName: store.name, psk: unb64(mac.secret) });
+    this.conn.onOpen = () => this.opened();
+    this.conn.onMessage = (type, payload) => this.message(type, payload);
+    this.conn.onClose = (reason) => this.closed(reason);
+    this.conn.start();
+    this.input = new InputHandler(this);
+  }
+
+  clientInfo() {
+    const box = this.canvas.parentElement.getBoundingClientRect();
+    const scale = Math.min(window.devicePixelRatio || 1, 2);
+    return { deviceName: store.name, viewportWidth: Math.round(box.width * scale), viewportHeight: Math.round(box.height * scale),
+             path: "relay", quality: "auto", audio: false, clipboard: false, appVersion: "web-1.0",
+             frameRate: "fps60", maxFPS: 60, localPointer: false };
+  }
+
+  opened() {
+    this.conn.sendJSON(MessageType.clientHello, this.clientInfo());
+    this.pinger = setInterval(() => this.conn.send(MessageType.ping, new Uint8Array(8)), 2000);
+    this.resizeObserver = new ResizeObserver(() => {
+      clearTimeout(this.resizeTimer);
+      this.resizeTimer = setTimeout(() => this.conn.sendJSON(MessageType.settings, this.clientInfo()), 400);
+    });
+    this.resizeObserver.observe(this.canvas.parentElement);
+  }
+
+  message(type, payload) {
+    switch (type) {
+      case MessageType.hostInfo: {
+        const info = JSON.parse(new TextDecoder().decode(payload));
+        $("session-title").textContent = info.hostName;
+        if (info.locked) this.notice("Your Mac is locked. Type its password here to unlock it.");
+        else if (info.screenRecordingGranted === false) this.notice("DuoBook Host needs Screen Recording on your Mac before its screen can show here.");
+        break;
+      }
+      case MessageType.videoFrame: this.video(readVideoFrame(payload)); break;
+      case MessageType.macNotice: {
+        const notice = JSON.parse(new TextDecoder().decode(payload));
+        if (notice.prompt) this.notice("macOS is asking something on your Mac’s own screen that only a click there can answer.");
+        else if (notice.waking) this.notice("Your Mac is waking up…");
+        else this.notice(null);
+        break;
+      }
+      case MessageType.bye: {
+        try { this.byeReason = JSON.parse(new TextDecoder().decode(payload)).reason; } catch { /* no reason */ }
+        break;
+      }
+      default: break;
+    }
+  }
+
+  notice(text) {
+    $("session-status").textContent = text || "";
+    $("session-status").hidden = !text;
+  }
+
+  video(frame) {
+    if (frame.isKeyframe && frame.sets.length) {
+      const config = avcConfig(frame.sets);
+      const key = config && config.codec + b64(config.description);
+      if (config && key !== this.configKey) {
+        this.configKey = key;
+        this.decoder?.close();
+        this.decoder = new VideoDecoder({ output: (f) => this.draw(f), error: () => this.decoderFailed() });
+        this.decoder.configure({ codec: config.codec, description: config.description, optimizeForLatency: true });
+      }
+      this.waitingForKeyframe = false;
+    }
+    if (!this.decoder || this.waitingForKeyframe || this.decoder.state !== "configured") return this.askForKeyframe();
+    // Falling behind (a slow car computer): skip to the next keyframe rather than lag further.
+    if (this.decoder.decodeQueueSize > 6 && !frame.isKeyframe) { this.waitingForKeyframe = true; return this.askForKeyframe(); }
+    try {
+      this.decoder.decode(new EncodedVideoChunk({ type: frame.isKeyframe ? "key" : "delta", timestamp: frame.timestamp, data: frame.payload }));
+    } catch {
+      this.decoderFailed();
+    }
+  }
+
+  draw(videoFrame) {
+    const w = videoFrame.displayWidth, h = videoFrame.displayHeight;
+    if (this.canvas.width !== w || this.canvas.height !== h) { this.canvas.width = w; this.canvas.height = h; }
+    this.context.drawImage(videoFrame, 0, 0, w, h);
+    videoFrame.close();
+    if (!this.shown) {
+      this.shown = true;
+      if ($("session-status").textContent.startsWith("Connecting")) this.notice(null);
+    }
+  }
+
+  decoderFailed() {
+    this.configKey = null;
+    try { this.decoder?.close(); } catch { /* closed already */ }
+    this.decoder = null;
+    this.waitingForKeyframe = true;
+    this.askForKeyframe();
+  }
+
+  askForKeyframe() {
+    const now = performance.now();
+    if (now - this.lastKeyframeAsk < 500) return;
+    this.lastKeyframeAsk = now;
+    this.conn.send(MessageType.requestKeyframe);
+  }
+
+  /** Where the Mac's picture is inside the canvas box (it keeps its shape). */
+  pictureRect() {
+    const box = this.canvas.getBoundingClientRect();
+    const w = this.canvas.width || 16, h = this.canvas.height || 10;
+    const scale = Math.min(box.width / w, box.height / h);
+    const pw = w * scale, ph = h * scale;
+    return { left: box.left + (box.width - pw) / 2, top: box.top + (box.height - ph) / 2, width: pw, height: ph };
+  }
+
+  send(bytes) { this.conn.send(MessageType.input, bytes); }
+
+  end() {
+    this.ended = true;
+    this.input.stop();
+    this.send(Input.releaseAll());
+    this.conn.close();
+    this.cleanup();
+  }
+
+  cleanup() {
+    clearInterval(this.pinger);
+    this.resizeObserver?.disconnect();
+    try { this.decoder?.close(); } catch { /* closed already */ }
+    this.context.clearRect(0, 0, this.canvas.width, this.canvas.height);
+  }
+
+  closed(reason) {
+    this.input.stop();
+    this.cleanup();
+    if (this.ended || session !== this) return;
+    session = null;
+    if (this.byeReason && this.byeReason !== "bye") return home(`${this.mac.hostName}: ${this.byeReason}`);
+    if (reason === "rejected") return home(describeFailure("rejected"));
+    home(this.shown ? `The connection to ${this.mac.hostName} ended.` : describeFailure(reason));
+  }
+}
+
+// MARK: Keyboard, mouse and touch
+
+class InputHandler {
+  constructor(session) {
+    this.session = session;
+    this.surface = $("surface");
+    this.keyboard = $("keyboard-input");
+    this.down = new Set();
+    this.touches = new Map();
+    this.listeners = [];
+    const on = (target, type, fn, options) => { target.addEventListener(type, fn, options); this.listeners.push([target, type, fn, options]); };
+    on(window, "keydown", (e) => this.key(e, true));
+    on(window, "keyup", (e) => this.key(e, false));
+    on(window, "blur", () => this.releaseAll());
+    on(document, "visibilitychange", () => { if (document.hidden) this.releaseAll(); });
+    on(this.surface, "pointerdown", (e) => this.pointer(e, "down"));
+    on(this.surface, "pointermove", (e) => this.pointer(e, "move"));
+    on(this.surface, "pointerup", (e) => this.pointer(e, "up"));
+    on(this.surface, "pointercancel", (e) => this.pointer(e, "cancel"));
+    on(this.surface, "contextmenu", (e) => e.preventDefault());
+    on(this.surface, "wheel", (e) => this.wheel(e), { passive: false });
+    on(this.keyboard, "input", (e) => this.typed(e));
+  }
+
+  stop() {
+    for (const [target, type, fn, options] of this.listeners) target.removeEventListener(type, fn, options);
+    this.listeners = [];
+  }
+
+  send(bytes) { this.session.send(bytes); }
+
+  releaseAll() {
+    this.down.clear();
+    this.send(Input.releaseAll());
+  }
+
+  normalized(e) {
+    const r = this.session.pictureRect();
+    if (!(r.width > 0 && r.height > 0)) return { x: 0.5, y: 0.5 };
+    return { x: Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), y: Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)) };
+  }
+
+  key(e, down) {
+    if (document.body.dataset.screen !== "session") return;
+    if (e.target === $("browser-name")) return;
+    const code = macKeyCodes[e.code];
+    // On-screen keyboards (a car's, a tablet's) often don't say which key: their text comes
+    // through the hidden field's input event instead.
+    if (code === undefined || e.isComposing) return;
+    e.preventDefault();
+    if (down && e.repeat && this.down.has(code)) { this.send(Input.key(code, true)); return; }
+    if (down) this.down.add(code); else this.down.delete(code);
+    this.send(Input.key(code, down));
+  }
+
+  typed(e) {
+    const field = this.keyboard;
+    if (e.inputType === "deleteContentBackward") this.tap(macKeyCodes.Backspace);
+    else if (e.inputType === "insertLineBreak") this.tap(macKeyCodes.Enter);
+    else if (e.data) this.send(Input.text(e.data));
+    field.value = "";
+  }
+
+  tap(code) { this.send(Input.key(code, true)); this.send(Input.key(code, false)); }
+
+  wheel(e) {
+    e.preventDefault();
+    const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1;
+    // Like the Mac's: content follows the fingers (a browser's deltas point the other way).
+    this.send(Input.scroll(-e.deltaX * unit, -e.deltaY * unit, ScrollPhase.none));
+  }
+
+  pointer(e, phase) {
+    if (e.pointerType === "touch") return this.touch(e, phase);
+    const p = this.normalized(e);
+    if (phase === "down") this.surface.setPointerCapture(e.pointerId);
+    this.queueMove(p);
+    if (phase === "down" || phase === "up") {
+      this.flushMove();
+      const button = e.button === 2 ? MouseButton.right : e.button === 1 ? MouseButton.middle : MouseButton.left;
+      this.send(Input.button(button, phase === "down"));
+    }
+    if (phase === "down") e.preventDefault();
+  }
+
+  // Mouse moves go once a frame, the latest one.
+  queueMove(p) {
+    this.pendingMove = p;
+    if (!this.moveScheduled) {
+      this.moveScheduled = true;
+      requestAnimationFrame(() => this.flushMove());
+    }
+  }
+
+  flushMove() {
+    this.moveScheduled = false;
+    if (!this.pendingMove) return;
+    this.send(Input.moveTo(this.pendingMove.x, this.pendingMove.y));
+    this.pendingMove = null;
+  }
+
+  // Touch: tap to click where you tap, drag to drag, hold for a right-click, two fingers to scroll.
+  touch(e, phase) {
+    e.preventDefault();
+    const now = performance.now();
+    if (phase === "down") {
+      this.surface.setPointerCapture(e.pointerId);
+      this.touches.set(e.pointerId, { x: e.clientX, y: e.clientY, startX: e.clientX, startY: e.clientY, at: now });
+      if (this.touches.size === 1) {
+        this.gesture = { kind: "pending", start: now };
+        clearTimeout(this.holdTimer);
+        this.holdTimer = setTimeout(() => {
+          if (this.gesture?.kind !== "pending") return;
+          this.gesture.kind = "held";
+          const t = [...this.touches.values()][0];
+          this.send(Input.moveTo(...Object.values(this.normalized({ clientX: t.x, clientY: t.y }))));
+          this.send(Input.button(MouseButton.right, true));
+          this.send(Input.button(MouseButton.right, false));
+        }, 550);
+      } else if (this.touches.size === 2) {
+        clearTimeout(this.holdTimer);
+        if (this.gesture?.kind === "drag") this.send(Input.button(MouseButton.left, false));
+        this.gesture = { kind: "scroll", center: this.center() };
+        this.send(Input.scroll(0, 0, ScrollPhase.began));
+      }
+      return;
+    }
+    const t = this.touches.get(e.pointerId);
+    if (!t) return;
+    if (phase === "move") {
+      t.x = e.clientX; t.y = e.clientY;
+      if (this.gesture?.kind === "scroll" && this.touches.size >= 2) {
+        const c = this.center();
+        this.send(Input.scroll(c.x - this.gesture.center.x, c.y - this.gesture.center.y, ScrollPhase.changed));
+        this.gesture.center = c;
+      } else if (this.gesture?.kind === "pending" && Math.hypot(t.x - t.startX, t.y - t.startY) > 10) {
+        clearTimeout(this.holdTimer);
+        this.gesture.kind = "drag";
+        const start = this.normalized({ clientX: t.startX, clientY: t.startY });
+        this.send(Input.moveTo(start.x, start.y));
+        this.send(Input.button(MouseButton.left, true));
+        this.queueMove(this.normalized(e));
+      } else if (this.gesture?.kind === "drag") {
+        this.queueMove(this.normalized(e));
+      }
+      return;
+    }
+    // Up or cancelled.
+    this.touches.delete(e.pointerId);
+    clearTimeout(this.holdTimer);
+    const g = this.gesture;
+    if (g?.kind === "scroll") {
+      if (this.touches.size < 2) { this.send(Input.scroll(0, 0, ScrollPhase.ended)); this.gesture = { kind: "done" }; }
+    } else if (g?.kind === "drag") {
+      this.flushMove();
+      this.send(Input.button(MouseButton.left, false));
+      this.gesture = { kind: "done" };
+    } else if (g?.kind === "pending" && phase === "up") {
+      const p = this.normalized(e);
+      this.send(Input.moveTo(p.x, p.y));
+      this.send(Input.button(MouseButton.left, true));
+      this.send(Input.button(MouseButton.left, false));
+      this.gesture = { kind: "done" };
+    }
+    if (this.touches.size === 0) this.gesture = null;
+  }
+
+  center() {
+    const all = [...this.touches.values()];
+    return { x: all.reduce((s, t) => s + t.x, 0) / all.length, y: all.reduce((s, t) => s + t.y, 0) / all.length };
+  }
+}
+
+// MARK: Toolbar
+
+$("pair-form").addEventListener("submit", startPairing);
+$("pair-code").addEventListener("input", (e) => {
+  const digits = e.target.value.replace(/\D/g, "").slice(0, 8);
+  e.target.value = digits.length > 4 ? `${digits.slice(0, 4)} ${digits.slice(4)}` : digits;
+});
+$("browser-name").addEventListener("change", (e) => { store.name = e.target.value.trim().slice(0, 60) || guessName(); save(); });
+$("pair-cancel").addEventListener("click", () => home());
+$("disconnect").addEventListener("click", () => home());
+$("show-keyboard").addEventListener("click", () => { const k = $("keyboard-input"); k.value = ""; k.focus(); });
+$("full-screen").addEventListener("click", () => {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen?.().catch(() => {});
+});
+for (const [id, keys] of [["key-esc", ["Escape"]], ["key-tab", ["Tab"]], ["key-cmd-space", ["MetaLeft", "Space"]], ["key-cmd-tab", ["MetaLeft", "Tab"]]]) {
+  $(id).addEventListener("click", () => {
+    if (!session) return;
+    const codes = keys.map((k) => macKeyCodes[k]);
+    for (const c of codes) session.send(Input.key(c, true));
+    for (const c of codes.reverse()) session.send(Input.key(c, false));
+  });
+}
+
+home();
