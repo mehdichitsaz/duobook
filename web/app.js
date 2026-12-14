@@ -133,6 +133,7 @@ function connect(mac) {
   $("session-status").textContent = `Connecting to ${mac.hostName}…`;
   $("session-status").hidden = false;
   show("session");
+  sound.unlock();
   session = new Session(mac);
 }
 
@@ -157,8 +158,8 @@ class Session {
     const box = this.canvas.parentElement.getBoundingClientRect();
     const scale = Math.min(window.devicePixelRatio || 1, 2);
     return { deviceName: store.name, viewportWidth: Math.round(box.width * scale), viewportHeight: Math.round(box.height * scale),
-             path: "relay", quality: "auto", audio: false, clipboard: false, appVersion: "web-1.0",
-             frameRate: "fps60", maxFPS: 60, localPointer: false };
+             path: "relay", quality: "auto", audio: sound.wanted(), clipboard: false, appVersion: "web-1.0",
+             frameRate: "fps60", maxFPS: 60, localPointer: false, audioCodecs: ["opus"] };
   }
 
   opened() {
@@ -181,6 +182,8 @@ class Session {
         break;
       }
       case MessageType.videoFrame: this.video(readVideoFrame(payload)); break;
+      case MessageType.audioConfig: sound.configure(JSON.parse(new TextDecoder().decode(payload))); break;
+      case MessageType.audioPacket: sound.packet(payload); break;
       case MessageType.macNotice: {
         const notice = JSON.parse(new TextDecoder().decode(payload));
         if (notice.prompt) this.notice("macOS is asking something on your Mac’s own screen that only a click there can answer.");
@@ -270,6 +273,7 @@ class Session {
 
   cleanup() {
     clearInterval(this.pinger);
+    sound.stop();
     this.resizeObserver?.disconnect();
     try { this.decoder?.close(); } catch { /* closed already */ }
     this.context.clearRect(0, 0, this.canvas.width, this.canvas.height);
@@ -459,6 +463,120 @@ class InputHandler {
   }
 }
 
+// MARK: Sound
+
+/**
+ * Plays the Mac's sound. DuoBook Host sends Opus to browsers (they ask for it in `audioCodecs`):
+ * each packet is a u64 send time, then one Opus packet of 20 ms. WebCodecs decodes it and Web Audio
+ * plays it through a small jitter buffer: after running dry it saves up `startLatency` before
+ * playing again, and when it is more than `maxLatency` behind it drops packets until it catches up,
+ * so the sound stays close to the picture over the relay's uneven arrival.
+ */
+class SoundPlayer {
+  constructor() {
+    this.startLatency = 0.08;
+    this.maxLatency = 0.3;
+    this.supported = false;
+    this.ready = ("AudioDecoder" in window) && ("AudioContext" in window || "webkitAudioContext" in window)
+      ? AudioDecoder.isConfigSupported({ codec: "opus", sampleRate: 48000, numberOfChannels: 2 })
+          .then((r) => { this.supported = !!r.supported; }).catch(() => {})
+      : Promise.resolve();
+    this.ready.then(() => this.updateButton());
+  }
+
+  /** Sound is on unless turned off here (remembered in this browser), and the browser can play it. */
+  wanted() { return this.supported && store.sound !== false; }
+
+  /** Makes or wakes the AudioContext; browsers allow that only during a click or a key. */
+  unlock() {
+    if (!this.wanted()) return;
+    if (!this.ctx) {
+      const Context = window.AudioContext || window.webkitAudioContext;
+      try { this.ctx = new Context({ sampleRate: 48000, latencyHint: "interactive" }); } catch { this.ctx = new Context(); }
+      this.gain = this.ctx.createGain();
+      this.gain.connect(this.ctx.destination);
+    }
+    if (this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
+  }
+
+  configure(config) {
+    this.closeDecoder();
+    if (config.codec !== "opus" || !this.supported) return;
+    this.channels = config.channels;
+    this.decoder = new AudioDecoder({ output: (data) => this.play(data), error: () => this.closeDecoder() });
+    this.decoder.configure({ codec: "opus", sampleRate: config.sampleRate, numberOfChannels: config.channels });
+    this.timestamp = 0;
+    this.next = 0;
+  }
+
+  packet(payload) {
+    if (!this.decoder || this.decoder.state !== "configured" || !this.ctx || store.sound === false) return;
+    if (payload.length <= 8) return;
+    // A packet that waited in the decoder would only add delay.
+    if (this.decoder.decodeQueueSize > 10) return;
+    try {
+      this.decoder.decode(new EncodedAudioChunk({ type: "key", timestamp: this.timestamp, data: payload.subarray(8) }));
+      this.timestamp += 20000;
+    } catch {
+      this.closeDecoder();
+    }
+  }
+
+  play(data) {
+    try {
+      if (!this.ctx || this.ctx.state === "closed") return;
+      const frames = data.numberOfFrames, channels = data.numberOfChannels;
+      const now = this.ctx.currentTime;
+      if (this.next < now + 0.01) this.next = now + this.startLatency;   // ran dry: save up again
+      if (this.next - now > this.maxLatency) return;                    // too far behind: drop this one
+      const buffer = this.ctx.createBuffer(channels, frames, data.sampleRate);
+      for (let ch = 0; ch < channels; ch++) {
+        const plane = new Float32Array(frames);
+        data.copyTo(plane, { planeIndex: ch, format: "f32-planar" });
+        buffer.copyToChannel(plane, ch);
+      }
+      const source = this.ctx.createBufferSource();
+      source.buffer = buffer;
+      source.connect(this.gain);
+      source.start(this.next);
+      this.next += buffer.duration;
+      this.played = (this.played || 0) + 1;
+    } finally {
+      data.close();
+    }
+  }
+
+  closeDecoder() {
+    try { this.decoder?.close(); } catch { /* closed already */ }
+    this.decoder = null;
+  }
+
+  stop() {
+    this.closeDecoder();
+    this.next = 0;
+  }
+
+  toggle() {
+    store.sound = store.sound === false;
+    save();
+    if (store.sound) this.unlock();
+    this.updateButton();
+    // Tell the Mac, so it stops (or starts) sending sound.
+    if (session && session.conn) session.conn.sendJSON(MessageType.settings, session.clientInfo());
+  }
+
+  updateButton() {
+    const button = $("sound");
+    if (!this.supported) { button.hidden = true; return; }
+    button.textContent = store.sound === false ? "Sound Off" : "Sound On";
+    button.title = store.sound === false ? "Play your Mac’s sound here" : "Don’t play your Mac’s sound here";
+  }
+}
+
+const sound = new SoundPlayer();
+// ?debug: lets tests look at the sound player.
+if (params.has("debug")) window.duobookDebug = { sound, session: () => session };
+
 // MARK: Toolbar
 
 $("pair-form").addEventListener("submit", startPairing);
@@ -469,6 +587,9 @@ $("pair-code").addEventListener("input", (e) => {
 $("browser-name").addEventListener("change", (e) => { store.name = e.target.value.trim().slice(0, 60) || guessName(); save(); });
 $("pair-cancel").addEventListener("click", () => home());
 $("disconnect").addEventListener("click", () => home());
+$("sound").addEventListener("click", () => sound.toggle());
+// Browsers start sound only after a click or a key: any of them wakes it.
+for (const event of ["pointerdown", "keydown", "touchend"]) document.addEventListener(event, () => { if (session) sound.unlock(); }, true);
 $("show-keyboard").addEventListener("click", () => { const k = $("keyboard-input"); k.value = ""; k.focus(); });
 $("full-screen").addEventListener("click", () => {
   if (document.fullscreenElement) document.exitFullscreen();
