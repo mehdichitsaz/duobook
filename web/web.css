@@ -85,6 +85,22 @@ body[data-screen="session"] { background: #000; overflow: hidden; overscroll-beh
 /* Typing on a touch screen goes into this field (it brings up the on-screen keyboard). */
 .web-keyboard { position: fixed; left: 0; bottom: 0; width: 1px; height: 1px; opacity: 0; border: 0; padding: 0; resize: none; }
 
+/* The Mac's displays and its desktops and full-screen apps, as tabs under the bar. */
+.web-switcher {
+  display: flex; align-items: center; gap: 6px; padding: 5px 10px; overflow-x: auto; scrollbar-width: none;
+  background: #101116; border-bottom: 1px solid rgba(255, 255, 255, 0.06); user-select: none; -webkit-user-select: none;
+}
+.web-switcher[hidden] { display: none; }
+.web-switcher::-webkit-scrollbar { display: none; }
+.web-switcher button {
+  flex: none; font: inherit; font-size: 13px; color: rgba(255, 255, 255, 0.75); background: rgba(255, 255, 255, 0.06);
+  border: 1px solid transparent; border-radius: 8px; padding: 6px 12px; min-height: 32px; cursor: pointer; white-space: nowrap;
+  max-width: 200px; overflow: hidden; text-overflow: ellipsis;
+}
+.web-switcher button:hover { background: rgba(255, 255, 255, 0.12); }
+.web-switcher button[aria-current="true"] { color: #fff; background: rgba(10, 132, 255, 0.28); border-color: rgba(10, 132, 255, 0.7); }
+.web-switcher .web-switcher-gap { flex: none; width: 1px; height: 20px; background: rgba(255, 255, 255, 0.15); margin: 0 4px; }
+
 /* ⋯: the rest of what the app's ⋯ menu has, under the bar's right end. */
 .web-bar #more { font-size: 18px; line-height: 1; padding: 6px 12px; }
 .web-bar #more[aria-expanded="true"] { background: rgba(255, 255, 255, 0.26); }

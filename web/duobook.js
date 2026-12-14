@@ -7,7 +7,7 @@ import * as dc from "./duocrypto.js";
 export const MessageType = {
   clientHello: 0x01, hostInfo: 0x02, input: 0x10, videoFrame: 0x20, requestKeyframe: 0x21,
   cursor: 0x22, cursorShape: 0x23, audioConfig: 0x30, audioPacket: 0x31, clipboard: 0x40,
-  keyboardLayout: 0x46, selectInputSource: 0x47, macNotice: 0x48, copy: 0x4e, ping: 0x50, pong: 0x51, pairingResult: 0x60, settings: 0x70, bye: 0x7f,
+  keyboardLayout: 0x46, selectInputSource: 0x47, macNotice: 0x48, copy: 0x4e, spaces: 0x4f, ping: 0x50, showSpace: 0x52, pong: 0x51, pairingResult: 0x60, settings: 0x70, bye: 0x7f,
 };
 
 const PROTOCOL_VERSION = 1;
@@ -170,7 +170,7 @@ export const Input = {
   releaseAll() { return new Uint8Array([6]); },
   text(s) { const t = dc.utf8(s); const b = new Uint8Array(1 + t.length); b[0] = 7; b.set(t, 1); return b; },
 };
-export const ScrollPhase = { none: 0, began: 1, changed: 2, ended: 3 };
+export const ScrollPhase = { none: 0, began: 1, changed: 2, ended: 3, momentum: 4, momentumEnded: 5 };
 export const MouseButton = { left: 0, right: 1, middle: 2 };
 
 // MARK: Video (Video.swift)

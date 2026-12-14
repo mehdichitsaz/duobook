@@ -98,6 +98,13 @@
         <button id="m-copy" type="button" title="Copy what’s selected on your Mac to this device">Copy</button>
         <button id="m-paste" type="button" title="Paste this device’s clipboard on your Mac">Paste</button>
       </div>
+      <label class="web-menu-row">
+        <span>Touch Screen<small id="m-touch-note">Move the pointer like on a MacBook’s trackpad</small></span>
+        <select id="m-touch">
+          <option value="trackpad">Trackpad</option>
+          <option value="direct">Touch</option>
+        </select>
+      </label>
       <label id="m-display-row" class="web-menu-row" hidden>Display <select id="m-display"></select></label>
       <label id="m-fill-row" class="web-menu-row web-menu-toggle" hidden>
         <span>Fill Screen<small>Shape your Mac’s desktop like this window</small></span>
@@ -123,6 +130,7 @@
       </label>
       <label id="m-keyboard-row" class="web-menu-row" hidden>Mac Keyboard <select id="m-keyboard"></select></label>
     </div>
+    <nav id="switcher" class="web-switcher" aria-label="Displays and desktops" hidden></nav>
     <div id="surface" class="web-surface">
       <canvas id="screen"></canvas>
       <p id="session-status" class="web-status" hidden></p>

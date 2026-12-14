@@ -5,6 +5,7 @@
 import { DuoConnection, MessageType, Input, ScrollPhase, MouseButton, readVideoFrame, avcConfig, macKeyCodes,
          describeFailure, b64, unb64, dc } from "./duobook.js";
 import { drawQR } from "./qr.js";
+import { TrackpadEngine, DirectTouchEngine } from "./touch.js";
 
 const params = new URLSearchParams(location.search);
 // DuoBook's relay, through its TLS front (Caddy, port 443). ?relay= points somewhere else, for tests.
@@ -222,6 +223,7 @@ function disconnectQuietly() {
   if (pairing) { const p = pairing; pairing = null; p.close(); }
   if (session) { const s = session; session = null; s.end(); }
   menu.close();
+  switcher.clear();
 }
 
 function connect(mac) {
@@ -286,6 +288,7 @@ class Session {
         this.hostInfo = info;
         if (info.displayID != null) this.displayID = info.displayID;
         menu.update();
+        switcher.update();
         $("session-title").textContent = info.hostName;
         if (info.locked) this.notice("Your Mac is locked. Type its password here to unlock it.");
         else if (info.screenRecordingGranted === false) this.notice("DuoBook Host needs Screen Recording on your Mac before its screen can show here.");
@@ -295,6 +298,13 @@ class Session {
       case MessageType.audioConfig: sound.configure(JSON.parse(new TextDecoder().decode(payload))); break;
       case MessageType.audioPacket: sound.packet(payload); break;
       case MessageType.keyboardLayout: this.keyboard = JSON.parse(new TextDecoder().decode(payload)); menu.update(); break;
+      case MessageType.spaces: {
+        // Space IDs are kept as text: macOS's numbers can be bigger than JavaScript's exact ones.
+        const text = new TextDecoder().decode(payload).replace(/("(?:id|current)"\s*:\s*)(\d+)/g, '$1"$2"');
+        this.spaces = JSON.parse(text);
+        switcher.update();
+        break;
+      }
       case MessageType.clipboard: menu.copied(new TextDecoder().decode(payload)); break;
       case MessageType.macNotice: {
         const notice = JSON.parse(new TextDecoder().decode(payload));
@@ -426,7 +436,6 @@ class InputHandler {
     this.surface = $("surface");
     this.keyboard = $("keyboard-input");
     this.down = new Set();
-    this.touches = new Map();
     this.listeners = [];
     const on = (target, type, fn, options) => { target.addEventListener(type, fn, options); this.listeners.push([target, type, fn, options]); };
     on(window, "keydown", (e) => this.key(e, true));
@@ -524,76 +533,55 @@ class InputHandler {
     this.pendingMove = null;
   }
 
-  // Touch: tap to click where you tap, drag to drag, hold for a right-click, two fingers to scroll.
-  touch(e, phase) {
-    e.preventDefault();
-    const now = performance.now();
-    if (phase === "down") {
-      this.surface.setPointerCapture(e.pointerId);
-      this.touches.set(e.pointerId, { x: e.clientX, y: e.clientY, startX: e.clientX, startY: e.clientY, at: now });
-      if (this.touches.size === 1) {
-        this.gesture = { kind: "pending", start: now };
-        clearTimeout(this.holdTimer);
-        this.holdTimer = setTimeout(() => {
-          if (this.gesture?.kind !== "pending") return;
-          this.gesture.kind = "held";
-          const t = [...this.touches.values()][0];
-          this.send(Input.moveTo(...Object.values(this.normalized({ clientX: t.x, clientY: t.y }))));
-          this.send(Input.button(MouseButton.right, true));
-          this.send(Input.button(MouseButton.right, false));
-        }, 550);
-      } else if (this.touches.size === 2) {
-        clearTimeout(this.holdTimer);
-        if (this.gesture?.kind === "drag") this.send(Input.button(MouseButton.left, false));
-        this.gesture = { kind: "scroll", center: this.center() };
-        this.send(Input.scroll(0, 0, ScrollPhase.began));
-      }
-      return;
+  /**
+   * Touches on the Mac's screen go to a touch engine (touch.js): like a MacBook's trackpad by
+   * default, or tap where you click (⋯ → Touch Screen), as in the app.
+   */
+  engine() {
+    const mode = store.touchMode === "direct" ? "direct" : "trackpad";
+    if (this.engineMode !== mode) {
+      this.engineMode = mode;
+      const emit = (bytes) => this.send(bytes);
+      this.touchEngine = mode === "direct"
+        ? new DirectTouchEngine(emit, (p) => this.normalized({ clientX: p.x, clientY: p.y }))
+        : new TrackpadEngine(emit);
     }
-    const t = this.touches.get(e.pointerId);
-    if (!t) return;
-    if (phase === "move") {
-      t.x = e.clientX; t.y = e.clientY;
-      if (this.gesture?.kind === "scroll" && this.touches.size >= 2) {
-        const c = this.center();
-        this.send(Input.scroll(c.x - this.gesture.center.x, c.y - this.gesture.center.y, ScrollPhase.changed));
-        this.gesture.center = c;
-      } else if (this.gesture?.kind === "pending" && Math.hypot(t.x - t.startX, t.y - t.startY) > 10) {
-        clearTimeout(this.holdTimer);
-        this.gesture.kind = "drag";
-        const start = this.normalized({ clientX: t.startX, clientY: t.startY });
-        this.send(Input.moveTo(start.x, start.y));
-        this.send(Input.button(MouseButton.left, true));
-        this.queueMove(this.normalized(e));
-      } else if (this.gesture?.kind === "drag") {
-        this.queueMove(this.normalized(e));
-      }
-      return;
-    }
-    // Up or cancelled.
-    this.touches.delete(e.pointerId);
-    clearTimeout(this.holdTimer);
-    const g = this.gesture;
-    if (g?.kind === "scroll") {
-      if (this.touches.size < 2) { this.send(Input.scroll(0, 0, ScrollPhase.ended)); this.gesture = { kind: "done" }; }
-    } else if (g?.kind === "drag") {
-      this.flushMove();
-      this.send(Input.button(MouseButton.left, false));
-      this.gesture = { kind: "done" };
-    } else if (g?.kind === "pending" && phase === "up") {
-      const p = this.normalized(e);
-      this.send(Input.moveTo(p.x, p.y));
-      this.send(Input.button(MouseButton.left, true));
-      this.send(Input.button(MouseButton.left, false));
-      this.gesture = { kind: "done" };
-    }
-    if (this.touches.size === 0) this.gesture = null;
+    return this.touchEngine;
   }
 
-  center() {
-    const all = [...this.touches.values()];
-    return { x: all.reduce((s, t) => s + t.x, 0) / all.length, y: all.reduce((s, t) => s + t.y, 0) / all.length };
+  touch(e, phase) {
+    e.preventDefault();
+    const engine = this.engine();
+    const time = performance.now() / 1000;
+    const point = { x: e.clientX, y: e.clientY };
+    if (phase === "down") {
+      this.surface.setPointerCapture(e.pointerId);
+      engine.began(e.pointerId, point, time);
+    } else if (phase === "move") {
+      // Every sample since the last event: smoother pointing on fast screens.
+      const samples = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+      if (samples.length > 1) for (const c of samples) engine.moved(e.pointerId, { x: c.clientX, y: c.clientY }, c.timeStamp / 1000);
+      else engine.moved(e.pointerId, point, time);
+    } else if (phase === "up") {
+      engine.ended(e.pointerId, point, time);
+    } else {
+      engine.cancelled(e.pointerId, time);
+    }
+    this.ticking();
   }
+
+  /** Holding to drag, and a scroll's glide, need the engine called each frame. */
+  ticking() {
+    if (this.tickScheduled || !this.touchEngine?.needsTicks) return;
+    this.tickScheduled = true;
+    requestAnimationFrame(() => {
+      this.tickScheduled = false;
+      if (!this.touchEngine || this.session !== session) return;
+      this.touchEngine.tick(performance.now() / 1000);
+      this.ticking();
+    });
+  }
+
 }
 
 // MARK: ⋯
@@ -625,10 +613,12 @@ class MoreMenu {
       if (!session) return;
       session.displayID = Number(e.target.value);
       session.sendSettings();
+      switcher.update();
     });
     $("m-fill").addEventListener("change", (e) => { store.fill = e.target.checked; this.changed(); });
     $("m-larger").addEventListener("change", (e) => { store.largerText = e.target.checked; this.changed(); });
     $("m-quality").addEventListener("change", (e) => { store.quality = e.target.value; this.changed(); });
+    $("m-touch").addEventListener("change", (e) => { store.touchMode = e.target.value; save(); this.update(); });
     $("m-fps").addEventListener("change", (e) => { store.frameRate = e.target.value; this.changed(); });
     $("m-keyboard").addEventListener("change", (e) => {
       if (session && session.conn) session.conn.send(MessageType.selectInputSource, new TextEncoder().encode(e.target.value));
@@ -675,6 +665,8 @@ class MoreMenu {
     $("m-larger-row").hidden = !(info.largerText != null || info.phoneShape === true);
     $("m-larger").checked = store.largerText === true;
     $("m-quality").value = store.quality || "auto";
+    $("m-touch").value = store.touchMode === "direct" ? "direct" : "trackpad";
+    $("m-touch-note").textContent = store.touchMode === "direct" ? "Tap exactly where you want to click" : "Move the pointer like on a MacBook’s trackpad";
     $("m-fps").value = store.frameRate || "fps60";
     const keyboard = session?.keyboard;
     const sources = keyboard?.sources || [];
@@ -742,6 +734,67 @@ class MoreMenu {
       session.flash("Pasted on your Mac");
     }, 250);
   }
+}
+
+// MARK: Displays and desktops
+
+/**
+ * Tabs under the bar, as the app's displays row and spaces bar: the Mac's displays (and All
+ * Displays) when it has more than one, then the shown display's desktops and full-screen apps in
+ * Mission Control's order. The one showing is outlined; tap another to go there.
+ */
+class Switcher {
+  constructor() { this.el = $("switcher"); }
+
+  update() {
+    const info = session?.hostInfo || {};
+    const displays = info.displays || [];
+    const spaces = session?.spaces?.spaces || [];
+    const tabs = [];
+    if (displays.length > 1) {
+      const all = displays.find((d) => d.id === ALL_DISPLAYS);
+      for (const d of [...(all ? [all] : []), ...displays.filter((d) => d.id !== ALL_DISPLAYS)]) {
+        tabs.push(this.tab(d.id === ALL_DISPLAYS ? "All Displays" : d.name, session.displayID === d.id, () => {
+          session.displayID = d.id;
+          session.spaces = null;
+          session.sendSettings();
+          this.update();
+          menu.update();
+        }));
+      }
+      if (spaces.length > 1) { const gap = document.createElement("span"); gap.className = "web-switcher-gap"; tabs.push(gap); }
+    }
+    if (spaces.length > 1) {
+      // Two windows of one app full screen go by their titles.
+      const names = spaces.map((sp) => sp.desktop != null ? `Desktop ${sp.desktop}` : sp.name || "Full Screen");
+      spaces.forEach((sp, i) => {
+        const twin = sp.desktop == null && names.filter((n) => n === names[i]).length > 1;
+        tabs.push(this.tab(twin && sp.title ? sp.title : names[i], sp.id === session.spaces.current, () => {
+          session.conn.send(MessageType.showSpace, new TextEncoder().encode(String(sp.id)));
+          // Outlined at once; the Mac's next list confirms it.
+          session.spaces.current = sp.id;
+          this.update();
+        }));
+      });
+    }
+    this.el.replaceChildren(...tabs);
+    const show = tabs.length > 0;
+    if (this.el.hidden === show) this.el.hidden = !show;
+    this.el.querySelector('[aria-current="true"]')?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }
+
+  tab(label, current, action) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = label;
+    b.title = label;
+    b.dir = "auto";   // a window title in Arabic or Hebrew reads from the right
+    b.setAttribute("aria-current", current ? "true" : "false");
+    b.addEventListener("click", action);
+    return b;
+  }
+
+  clear() { this.el.replaceChildren(); this.el.hidden = true; }
 }
 
 // MARK: Sound
@@ -877,8 +930,11 @@ class SoundPlayer {
 
 const sound = new SoundPlayer();
 const menu = new MoreMenu();
+const switcher = new Switcher();
+/** DisplayDescriptor.allDisplays: every display in one picture. */
+const ALL_DISPLAYS = 0xffffffff;
 // ?debug: lets tests look at the sound player.
-if (params.has("debug")) window.duobookDebug = { sound, menu, session: () => session, qrLink: () => qr?.link, onceMacs: () => onceMacs };
+if (params.has("debug")) window.duobookDebug = { sound, menu, switcher, session: () => session, qrLink: () => qr?.link, onceMacs: () => onceMacs };
 
 // MARK: Toolbar
 
