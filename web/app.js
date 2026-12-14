@@ -88,8 +88,11 @@ function paired(result) {
   if (!result.accepted) return home(result.reason || "Pairing was declined on the Mac.");
   const mac = { hostID: result.hostID, hostName: result.hostName, secret: result.secret };
   if (result.once) {
+    // The Mac keeps one pairing per browser: this one replaced any remembered one.
     mac.once = true;
     onceMacs = [mac, ...onceMacs.filter((m) => m.hostID !== mac.hostID)];
+    store.macs = store.macs.filter((m) => m.hostID !== mac.hostID);
+    save();
   } else {
     store.macs = [mac, ...store.macs.filter((m) => m.hostID !== mac.hostID)];
     onceMacs = onceMacs.filter((m) => m.hostID !== mac.hostID);
