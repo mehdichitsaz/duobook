@@ -221,6 +221,7 @@ function disconnectQuietly() {
   stopQR();
   if (pairing) { const p = pairing; pairing = null; p.close(); }
   if (session) { const s = session; session = null; s.end(); }
+  menu.close();
 }
 
 function connect(mac) {
@@ -257,8 +258,15 @@ class Session {
     const box = this.canvas.parentElement.getBoundingClientRect();
     const scale = Math.min(window.devicePixelRatio || 1, 2);
     return { deviceName: store.name, viewportWidth: Math.round(box.width * scale), viewportHeight: Math.round(box.height * scale),
-             path: "relay", quality: "auto", audio: sound.wanted(), clipboard: false, appVersion: "web-1.0",
-             frameRate: "fps60", maxFPS: 60, localPointer: false, audioCodecs: ["opus"] };
+             path: "relay", quality: store.quality || "auto", audio: sound.wanted(), clipboard: false, appVersion: "web-1.1",
+             frameRate: store.frameRate || "fps60", maxFPS: store.frameRate === "fps30" ? 30 : 60, localPointer: false,
+             audioCodecs: ["opus"], displayID: this.displayID ?? undefined,
+             phoneShape: store.fill === true, largerText: store.largerText === true };
+  }
+
+  /** Tells the Mac about a change made in ⋯ (or the window's new size). */
+  sendSettings() {
+    if (this.conn) this.conn.sendJSON(MessageType.settings, this.clientInfo());
   }
 
   opened() {
@@ -266,7 +274,7 @@ class Session {
     this.pinger = setInterval(() => this.conn.send(MessageType.ping, new Uint8Array(8)), 2000);
     this.resizeObserver = new ResizeObserver(() => {
       clearTimeout(this.resizeTimer);
-      this.resizeTimer = setTimeout(() => this.conn.sendJSON(MessageType.settings, this.clientInfo()), 400);
+      this.resizeTimer = setTimeout(() => this.sendSettings(), 400);
     });
     this.resizeObserver.observe(this.canvas.parentElement);
   }
@@ -275,6 +283,9 @@ class Session {
     switch (type) {
       case MessageType.hostInfo: {
         const info = JSON.parse(new TextDecoder().decode(payload));
+        this.hostInfo = info;
+        if (info.displayID != null) this.displayID = info.displayID;
+        menu.update();
         $("session-title").textContent = info.hostName;
         if (info.locked) this.notice("Your Mac is locked. Type its password here to unlock it.");
         else if (info.screenRecordingGranted === false) this.notice("DuoBook Host needs Screen Recording on your Mac before its screen can show here.");
@@ -283,6 +294,8 @@ class Session {
       case MessageType.videoFrame: this.video(readVideoFrame(payload)); break;
       case MessageType.audioConfig: sound.configure(JSON.parse(new TextDecoder().decode(payload))); break;
       case MessageType.audioPacket: sound.packet(payload); break;
+      case MessageType.keyboardLayout: this.keyboard = JSON.parse(new TextDecoder().decode(payload)); menu.update(); break;
+      case MessageType.clipboard: menu.copied(new TextDecoder().decode(payload)); break;
       case MessageType.macNotice: {
         const notice = JSON.parse(new TextDecoder().decode(payload));
         if (notice.prompt) this.notice("macOS is asking something on your Mac’s own screen that only a click there can answer.");
@@ -299,8 +312,15 @@ class Session {
   }
 
   notice(text) {
+    clearTimeout(this.flashTimer);
     $("session-status").textContent = text || "";
     $("session-status").hidden = !text;
+  }
+
+  /** A short note that goes away by itself ("Pasted on your Mac"). */
+  flash(text) {
+    this.notice(text);
+    this.flashTimer = setTimeout(() => this.notice(null), 1800);
   }
 
   video(frame) {
@@ -443,6 +463,11 @@ class InputHandler {
   key(e, down) {
     if (document.body.dataset.screen !== "session") return;
     if (e.target === $("browser-name")) return;
+    // Keys in ⋯ work its menus; Escape closes it.
+    if (!$("more-menu").hidden) {
+      if (down && e.key === "Escape") { e.preventDefault(); menu.close(); }
+      if (e.target.closest?.("#more-menu") || e.key === "Escape") return;
+    }
     const code = macKeyCodes[e.code];
     // On-screen keyboards (a car's, a tablet's) often don't say which key: their text comes
     // through the hidden field's input event instead.
@@ -571,6 +596,154 @@ class InputHandler {
   }
 }
 
+// MARK: ⋯
+
+/**
+ * The ⋯ menu: what the app's ⋯ menu has that a browser can do. Copy and Paste, the Mac's display,
+ * Fill Screen (the Mac's desktop shaped like this window), Larger Text, quality, frame rate and the
+ * Mac's keyboard language. What the Mac can't do (an older DuoBook Host, one display) isn't shown.
+ */
+class MoreMenu {
+  constructor() {
+    this.el = $("more-menu");
+    this.button = $("more");
+    this.button.addEventListener("click", (e) => { e.stopPropagation(); this.el.hidden ? this.open() : this.close(); });
+    document.addEventListener("pointerdown", (e) => {
+      if (!this.el.hidden && !this.el.contains(e.target) && e.target !== this.button) this.close();
+    }, true);
+    for (const b of this.el.querySelectorAll("[data-keys]")) {
+      b.addEventListener("click", () => {
+        if (!session) return;
+        const codes = b.dataset.keys.split(" ").map((k) => macKeyCodes[k]);
+        for (const c of codes) session.send(Input.key(c, true));
+        for (const c of codes.reverse()) session.send(Input.key(c, false));
+      });
+    }
+    $("m-copy").addEventListener("click", () => this.copy());
+    $("m-paste").addEventListener("click", () => this.paste());
+    $("m-display").addEventListener("change", (e) => {
+      if (!session) return;
+      session.displayID = Number(e.target.value);
+      session.sendSettings();
+    });
+    $("m-fill").addEventListener("change", (e) => { store.fill = e.target.checked; this.changed(); });
+    $("m-larger").addEventListener("change", (e) => { store.largerText = e.target.checked; this.changed(); });
+    $("m-quality").addEventListener("change", (e) => { store.quality = e.target.value; this.changed(); });
+    $("m-fps").addEventListener("change", (e) => { store.frameRate = e.target.value; this.changed(); });
+    $("m-keyboard").addEventListener("change", (e) => {
+      if (session && session.conn) session.conn.send(MessageType.selectInputSource, new TextEncoder().encode(e.target.value));
+    });
+  }
+
+  open() {
+    this.update();
+    // Right under the bar, however many lines it takes on a narrow screen.
+    const below = document.querySelector(".web-bar").getBoundingClientRect().bottom + 6;
+    this.el.style.top = `${below}px`;
+    this.el.style.maxHeight = `calc(100% - ${below + 8}px)`;
+    this.el.hidden = false;
+    this.button.setAttribute("aria-expanded", "true");
+  }
+
+  close() {
+    this.el.hidden = true;
+    this.button.setAttribute("aria-expanded", "false");
+  }
+
+  /** Saved for next time in this browser, and sent to the Mac now. */
+  changed() {
+    save();
+    if (session) session.sendSettings();
+  }
+
+  /** Shows what the Mac can do and what's chosen now. */
+  update() {
+    const info = session?.hostInfo || {};
+    const displays = info.displays || [];
+    $("m-display-row").hidden = displays.length < 2;
+    const display = $("m-display");
+    display.replaceChildren(...displays.map((d) => {
+      const o = document.createElement("option");
+      o.value = String(d.id);
+      o.textContent = d.name;
+      return o;
+    }));
+    if (session?.displayID != null) display.value = String(session.displayID);
+    // The Mac says null when it can't (several displays shown, an older Host).
+    $("m-fill-row").hidden = info.phoneShape == null;
+    $("m-fill").checked = store.fill === true;
+    $("m-larger-row").hidden = !(info.largerText != null || info.phoneShape === true);
+    $("m-larger").checked = store.largerText === true;
+    $("m-quality").value = store.quality || "auto";
+    $("m-fps").value = store.frameRate || "fps60";
+    const keyboard = session?.keyboard;
+    const sources = keyboard?.sources || [];
+    $("m-keyboard-row").hidden = sources.length < 2;
+    $("m-keyboard").replaceChildren(...sources.map((src) => {
+      const o = document.createElement("option");
+      o.value = src.id;
+      o.textContent = src.name;
+      return o;
+    }));
+    if (keyboard) $("m-keyboard").value = keyboard.id;
+    $("m-copy").hidden = info.copy !== true;
+  }
+
+  /**
+   * Copies what's selected on the Mac (it presses ⌘C there and sends the text back) to this
+   * device's clipboard. The clipboard is written inside the tap, as browsers require, with the
+   * text still on its way.
+   */
+  copy() {
+    if (!session || !session.conn) return;
+    const text = new Promise((resolve, reject) => {
+      this.waiting = { resolve, reject };
+      setTimeout(() => { if (this.waiting) { this.waiting = null; reject(new Error("timeout")); } }, 4000);
+    });
+    session.conn.send(MessageType.copy, new Uint8Array(0));
+    let written;
+    if (navigator.clipboard && window.ClipboardItem) {
+      written = navigator.clipboard.write([new ClipboardItem({ "text/plain": text.then((t) => new Blob([t], { type: "text/plain" })) })]);
+    } else if (navigator.clipboard) {
+      written = text.then((t) => navigator.clipboard.writeText(t));
+    } else {
+      written = Promise.reject(new Error("no clipboard"));
+    }
+    written.then(() => session?.flash("Copied from your Mac"), () => {
+      text.then(() => session?.flash("This browser didn’t allow copying."), () => {});
+    });
+    this.close();
+  }
+
+  /** The Mac's answer to Copy. Empty: nothing was selected. */
+  copied(text) {
+    const waiting = this.waiting;
+    this.waiting = null;
+    if (!waiting) return;
+    if (text) waiting.resolve(text);
+    else { waiting.reject(new Error("empty")); session?.flash("Nothing is selected on your Mac."); }
+  }
+
+  /** Puts this device's clipboard on the Mac's and presses ⌘V there. */
+  async paste() {
+    this.close();
+    if (!session || !session.conn) return;
+    let text;
+    try { text = await navigator.clipboard.readText(); } catch { return session.flash("This browser didn’t allow pasting."); }
+    if (!text) return session.flash("The clipboard is empty.");
+    session.conn.send(MessageType.clipboard, new TextEncoder().encode(text));
+    // Give the Mac a moment to take the new clipboard before pasting it.
+    setTimeout(() => {
+      if (!session) return;
+      session.send(Input.key(macKeyCodes.MetaLeft, true));
+      session.send(Input.key(macKeyCodes.KeyV, true));
+      session.send(Input.key(macKeyCodes.KeyV, false));
+      session.send(Input.key(macKeyCodes.MetaLeft, false));
+      session.flash("Pasted on your Mac");
+    }, 250);
+  }
+}
+
 // MARK: Sound
 
 /**
@@ -691,7 +864,7 @@ class SoundPlayer {
     if (store.sound) this.unlock();
     this.updateButton();
     // Tell the Mac, so it stops (or starts) sending sound.
-    if (session && session.conn) session.conn.sendJSON(MessageType.settings, session.clientInfo());
+    if (session) session.sendSettings();
   }
 
   updateButton() {
@@ -703,8 +876,9 @@ class SoundPlayer {
 }
 
 const sound = new SoundPlayer();
+const menu = new MoreMenu();
 // ?debug: lets tests look at the sound player.
-if (params.has("debug")) window.duobookDebug = { sound, session: () => session, qrLink: () => qr?.link, onceMacs: () => onceMacs };
+if (params.has("debug")) window.duobookDebug = { sound, menu, session: () => session, qrLink: () => qr?.link, onceMacs: () => onceMacs };
 
 // MARK: Toolbar
 

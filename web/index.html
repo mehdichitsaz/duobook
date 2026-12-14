@@ -83,8 +83,45 @@
         <button id="sound" type="button" title="Play your Mac’s sound here">Sound On</button>
         <button id="show-keyboard" type="button" title="Show the keyboard">Keyboard</button>
         <button id="full-screen" type="button" title="Full screen">Full Screen</button>
+        <button id="more" type="button" title="More" aria-label="More" aria-haspopup="true" aria-expanded="false">⋯</button>
         <button id="disconnect" type="button" class="web-disconnect">Disconnect</button>
       </span>
+    </div>
+    <div id="more-menu" class="web-menu" role="menu" hidden>
+      <div class="web-menu-keys">
+        <button data-keys="Escape" type="button">esc</button>
+        <button data-keys="Tab" type="button">tab</button>
+        <button data-keys="MetaLeft Tab" type="button">⌘ tab</button>
+        <button data-keys="MetaLeft Space" type="button">⌘ space</button>
+      </div>
+      <div class="web-menu-pair">
+        <button id="m-copy" type="button" title="Copy what’s selected on your Mac to this device">Copy</button>
+        <button id="m-paste" type="button" title="Paste this device’s clipboard on your Mac">Paste</button>
+      </div>
+      <label id="m-display-row" class="web-menu-row" hidden>Display <select id="m-display"></select></label>
+      <label id="m-fill-row" class="web-menu-row web-menu-toggle" hidden>
+        <span>Fill Screen<small>Shape your Mac’s desktop like this window</small></span>
+        <input id="m-fill" type="checkbox" role="switch">
+      </label>
+      <label id="m-larger-row" class="web-menu-row web-menu-toggle" hidden>
+        <span>Larger Text<small>Show your Mac’s screen at a larger size</small></span>
+        <input id="m-larger" type="checkbox" role="switch">
+      </label>
+      <label class="web-menu-row">Quality
+        <select id="m-quality">
+          <option value="auto">Automatic</option>
+          <option value="high">High</option>
+          <option value="balanced">Balanced</option>
+          <option value="low">Data saver</option>
+        </select>
+      </label>
+      <label class="web-menu-row">Frame Rate
+        <select id="m-fps">
+          <option value="fps60">60 fps</option>
+          <option value="fps30">30 fps</option>
+        </select>
+      </label>
+      <label id="m-keyboard-row" class="web-menu-row" hidden>Mac Keyboard <select id="m-keyboard"></select></label>
     </div>
     <div id="surface" class="web-surface">
       <canvas id="screen"></canvas>

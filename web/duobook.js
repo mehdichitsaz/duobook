@@ -7,7 +7,7 @@ import * as dc from "./duocrypto.js";
 export const MessageType = {
   clientHello: 0x01, hostInfo: 0x02, input: 0x10, videoFrame: 0x20, requestKeyframe: 0x21,
   cursor: 0x22, cursorShape: 0x23, audioConfig: 0x30, audioPacket: 0x31, clipboard: 0x40,
-  macNotice: 0x48, ping: 0x50, pong: 0x51, pairingResult: 0x60, settings: 0x70, bye: 0x7f,
+  keyboardLayout: 0x46, selectInputSource: 0x47, macNotice: 0x48, copy: 0x4e, ping: 0x50, pong: 0x51, pairingResult: 0x60, settings: 0x70, bye: 0x7f,
 };
 
 const PROTOCOL_VERSION = 1;
