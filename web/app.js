@@ -23,6 +23,8 @@ function load() {
 }
 const store = load();
 const save = () => localStorage.setItem(STORE_KEY, JSON.stringify(store));
+// iPads named before the page told them apart from Macs.
+if (store.name === "Safari on Mac" && guessName() !== store.name) { store.name = guessName(); save(); }
 // Macs paired just this once: only in this page, never saved; the Mac forgets this browser when
 // the session ends.
 let onceMacs = [];
@@ -31,8 +33,10 @@ function guessName() {
   const ua = navigator.userAgent;
   if (/Tesla/i.test(ua)) return "Tesla";
   const browser = /Edg\//.test(ua) ? "Edge" : /Firefox\//.test(ua) ? "Firefox" : /Chrome\//.test(ua) ? "Chrome" : /Safari\//.test(ua) ? "Safari" : "Browser";
+  // Safari on iPad says it's a Mac; a touch screen gives it away (no Mac has one).
+  const iPad = /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   const system = /Windows/.test(ua) ? "Windows" : /CrOS/.test(ua) ? "Chromebook" : /Android/.test(ua) ? "Android"
-    : /iPhone|iPad/.test(ua) ? "iPad" : /Mac OS X/.test(ua) ? "Mac" : /Linux/.test(ua) ? "Linux" : "";
+    : /iPhone/.test(ua) ? "iPhone" : iPad ? "iPad" : /Mac OS X/.test(ua) ? "Mac" : /Linux/.test(ua) ? "Linux" : "";
   return system ? `${browser} on ${system}` : browser;
 }
 
@@ -591,30 +595,50 @@ class SoundPlayer {
   /** Sound is on unless turned off here (remembered in this browser), and the browser can play it. */
   wanted() { return this.supported && store.sound !== false; }
 
-  /** Makes or wakes the AudioContext; browsers allow that only during a click or a key. */
+  /** Makes or wakes the AudioContext; browsers allow that only during a click, a tap or a key. */
   unlock() {
     if (!this.wanted()) return;
+    // Safari on iPhone and iPad plays web sound as "ambient" sound, which Silent Mode mutes: the
+    // Mac's sound is what you came for, like a video's.
+    try { if (navigator.audioSession && navigator.audioSession.type !== "playback") navigator.audioSession.type = "playback"; } catch { /* older Safari */ }
     if (!this.ctx) {
       const Context = window.AudioContext || window.webkitAudioContext;
       try { this.ctx = new Context({ sampleRate: 48000, latencyHint: "interactive" }); } catch { this.ctx = new Context(); }
       this.gain = this.ctx.createGain();
       this.gain.connect(this.ctx.destination);
     }
-    if (this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
+    // "suspended" until a tap; "interrupted" on iPhone and iPad after a call, Siri or another app's sound.
+    if (this.ctx.state !== "running" && this.ctx.state !== "closed") this.ctx.resume().catch(() => {});
+    // Safari on iPhone and iPad starts sound for good only once something plays during the tap.
+    if (!this.primed) {
+      this.primed = true;
+      const source = this.ctx.createBufferSource();
+      source.buffer = this.ctx.createBuffer(1, 1, this.ctx.sampleRate);
+      source.connect(this.ctx.destination);
+      source.start(0);
+    }
   }
 
   configure(config) {
     this.closeDecoder();
-    if (config.codec !== "opus" || !this.supported) return;
-    this.channels = config.channels;
-    this.decoder = new AudioDecoder({ output: (data) => this.play(data), error: () => this.closeDecoder() });
-    this.decoder.configure({ codec: "opus", sampleRate: config.sampleRate, numberOfChannels: config.channels });
+    this.config = config.codec === "opus" && this.supported ? config : null;
+    this.openDecoder();
+  }
+
+  /** A decoder for the Mac's sound; made again after an error (one bad packet shouldn't end it). */
+  openDecoder() {
+    if (!this.config) return;
+    this.decoder = new AudioDecoder({ output: (data) => this.play(data), error: () => { this.errors = (this.errors || 0) + 1; this.closeDecoder(); } });
+    this.decoder.configure({ codec: "opus", sampleRate: this.config.sampleRate, numberOfChannels: this.config.channels });
     this.timestamp = 0;
     this.next = 0;
   }
 
   packet(payload) {
-    if (!this.decoder || this.decoder.state !== "configured" || !this.ctx || store.sound === false) return;
+    if (!this.ctx || store.sound === false) return;
+    this.received = (this.received || 0) + 1;
+    if (!this.decoder && this.config && (this.errors || 0) < 20) this.openDecoder();
+    if (!this.decoder || this.decoder.state !== "configured") return;
     if (payload.length <= 8) return;
     // A packet that waited in the decoder would only add delay.
     if (this.decoder.decodeQueueSize > 10) return;
@@ -657,6 +681,7 @@ class SoundPlayer {
 
   stop() {
     this.closeDecoder();
+    this.config = null;
     this.next = 0;
   }
 
@@ -698,7 +723,8 @@ $("pair-cancel").addEventListener("click", () => home());
 $("disconnect").addEventListener("click", () => home());
 $("sound").addEventListener("click", () => sound.toggle());
 // Browsers start sound only after a click or a key: any of them wakes it.
-for (const event of ["pointerdown", "keydown", "touchend"]) document.addEventListener(event, () => { if (session) sound.unlock(); }, true);
+// (Safari on iPhone and iPad counts only the end of a tap: touchend, pointerup, click.)
+for (const event of ["pointerdown", "pointerup", "click", "keydown", "touchend"]) document.addEventListener(event, () => { if (session) sound.unlock(); }, true);
 $("show-keyboard").addEventListener("click", () => { const k = $("keyboard-input"); k.value = ""; k.focus(); });
 $("full-screen").addEventListener("click", () => {
   if (document.fullscreenElement) document.exitFullscreen();
