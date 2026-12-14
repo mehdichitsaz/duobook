@@ -311,6 +311,14 @@ export function pairingRoom(code) {
   return "pair-" + hex(sha256(utf8(`duobook-browser-pair:${code}`))).slice(0, 32);
 }
 
+/**
+ * The relay room for a browser pairing approved on the iPhone (DuoCrypto.browserQRRoom): the page
+ * waits here, and the Mac joins once the iPhone has scanned the QR code with `token`.
+ */
+export function qrRoom(token) {
+  return "pair-" + hex(sha256(utf8(`duobook-browser-qr:${hex(token)}`))).slice(0, 32);
+}
+
 /** ChaCha20-Poly1305 records with implicit nonces counting up from 0 in each direction (RecordCipher). */
 export class RecordCipher {
   constructor(sendKey, receiveKey) {

@@ -27,22 +27,36 @@
 
       <section>
         <h2 id="pair-title" class="web-h">Use your Mac in this browser</h2>
-        <ol class="web-steps">
-          <li>On your Mac, open <strong>DuoBook Host</strong> and click <strong>Use in a Browser</strong>. (It needs DuoBook Anywhere on.)</li>
-          <li>Type the 8-digit code it shows.</li>
-          <li>Check that your Mac shows the same 6-digit code as this page, and click <strong>Pair</strong> on the Mac.</li>
-        </ol>
-        <form id="pair-form" class="web-form" autocomplete="off">
-          <label>Code from your Mac
-            <input id="pair-code" inputmode="numeric" placeholder="1234 5678" maxlength="9" autocomplete="one-time-code" required>
-          </label>
-          <label>Name for this browser
-            <input id="browser-name" maxlength="60" placeholder="My car">
-          </label>
-          <p id="pair-error" class="web-error" role="alert"></p>
-          <button class="btn web-primary" type="submit">Pair with My Mac</button>
-        </form>
-        <p class="web-fine">Your Mac’s screen, typing and clicks are encrypted end to end between this browser and your Mac, as with the iPhone app. Only this browser keeps the key, in its own storage. Use it in a car only while parked.</p>
+        <div class="qr-pair">
+          <div class="qr-box"><canvas id="pair-qr" width="280" height="280" role="img" aria-label="Code for DuoBook on your iPhone to scan"></canvas></div>
+          <div class="qr-side">
+            <ol class="web-steps">
+              <li>On your iPhone, open <strong>DuoBook</strong> and tap <strong>Use in a Browser</strong>. (It comes with DuoBook Anywhere.)</li>
+              <li>Scan this code, or point the iPhone’s Camera at it.</li>
+              <li>On a computer that isn’t yours, choose <strong>Just This Once</strong>.</li>
+            </ol>
+            <p id="qr-status" class="web-muted qr-status">Waiting for your iPhone…</p>
+          </div>
+        </div>
+        <label class="web-name">Name for this browser
+          <input id="browser-name" maxlength="40" placeholder="My car">
+        </label>
+        <details id="code-way" class="web-code-way">
+          <summary>At your Mac? Use a code from DuoBook Host instead</summary>
+          <ol class="web-steps">
+            <li>On your Mac, open <strong>DuoBook Host</strong> and click <strong>Use in a Browser</strong>. (It needs DuoBook Anywhere on.)</li>
+            <li>Type the 8-digit code it shows.</li>
+            <li>Check that your Mac shows the same 6-digit code as this page, and click <strong>Pair</strong> on the Mac.</li>
+          </ol>
+          <form id="pair-form" class="web-form" autocomplete="off">
+            <label>Code from your Mac
+              <input id="pair-code" inputmode="numeric" placeholder="1234 5678" maxlength="9" autocomplete="one-time-code" required>
+            </label>
+            <p id="pair-error" class="web-error" role="alert"></p>
+            <button class="btn web-primary" type="submit">Pair with My Mac</button>
+          </form>
+        </details>
+        <p class="web-fine">Your Mac’s screen, typing and clicks are encrypted end to end between this browser and your Mac, as with the iPhone app. Remembered, only this browser keeps the key, in its own storage. Just this once, the key lives only in this page while it’s open, and your Mac forgets this browser when you disconnect. Use it in a car only while parked.</p>
       </section>
     </div>
   </main>

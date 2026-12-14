@@ -1,8 +1,10 @@
-// DuoBook on the web: pair this browser with a Mac (a code from DuoBook Host), keep the Macs it
-// knows, and show one: its screen, with keyboard, mouse and touch.
+// DuoBook on the web: pair this browser with a Mac (approved on the iPhone, which scans this page's
+// QR code, or with a code from DuoBook Host), keep the Macs it knows, and show one: its screen, with
+// keyboard, mouse, touch and sound.
 
 import { DuoConnection, MessageType, Input, ScrollPhase, MouseButton, readVideoFrame, avcConfig, macKeyCodes,
          describeFailure, b64, unb64, dc } from "./duobook.js";
+import { drawQR } from "./qr.js";
 
 const params = new URLSearchParams(location.search);
 // DuoBook's relay, through its TLS front (Caddy, port 443). ?relay= points somewhere else, for tests.
@@ -21,6 +23,9 @@ function load() {
 }
 const store = load();
 const save = () => localStorage.setItem(STORE_KEY, JSON.stringify(store));
+// Macs paired just this once: only in this page, never saved; the Mac forgets this browser when
+// the session ends.
+let onceMacs = [];
 
 function guessName() {
   const ua = navigator.userAgent;
@@ -44,29 +49,119 @@ function home(message) {
   $("home-message").hidden = !message;
   const list = $("mac-list");
   list.replaceChildren();
-  for (const mac of store.macs) {
+  const macs = [...onceMacs, ...store.macs];
+  for (const mac of macs) {
     const row = document.createElement("li");
     row.className = "mac-row";
     const name = document.createElement("button");
     name.className = "mac-connect";
     name.innerHTML = `<span class="mac-icon" aria-hidden="true"></span><span></span>`;
     name.lastChild.textContent = mac.hostName;
+    if (mac.once) {
+      const once = document.createElement("span");
+      once.className = "mac-once";
+      once.textContent = "Just this once";
+      name.append(once);
+    }
     name.onclick = () => connect(mac);
     const remove = document.createElement("button");
     remove.className = "mac-remove";
     remove.textContent = "Remove";
     remove.onclick = () => {
-      if (!confirm(`Remove “${mac.hostName}” from this browser? To use it here again, pair again with a code from DuoBook Host.`)) return;
+      if (!mac.once && !confirm(`Remove “${mac.hostName}” from this browser? To use it here again, pair it again.`)) return;
+      onceMacs = onceMacs.filter((m) => m.hostID !== mac.hostID);
       store.macs = store.macs.filter((m) => m.hostID !== mac.hostID);
       save(); home();
     };
     row.append(name, remove);
     list.append(row);
   }
-  $("macs-section").hidden = store.macs.length === 0;
-  $("pair-title").textContent = store.macs.length ? "Add a Mac" : "Use your Mac in this browser";
+  $("macs-section").hidden = macs.length === 0;
+  $("pair-title").textContent = macs.length ? "Add a Mac" : "Use your Mac in this browser";
   $("browser-name").value = store.name;
   show("home");
+  startQR();
+}
+
+/** A pairing answer from the Mac (either way): remember the Mac (or keep it in this page only), then connect. */
+function paired(result) {
+  if (!result.accepted) return home(result.reason || "Pairing was declined on the Mac.");
+  const mac = { hostID: result.hostID, hostName: result.hostName, secret: result.secret };
+  if (result.once) {
+    mac.once = true;
+    onceMacs = [mac, ...onceMacs.filter((m) => m.hostID !== mac.hostID)];
+  } else {
+    store.macs = [mac, ...store.macs.filter((m) => m.hostID !== mac.hostID)];
+    onceMacs = onceMacs.filter((m) => m.hostID !== mac.hostID);
+    save();
+  }
+  $("pair-code").value = "";
+  connect(mac);
+}
+
+// MARK: Pairing from the iPhone (it scans this QR code)
+
+const QR_LIFETIME = 10 * 60 * 1000;
+let qr = null;
+
+const b64url = (bytes) => b64(bytes).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const browserName = () => (($("browser-name").value || "").trim() || store.name || guessName()).slice(0, 40);
+
+/**
+ * Shows a fresh QR code: duobook://browser?t=<token>&n=<name>. The iPhone that scans it tells its
+ * Mac, which joins the relay room made from the token and finishes pairing with this page; the
+ * token is also the handshake's key, so only this page and that Mac can. A new code every 10 minutes.
+ */
+function startQR() {
+  stopQR();
+  if (session) return;
+  const token = dc.randomBytes(32);
+  const name = browserName();
+  try {
+    drawQR($("pair-qr"), `duobook://browser?t=${b64url(token)}&n=${encodeURIComponent(name)}`, 280);
+  } catch {
+    return;
+  }
+  const link = `duobook://browser?t=${b64url(token)}&n=${encodeURIComponent(name)}`;
+  qr = { token, name, link, room: dc.qrRoom(token), expires: Date.now() + QR_LIFETIME, conn: null, retry: null };
+  $("qr-status").textContent = "Waiting for your iPhone…";
+  waitForMac(qr);
+}
+
+function stopQR() {
+  if (!qr) return;
+  const q = qr;
+  qr = null;
+  clearTimeout(q.retry);
+  q.conn?.close();
+}
+
+/** Waits at the relay for the Mac (the relay holds each try for a minute), trying again until the code runs out. */
+function waitForMac(q) {
+  if (qr !== q) return;
+  if (Date.now() > q.expires) return startQR();
+  const conn = new DuoConnection({ relayURL: RELAY_URL, room: q.room, mode: "pair", deviceID: store.deviceID,
+                                   deviceName: q.name, psk: q.token });
+  q.conn = conn;
+  conn.onOpen = () => { if (qr === q) $("qr-status").textContent = "Approved on your iPhone. Connecting…"; };
+  conn.onMessage = (type, payload) => {
+    if (type !== MessageType.pairingResult || qr !== q) return;
+    const result = JSON.parse(new TextDecoder().decode(payload));
+    stopQR();
+    paired(result);
+  };
+  conn.onClose = (reason) => {
+    if (qr !== q) return;
+    q.conn = null;
+    // The relay let the wait run out (or dropped it): just wait again. Anything else, say why.
+    const again = reason === "offline" || reason === "timeout" || reason === "closed";
+    if (!again) $("qr-status").textContent = describeFailure(reason);
+    q.retry = setTimeout(() => {
+      if (qr === q && !again) $("qr-status").textContent = "Waiting for your iPhone…";
+      waitForMac(q);
+    }, again ? (reason === "closed" ? 2000 : 300) : 4000);
+  };
+  conn.start();
 }
 
 // MARK: Pairing
@@ -80,8 +175,9 @@ function startPairing(event) {
     $("pair-error").textContent = "The code has 8 digits. It’s in DuoBook Host on your Mac: Use in a Browser.";
     return;
   }
-  store.name = $("browser-name").value.trim().slice(0, 60) || guessName();
+  store.name = browserName();
   save();
+  stopQR();
   $("pair-error").textContent = "";
   $("pair-compare").textContent = "…";
   $("pair-status").textContent = "Finding your Mac…";
@@ -98,12 +194,7 @@ function startPairing(event) {
     const done = pairing;
     pairing = null;
     done.close();
-    if (!result.accepted) return home(result.reason || "Pairing was declined on the Mac.");
-    const mac = { hostID: result.hostID, hostName: result.hostName, secret: result.secret };
-    store.macs = [mac, ...store.macs.filter((m) => m.hostID !== mac.hostID)];
-    save();
-    $("pair-code").value = "";
-    connect(mac);
+    paired(result);
   };
   pairing.onClose = (reason) => {
     if (!pairing) return;
@@ -120,6 +211,7 @@ function startPairing(event) {
 let session = null;
 
 function disconnectQuietly() {
+  stopQR();
   if (pairing) { const p = pairing; pairing = null; p.close(); }
   if (session) { const s = session; session = null; s.end(); }
 }
@@ -274,6 +366,8 @@ class Session {
   cleanup() {
     clearInterval(this.pinger);
     sound.stop();
+    // Just this once: the Mac forgets this browser when the session ends, so this page does too.
+    if (this.mac.once) onceMacs = onceMacs.filter((m) => m.hostID !== this.mac.hostID);
     this.resizeObserver?.disconnect();
     try { this.decoder?.close(); } catch { /* closed already */ }
     this.context.clearRect(0, 0, this.canvas.width, this.canvas.height);
@@ -284,8 +378,15 @@ class Session {
     this.cleanup();
     if (this.ended || session !== this) return;
     session = null;
+    // The Mac forgot this browser (removed there or on the iPhone, or unused for 30 days): so does this page.
+    if (reason === "rejected" || /removed/i.test(this.byeReason || "")) {
+      store.macs = store.macs.filter((m) => m.hostID !== this.mac.hostID);
+      onceMacs = onceMacs.filter((m) => m.hostID !== this.mac.hostID);
+      save();
+      return home(`${this.mac.hostName} doesn’t let this browser in anymore (it was removed there, or not used for 30 days). To use it here again, pair again.`);
+    }
     if (this.byeReason && this.byeReason !== "bye") return home(`${this.mac.hostName}: ${this.byeReason}`);
-    if (reason === "rejected") return home(describeFailure("rejected"));
+    if (this.mac.once && this.shown) return home(`The connection to ${this.mac.hostName} ended. It was just this once: to use it here again, pair again.`);
     home(this.shown ? `The connection to ${this.mac.hostName} ended.` : describeFailure(reason));
   }
 }
@@ -575,7 +676,7 @@ class SoundPlayer {
 
 const sound = new SoundPlayer();
 // ?debug: lets tests look at the sound player.
-if (params.has("debug")) window.duobookDebug = { sound, session: () => session };
+if (params.has("debug")) window.duobookDebug = { sound, session: () => session, qrLink: () => qr?.link, onceMacs: () => onceMacs };
 
 // MARK: Toolbar
 
@@ -584,7 +685,12 @@ $("pair-code").addEventListener("input", (e) => {
   const digits = e.target.value.replace(/\D/g, "").slice(0, 8);
   e.target.value = digits.length > 4 ? `${digits.slice(0, 4)} ${digits.slice(4)}` : digits;
 });
-$("browser-name").addEventListener("change", (e) => { store.name = e.target.value.trim().slice(0, 60) || guessName(); save(); });
+// A new name: a new QR code with it (after a pause in typing).
+let nameTimer = null;
+$("browser-name").addEventListener("input", () => {
+  clearTimeout(nameTimer);
+  nameTimer = setTimeout(() => { store.name = browserName(); save(); startQR(); }, 600);
+});
 $("pair-cancel").addEventListener("click", () => home());
 $("disconnect").addEventListener("click", () => home());
 $("sound").addEventListener("click", () => sound.toggle());

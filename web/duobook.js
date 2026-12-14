@@ -33,7 +33,8 @@ export function describeFailure(reason) {
 }
 
 /**
- * One connection to a Mac. `mode` is "pair" (psk null) or "session" (psk: the 32-byte secret).
+ * One connection to a Mac. `mode` is "pair" (psk null, or the QR code's token when the iPhone
+ * approves) or "session" (psk: the 32-byte secret).
  * Events: onCode(code) while pairing, onOpen(), onMessage(type, payload), onClose(reason).
  */
 export class DuoConnection {
@@ -126,7 +127,7 @@ export class DuoConnection {
     if (hello.v !== PROTOCOL_VERSION || hello.mode !== this.mode) return this.fail("closed");
     const shared = dc.x25519(this.keys.secret, unb64(hello.ephemeral));
     const transcript = dc.transcript(this.myHello, frame);
-    const keys = dc.sessionKeys(shared, this.mode === "session" ? this.psk : null, transcript);
+    const keys = dc.sessionKeys(shared, this.psk || null, transcript);
     this.cipher = new dc.RecordCipher(keys.send, keys.receive);
     this.macName = hello.name;
     if (this.mode === "pair") this.onCode(dc.pairingCode(shared, transcript));

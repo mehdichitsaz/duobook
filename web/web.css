@@ -28,6 +28,27 @@
 .web-code { font-size: 64px; font-weight: 700; letter-spacing: 0.06em; margin: 6px 0 10px; font-variant-numeric: tabular-nums; }
 .web-muted { color: var(--muted); }
 
+/* Pairing: the QR code for the iPhone, and the Mac's code as the other way. */
+.qr-pair { display: flex; gap: 24px; align-items: center; margin-bottom: 18px; }
+.qr-box { flex: none; background: #fff; border-radius: 18px; padding: 10px; line-height: 0; }
+#pair-qr { width: 220px; height: 220px; image-rendering: pixelated; }
+.qr-side .web-steps { margin-bottom: 10px; }
+.qr-status { margin: 0; font-size: 15px; }
+.web-name { display: grid; gap: 6px; font-size: 15px; color: var(--muted); margin-bottom: 18px; }
+.web-name input {
+  font: inherit; font-size: 20px; color: var(--text); background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; outline: none;
+}
+.web-name input:focus { border-color: #8f83ff; }
+.web-code-way { border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+.web-code-way summary { cursor: pointer; font-weight: 600; }
+.web-code-way[open] summary { margin-bottom: 14px; }
+.mac-once { font-size: 13px; font-weight: 500; color: var(--muted); margin-left: auto; }
+@media (max-width: 560px) {
+  .qr-pair { flex-direction: column; align-items: stretch; }
+  .qr-box { align-self: center; }
+}
+
 .mac-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
 .mac-row { display: flex; align-items: stretch; gap: 10px; }
 .mac-connect {
