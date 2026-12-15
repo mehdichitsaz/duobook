@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Policy – DuoBook</title>
-  <meta name="description" content="DuoBook collects no data: no account, no analytics, no ads. What stays on your iPhone and Mac, what goes through DuoBook’s relay, and why.">
+  <meta name="description" content="No account, no analytics, no ads. What stays on your iPhone and Mac, what goes through DuoBook’s relay, and why.">
   <link rel="icon" href="../assets/favicon.png">
   <link rel="apple-touch-icon" href="../assets/icon.png">
   <link rel="stylesheet" href="../styles.css">
   <link rel="canonical" href="https://getduobook.com/privacy/">
   <meta property="og:title" content="Privacy Policy – DuoBook">
-  <meta property="og:description" content="DuoBook collects no data: no account, no analytics, no ads. What stays on your iPhone and Mac, what goes through DuoBook’s relay, and why.">
+  <meta property="og:description" content="No account, no analytics, no ads. What stays on your iPhone and Mac, what goes through DuoBook’s relay, and why.">
   <meta property="og:image" content="https://getduobook.com/assets/og-image.png">
   <meta property="og:url" content="https://getduobook.com/privacy/">
   <meta property="og:type" content="website">
@@ -27,9 +27,9 @@
 
     <article class="doc">
       <h1>Privacy Policy</h1>
-      <p class="updated">Last updated December 13, 2026. Covers the DuoBook iPhone app and the DuoBook Host Mac app.</p>
+      <p class="updated">Last updated December 14, 2026. Covers the DuoBook app, the DuoBook Host Mac app and DuoBook in a browser.</p>
 
-      <p><strong>The short version:</strong> DuoBook collects no data. There’s no account, no analytics, no advertising, and no tracking. Your Mac’s screen, sound, and your typing go between your own iPhone and your own Mac encrypted end to end (directly, or through DuoBook’s relay if you use DuoBook Anywhere), and we can’t see any of it.</p>
+      <p><strong>The short version:</strong> There’s no account, no analytics, no advertising, and no tracking. Your Mac’s screen, sound, and your typing go between your own iPhone (or a browser you let in) and your own Mac encrypted end to end, directly or through DuoBook’s relay if you use DuoBook Anywhere, and we can’t see any of it. The one thing our relay keeps is a small record that a DuoBook Anywhere subscription covers your Mac, described below.</p>
 
       <h2>What stays on your devices</h2>
       <ul>
@@ -45,24 +45,25 @@
         <li>photos and files you pick, which are saved in the Mac’s Downloads folder,</li>
         <li>and, if “Copy from Mac’s clipboard” is on, the Mac sends text you copy there to the iPhone’s clipboard.</li>
       </ul>
-      <p>DuoBook Host captures the Mac’s screen (Screen Recording permission) and types and clicks for you (Accessibility permission) only to do this, and only while your iPhone is connected.</p>
+      <p>DuoBook Host captures the Mac’s screen (Screen Recording permission) and types and clicks for you (Accessibility permission) only to do this, and only while your iPhone or a browser you approved is connected.</p>
 
       <h2>Reaching your Mac away from home</h2>
       <ul>
         <li><strong>Your router.</strong> If you turn on “Access from anywhere”, DuoBook Host asks your home router (using the standard NAT-PMP or UPnP protocols) to forward one port to the Mac.</li>
         <li><strong>Your iCloud.</strong> While remote access is on, DuoBook Host saves a small record in the <em>private</em> iCloud database of your Apple Account: your Mac’s name, its current internet address and port, DuoBook’s relay address while DuoBook Anywhere is on, whether it can be reached from away (for example, ready or blocked by the router), a random identifier for your Mac, and when it was updated. Your iPhone reads it to find the Mac. Private iCloud data is only accessible to you; we can’t read it. The record is deleted when there’s nothing to share (remote access off).</li>
-        <li><strong>DuoBook Anywhere (optional subscription).</strong> If you subscribe, and only when your iPhone can’t reach your Mac directly, the connection goes through DuoBook’s relay server. It passes the encrypted connection along without being able to read it: it never sees your screen, sound, typing or files. To check the subscription, your iPhone shows the relay the App Store’s signed record of it; the relay checks Apple’s signature, that it’s for DuoBook Anywhere and that it hasn’t ended, uses its transaction number only to allow up to 4 connections at once, and keeps none of it after the connection ends. Like any internet server, the relay sees the two devices’ internet addresses while they’re connected. Its log records only that a Mac came online or that a session started and ended, without addresses or identifiers. DuoBook Host keeps your Mac reachable through the relay while its relay switch is on; you can turn it off in DuoBook Host. Payment is handled by Apple; we never see your payment details.</li>
+        <li><strong>DuoBook Anywhere (optional subscription).</strong> If you subscribe, and only when your iPhone can’t reach your Mac directly, the connection goes through DuoBook’s relay server. It passes the encrypted connection along without being able to read it: it never sees your screen, sound, typing or files. To check the subscription, your iPhone shows the relay the App Store’s signed record of it; the relay checks Apple’s signature, that it’s for DuoBook Anywhere and that it hasn’t ended, and uses its transaction number only to allow up to 4 connections at once. So that the browsers you let in can use the relay too, it keeps a small record for each Mac you use with DuoBook Anywhere: a code that stands for the Mac (not its name), the subscription’s App Store transaction number, and the date the subscription runs out. The record doesn’t say who you are, isn’t used for anything else, and stops being used two days after that date; it’s then removed from the relay’s file the next time that file is updated. Like any internet server, the relay sees the two devices’ internet addresses while they’re connected. Its log records only that a Mac came online or that a session started and ended, without addresses or identifiers. DuoBook Host keeps your Mac reachable through the relay while its relay switch is on; you can turn it off in DuoBook Host. Payment is handled by Apple; we never see your payment details.</li>
+        <li><strong>In a browser (with DuoBook Anywhere).</strong> At getduobook.com/web, a browser you approve on your iPhone or Mac can show and control your Mac. It connects through DuoBook’s relay, encrypted end to end between the browser and your Mac. If you choose Remember, the browser keeps its key, the name you gave it, your Mac’s name and your choices in its own storage. If you choose Just This Once, the key stays only in the open page, and your Mac forgets the browser when it disconnects. The page has no analytics and sets no cookies. DuoBook uses the iPhone’s camera only to read the browser’s code, and saves no picture.</li>
       </ul>
 
       <h2>What we collect</h2>
-      <p>Nothing. DuoBook’s only server is the DuoBook Anywhere relay, which passes encrypted connections along and stores nothing about you. DuoBook contains no third-party analytics or advertising code, and doesn’t track you across apps or websites.</p>
+      <p>Only the DuoBook Anywhere record described above, and only if you subscribe. It holds no name, email or contact details, and nothing about what you do on your Mac. DuoBook’s only server is the DuoBook Anywhere relay, which passes encrypted connections along. DuoBook contains no third-party analytics or advertising code, and doesn’t track you across apps or websites.</p>
       <p>If you’ve chosen to share diagnostics with app developers in your iPhone’s or Mac’s settings, Apple may give us anonymous crash reports. You can turn that off in Settings → Privacy &amp; Security → Analytics &amp; Improvements.</p>
 
       <h2>Children</h2>
-      <p>DuoBook isn’t directed at children and collects no personal information from anyone.</p>
+      <p>DuoBook isn’t directed at children.</p>
 
       <h2>Deleting your data</h2>
-      <p>Forget a Mac in the iPhone app (swipe left on it) to delete its pairing key from the iPhone; remove the iPhone in DuoBook Host to delete it from the Mac. Deleting the apps removes their settings. The iCloud record is removed when you turn off “Access from anywhere” (and any relay) in DuoBook Host, and you can also delete DuoBook’s iCloud data in System Settings → [your name] → iCloud.</p>
+      <p>Forget a Mac in the iPhone app (swipe left on it) to delete its pairing key from the iPhone; remove the iPhone in DuoBook Host to delete it from the Mac. Remove a browser from your Mac’s menu in DuoBook or in DuoBook Host, and clear the website’s data in that browser to delete what it kept. Deleting the apps removes their settings. The iCloud record is removed when you turn off “Access from anywhere” (and any relay) in DuoBook Host, and you can also delete DuoBook’s iCloud data in System Settings → [your name] → iCloud.</p>
 
       <h2>Changes and contact</h2>
       <p>If this policy changes, we’ll update this page and the date above. Questions? Write to <a href="mailto:support@getduobook.com">support@getduobook.com</a>.</p>
