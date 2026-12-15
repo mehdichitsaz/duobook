@@ -8,7 +8,30 @@
   <link rel="icon" href="../assets/favicon.png">
   <link rel="apple-touch-icon" href="../assets/icon.png">
   <link rel="stylesheet" href="../styles.css">
+  <script>document.documentElement.className = "js"</script>
   <link rel="canonical" href="https://getduobook.com/router/">
+  <!-- languages -->
+  <link rel="alternate" hreflang="en" href="https://getduobook.com/router/">
+  <link rel="alternate" hreflang="fr" href="https://getduobook.com/fr/router/">
+  <link rel="alternate" hreflang="fr-CA" href="https://getduobook.com/fr-ca/router/">
+  <link rel="alternate" hreflang="es" href="https://getduobook.com/es/router/">
+  <link rel="alternate" hreflang="de" href="https://getduobook.com/de/router/">
+  <link rel="alternate" hreflang="it" href="https://getduobook.com/it/router/">
+  <link rel="alternate" hreflang="pt-BR" href="https://getduobook.com/pt-br/router/">
+  <link rel="alternate" hreflang="nl" href="https://getduobook.com/nl/router/">
+  <link rel="alternate" hreflang="sv" href="https://getduobook.com/sv/router/">
+  <link rel="alternate" hreflang="pl" href="https://getduobook.com/pl/router/">
+  <link rel="alternate" hreflang="tr" href="https://getduobook.com/tr/router/">
+  <link rel="alternate" hreflang="ru" href="https://getduobook.com/ru/router/">
+  <link rel="alternate" hreflang="ar" href="https://getduobook.com/ar/router/">
+  <link rel="alternate" hreflang="he" href="https://getduobook.com/he/router/">
+  <link rel="alternate" hreflang="ja" href="https://getduobook.com/ja/router/">
+  <link rel="alternate" hreflang="ko" href="https://getduobook.com/ko/router/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://getduobook.com/zh-hans/router/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://getduobook.com/zh-hant/router/">
+  <link rel="alternate" hreflang="x-default" href="https://getduobook.com/router/">
+  <script src="../lang.js" data-page="router/" data-choose></script>
+  <!-- /languages -->
   <meta property="og:title" content="Use DuoBook away from home: router setup (UPnP) – DuoBook">
   <meta property="og:description" content="Reach your Mac from anywhere: turn on UPnP or NAT-PMP in your router, or use DuoBook Anywhere with nothing to set up.">
   <meta property="og:image" content="https://getduobook.com/assets/og-image.png">
@@ -18,20 +41,25 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="apple-itunes-app" content="app-id=6826643457">
 </head>
-<body>
-  <div class="wrap">
-    <header class="site">
-      <a class="brand" href="../"><img src="../assets/icon.png" alt="">DuoBook</a>
-      <nav><a href="../mac/">Mac app</a><a href="../web/">Browser</a><a href="../support/">Support</a><a href="../privacy/">Privacy</a></nav>
-    </header>
+<body class="paper">
+  <header class="bar on-light">
+    <a class="brand" href="../"><img src="../assets/icon.png" alt="" width="28" height="28">DuoBook</a>
+    <nav><a href="../mac/">Mac app</a><a class="wide" href="../support/">Support</a><a class="open-web" href="../web/">Browser</a><a class="get" href="https://apps.apple.com/app/id6826643457">Get</a></nav>
+  </header>
 
-    <article class="doc">
-      <h1>Use DuoBook away from home</h1>
-      <p>The easiest way is <strong>DuoBook Anywhere</strong>, in the app: it reaches your Mac from any network with nothing to set up. To do it yourself for free, read on.</p>
+  <main>
+    <section class="top">
+      <h1>Use DuoBook<br>away from home.</h1>
+      <p class="sub">Two ways to reach your Mac from anywhere, both encrypted end to end.</p>
+      <div class="cards two">
+        <article class="card"><h3>DuoBook Anywhere</h3><p>The easiest way, in the app: it reaches your Mac from any network with nothing to set up. An optional subscription with a free week.</p><a class="button solid" href="https://apps.apple.com/app/id6826643457">Get DuoBook</a></article>
+        <article class="card"><h3>Your own router</h3><p>Free. Turn on one setting in your router, and DuoBook Host does the rest. This page shows you how.</p><a class="button" href="#turn-it-on">Set it up</a></article>
+      </div>
+    </section>
+    <div class="doc">
+      <h2 id="turn-it-on">Turn it on</h2>
       <p>With <strong>Access from anywhere</strong> on, DuoBook Host asks your router to let your iPhone in from the internet. Routers do this with a setting called <strong>UPnP</strong> (sometimes “Universal Plug and Play”) or <strong>NAT-PMP</strong>. If DuoBook Host says <em>“Your router isn’t forwarding DuoBook”</em>, that setting is off. Turn it on once and you’re done. If UPnP is already on and DuoBook Host still says <em>Away from home stopped working</em>, see <a href="#upnp-on">UPnP is on, but it still doesn’t work</a>.</p>
-
-      <h2>Turn it on</h2>
-      <ol>
+      <ol class="steps">
         <li>On your Mac, open DuoBook Host from the menu bar, then <strong>Settings</strong>, and click <strong>Open Router Settings</strong>. Your router’s page opens in your browser. (Or type its address yourself: often <code>192.168.1.1</code>, <code>192.168.0.1</code> or <code>10.0.0.1</code>.) Some routers are set up in their own app instead; see the list below.</li>
         <li>Sign in. The password is usually on a sticker on the router, unless you changed it.</li>
         <li>Find <strong>UPnP</strong> or <strong>NAT-PMP</strong>, turn it on, and click <strong>Save</strong> (or Apply). Selecting Enable isn’t enough on most routers: nothing changes until you save. Where it lives for common routers is below. Leave the other settings on that page as they are.</li>
@@ -40,7 +68,7 @@
       </ol>
 
       <h2>Check that it works</h2>
-      <ol>
+      <ol class="steps">
         <li>On your iPhone, turn Wi-Fi off in the <strong>Settings</strong> app. Not in Control Center: that only disconnects from your network, and your iPhone can still reach a Mac in the same room directly, so the test would pass without the internet.</li>
         <li>Open DuoBook and tap your Mac under <strong>Your Macs</strong>. (Don’t tap Pair: pairing only works at home, on the same Wi-Fi as the Mac.)</li>
         <li>It connects over the internet. To see it, turn on DuoBook → Settings → <strong>Show connection speed</strong>: DuoBook shows “Internet” next to the speed instead of “Wi-Fi”. DuoBook Host’s menu says <em>Over the internet</em>.</li>
@@ -49,11 +77,12 @@
 
       <h2>Where to find it</h2>
       <p>Menus change between models and updates, so these are the usual places. If yours looks different, search the web for your router’s model and “UPnP”.</p>
+      <div class="list">
       <details><summary>Apple AirPort</summary>
         <p>NAT-PMP is on by default. To check: AirPort Utility → select your base station → Edit → Network → <strong>Enable NAT Port Mapping Protocol</strong>.</p></details>
       <details><summary>eero</summary>
         <p>In the eero app: Settings → Advanced networking → <strong>UPnP</strong>. (Older versions of the app: Settings → Network settings → Advanced settings → UPnP.) If your eero plugs into your provider’s modem, also check that the modem isn’t a router too: see <a href="#two-routers">two routers</a>.</p></details>
-      <details><summary>Google Nest Wifi and Google Wifi</summary>
+      <details><summary>Google Nest Wifi, Google Wifi</summary>
         <p>In the Google Home app: Wi-Fi → Settings → Advanced networking → <strong>UPnP</strong>.</p></details>
       <details><summary>NETGEAR (Nighthawk, Orbi)</summary>
         <p>Go to <code>routerlogin.net</code> (Orbi: <code>orbilogin.com</code>) → Advanced → Advanced Setup → UPnP → <strong>Turn UPnP On</strong> → Apply.</p></details>
@@ -78,8 +107,10 @@
         <p>These gateways share the same setup page. Go to <code>10.0.0.1</code> and sign in → Advanced → Device Discovery → <strong>UPnP: Enable</strong> → <strong>Save</strong>. Leave Advertisement Period, Time To Live and Zero Config as they are: DuoBook doesn’t need them. (Tested on a Vidéotron Helix Fi.)</p></details>
       <details><summary>Bell Home Hub</summary>
         <p>Go to <code>192.168.2.1</code> → Advanced tools and settings → <strong>UPnP</strong>.</p></details>
+      </div>
 
       <h2>Still not working?</h2>
+      <div class="list">
       <details id="upnp-on"><summary>UPnP is on, but it still doesn’t work</summary>
         <p>Then something in front of your router is usually in the way: your router can only open a door in itself, not in another box between it and the internet. Find your router’s own internet address (its <strong>WAN</strong> or <strong>external</strong> IP, on its status page or in its app) and compare it with the address a “what is my IP” web search shows:</p>
         <ul>
@@ -106,16 +137,19 @@
         <p>DuoBook Host only sees doors it opened itself, so it keeps saying <em>Away from home stopped working</em>: that’s expected. If your provider changes your home’s address now and then, update the Direct address when connecting stops working. DuoBook Anywhere has neither problem.</p></details>
       <details><summary>There’s no UPnP or NAT-PMP setting</summary>
         <p>Some office and building networks don’t offer it. Use the VPN option above instead.</p></details>
+      </div>
 
       <h2>Is it safe?</h2>
       <p>Only iPhones you paired can connect, and pairing only works on your own Wi-Fi with a code shown on both screens. Every connection is encrypted end to end. UPnP lets apps on your home network ask the router to open a door for themselves, so turn it on only if you trust the devices on your network. You can turn it off again any time.</p>
-      <p class="note">Questions? Write to <a href="mailto:support@getduobook.com">support@getduobook.com</a> with your router’s brand and model.</p>
-    </article>
+      <p>Questions? Write to <a href="mailto:support@getduobook.com">support@getduobook.com</a> with your router’s brand and model.</p>
+    </div>
+  </main>
 
-    <footer class="site">
-      <p><a href="../">Home</a><a href="../mac/">DuoBook Host for Mac</a><a href="../support/">Support</a><a href="../privacy/">Privacy</a></p>
-      <p>© 2026 Mehdi Chitsaz</p>
-    </footer>
-  </div>
+  <footer>
+    <p><a href="../">Home</a><a href="../mac/">DuoBook Host for Mac</a><a href="../web/">DuoBook on the web</a><a href="../support/">Support</a><a href="../router/">Away from home</a><a href="../privacy/">Privacy</a><a href="https://instagram.com/duobook.app">Instagram</a><a href="mailto:support@getduobook.com">support@getduobook.com</a></p>
+    <p>© 2026 Mehdi Chitsaz</p>
+    <!-- languages --><p class="languages"><a href="../router/" lang="en" hreflang="en" data-language="en" aria-current="true">English</a><a href="../fr/router/" lang="fr" hreflang="fr" data-language="fr">Français</a><a href="../fr-ca/router/" lang="fr-CA" hreflang="fr-CA" data-language="fr-ca">Français (Canada)</a><a href="../es/router/" lang="es" hreflang="es" data-language="es">Español</a><a href="../de/router/" lang="de" hreflang="de" data-language="de">Deutsch</a><a href="../it/router/" lang="it" hreflang="it" data-language="it">Italiano</a><a href="../pt-br/router/" lang="pt-BR" hreflang="pt-BR" data-language="pt-br">Português (Brasil)</a><a href="../nl/router/" lang="nl" hreflang="nl" data-language="nl">Nederlands</a><a href="../sv/router/" lang="sv" hreflang="sv" data-language="sv">Svenska</a><a href="../pl/router/" lang="pl" hreflang="pl" data-language="pl">Polski</a><a href="../tr/router/" lang="tr" hreflang="tr" data-language="tr">Türkçe</a><a href="../ru/router/" lang="ru" hreflang="ru" data-language="ru">Русский</a><a href="../ar/router/" lang="ar" hreflang="ar" data-language="ar">العربية</a><a href="../he/router/" lang="he" hreflang="he" data-language="he">עברית</a><a href="../ja/router/" lang="ja" hreflang="ja" data-language="ja">日本語</a><a href="../ko/router/" lang="ko" hreflang="ko" data-language="ko">한국어</a><a href="../zh-hans/router/" lang="zh-Hans" hreflang="zh-Hans" data-language="zh-hans">简体中文</a><a href="../zh-hant/router/" lang="zh-Hant" hreflang="zh-Hant" data-language="zh-hant">繁體中文</a></p><!-- /languages -->
+  </footer>
+  <script src="../site.js" defer></script>
 </body>
 </html>

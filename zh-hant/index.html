@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DuoBook – 用 iPhone 控制你的 Mac</title>
+  <meta name="description" content="把 iPhone 變成 Mac 筆記型電腦：即時顯示 Mac 的螢幕，搭配完整的 Mac 鍵盤和觸控式軌跡板。隨處可用。iPhone Duo 和每一部 iPhone 皆可免費使用。">
+  <meta property="og:title" content="DuoBook – 用 iPhone 控制你的 Mac">
+  <meta property="og:description" content="把 iPhone 變成 Mac 筆記型電腦：即時顯示 Mac 的螢幕，搭配完整的 Mac 鍵盤和觸控式軌跡板。隨處可用。iPhone Duo 和每一部 iPhone 皆可免費使用。">
+  <meta property="og:image" content="https://getduobook.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="apple-itunes-app" content="app-id=6826643457">
+  <link rel="icon" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/icon.png">
+  <link rel="preload" as="image" href="../assets/home/open/00.webp">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../home.css">
+  <script>document.documentElement.className = "js"</script>
+  <link rel="canonical" href="https://getduobook.com/zh-hant/">
+  <!-- languages -->
+  <link rel="alternate" hreflang="en" href="https://getduobook.com/">
+  <link rel="alternate" hreflang="fr" href="https://getduobook.com/fr/">
+  <link rel="alternate" hreflang="fr-CA" href="https://getduobook.com/fr-ca/">
+  <link rel="alternate" hreflang="es" href="https://getduobook.com/es/">
+  <link rel="alternate" hreflang="de" href="https://getduobook.com/de/">
+  <link rel="alternate" hreflang="it" href="https://getduobook.com/it/">
+  <link rel="alternate" hreflang="pt-BR" href="https://getduobook.com/pt-br/">
+  <link rel="alternate" hreflang="nl" href="https://getduobook.com/nl/">
+  <link rel="alternate" hreflang="sv" href="https://getduobook.com/sv/">
+  <link rel="alternate" hreflang="pl" href="https://getduobook.com/pl/">
+  <link rel="alternate" hreflang="tr" href="https://getduobook.com/tr/">
+  <link rel="alternate" hreflang="ru" href="https://getduobook.com/ru/">
+  <link rel="alternate" hreflang="ar" href="https://getduobook.com/ar/">
+  <link rel="alternate" hreflang="he" href="https://getduobook.com/he/">
+  <link rel="alternate" hreflang="ja" href="https://getduobook.com/ja/">
+  <link rel="alternate" hreflang="ko" href="https://getduobook.com/ko/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://getduobook.com/zh-hans/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://getduobook.com/zh-hant/">
+  <link rel="alternate" hreflang="x-default" href="https://getduobook.com/">
+  <script src="../lang.js" data-page=""></script>
+  <!-- /languages -->
+  <meta property="og:url" content="https://getduobook.com/zh-hant/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DuoBook">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "DuoBook: Pocket Mac",
+  "alternateName": "DuoBook",
+  "operatingSystem": "iOS 17 or later",
+  "applicationCategory": "UtilitiesApplication",
+  "url": "https://getduobook.com/zh-hant/",
+  "downloadUrl": "https://apps.apple.com/app/id6826643457",
+  "installUrl": "https://apps.apple.com/app/id6826643457",
+  "image": "https://getduobook.com/assets/og-image.png",
+  "screenshot": "https://getduobook.com/assets/launch-hero.jpg",
+  "softwareVersion": "2.0",
+  "inLanguage": ["en", "fr", "es", "de", "it", "pt-BR", "ja", "ko", "zh-Hans", "zh-Hant", "ar", "he", "nl", "pl", "ru", "sv", "tr"],
+  "description": "用 iPhone 控制你的 Mac：即時顯示 Mac 的螢幕，搭配完整的 Mac 鍵盤和觸控式軌跡板，在家或在任何地方都能用。把 iPhone Duo 像筆記型電腦一樣摺疊，或使用任何一部 iPhone。",
+  "featureList": ["Your Mac’s screen, live, on your iPhone", "Full Mac keyboard with the top row and Touch ID key", "Multi-touch trackpad with Mission Control gestures", "Works from anywhere with DuoBook Anywhere", "Your Mac in any web browser, such as a car’s or another computer’s", "Encrypted end to end", "45 looks, from the 1984 Macintosh to today’s MacBook Pro"],
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="./"><img src="../assets/icon.png" alt="" width="28" height="28">DuoBook</a>
+    <nav><a href="mac/">Mac App</a><a class="wide" href="support/">支援</a><a class="open-web" href="web/">瀏覽器</a><a class="get" href="https://apps.apple.com/app/id6826643457">取得</a></nav>
+  </header>
+
+  <main>
+    <!-- The lid opens as you scroll: home.js draws assets/home/open/ on the canvas. -->
+    <section class="open" id="open">
+      <div class="stage">
+        <img class="still" src="../assets/home/open/59.webp" width="1600" height="1000" alt="像筆記型電腦一樣摺疊的 iPhone Duo：上方是 Mac 桌面，下方是 Mac 鍵盤和觸控式軌跡板">
+        <canvas aria-hidden="true"></canvas>
+        <div class="hero">
+          <p class="eyebrow">DuoBook</p>
+          <h1>你的 Mac，<br><span class="grad">就在口袋裡。</span></h1>
+          <p class="sub">用 iPhone Duo 和每一部 iPhone 控制你的 Mac。免費。</p>
+          <div class="cta">
+            <a class="badge" href="https://apps.apple.com/app/id6826643457"><img src="../assets/app-store-badge.svg" alt="在 App Store 下載" width="150" height="50"></a>
+            <span class="row"><a class="button" href="mac/">取得 Mac 版 DuoBook Host</a><a class="button" href="web/">在瀏覽器中使用</a></div>
+        </div>
+        <div class="after" aria-hidden="true"><p>打開，<br>就是你的 Mac。</p></div>
+      </div>
+    </section>
+
+    <section class="statement">
+      <p class="lit">Mac 的螢幕即時呈現，下方是完整的 Mac 鍵盤和觸控式軌跡板。把 iPhone Duo 像筆記型電腦一樣摺疊，或使用任何一部 iPhone。在家，或在任何地方。</p>
+    </section>
+
+    <section class="center" id="browser">
+      <p class="eyebrow reveal">新增</p>
+      <h2 class="reveal">任何瀏覽器裡，<br>都有你的 Mac。</h2>
+      <p class="sub reveal">停好的汽車螢幕上，或另一台電腦上。用 iPhone 掃描代碼並批准，你的 Mac 就出現了。</p>
+      <p class="cta reveal"><a class="button solid" href="web/">打開 DuoBook 網頁版</a></p>
+      <div class="browser reveal">
+        <div class="screen"><img src="../assets/home/browser-page.webp" width="1920" height="1200" loading="lazy" alt="DuoBook 網頁中的 Mac 桌面，帶有 esc、tab、聲音、鍵盤和全螢幕按鈕"></div>
+        <img class="phone" src="../assets/home/phone-browser.webp" width="800" height="1640" loading="lazy" alt="iPhone 上的 DuoBook 詢問「我的車」能否使用這台 Mac：記住、僅此一次或不允許">
+      </div>
+      <div class="facts reveal">
+        <p><b>僅此一次。</b> 適合不屬於你的電腦。一中斷連線，就會被忘記。</p>
+        <p><b>聲音、鍵盤和觸控式軌跡板。</b> 像坐在 Mac 前一樣工作。</p>
+        <p><b>包含在 DuoBook Anywhere 中。</b> 瀏覽器與你的 Mac 之間採用端對端加密。</p>
+      </div>
+    </section>
+
+    <section class="center">
+      <h2 class="reveal">你熟悉的每一個按鍵。</h2>
+      <p class="sub reveal">完整的 Mac 鍵盤，頂排按鍵、Touch ID 鍵和 ⌘ ⌥ ⌃ 都在手指習慣的位置。</p>
+      <img class="wide-shot reveal" src="../assets/home/keyboard.webp" width="2400" height="1350" loading="lazy" alt="像筆記型電腦一樣摺疊的 iPhone Duo 上，DuoBook 的 Mac 鍵盤和觸控式軌跡板特寫">
+      <div class="facts reveal">
+        <p><b>會響。</b> 真實的按鍵聲，還有感覺得到的點按回饋。</p>
+        <p><b>會鎖。</b> 按下 Touch ID 鍵，鎖定你的 Mac。</p>
+        <p><b>會說你的語言。</b> 聽寫、表情符號和 iPhone 的鍵盤同樣可用。</p>
+      </div>
+    </section>
+
+    <section class="pad center">
+      <h2 class="reveal">真正的觸控式軌跡板。</h2>
+      <p class="sub reveal">手指早已熟悉的每一個手勢。</p>
+      <div class="gestures reveal">
+        <div><svg viewBox="0 0 120 90"><rect x="4" y="4" width="112" height="82" rx="12"/><circle class="tap" cx="60" cy="45" r="9"/></svg><b>點一下</b><span>按一下</span></div>
+        <div><svg viewBox="0 0 120 90"><rect x="4" y="4" width="112" height="82" rx="12"/><g class="scroll"><circle cx="50" cy="45" r="8"/><circle cx="72" cy="42" r="8"/></g></svg><b>兩指</b><span>捲動或按右鍵</span></div>
+        <div><svg viewBox="0 0 120 90"><rect x="4" y="4" width="112" height="82" rx="12"/><circle class="pinch-a" cx="60" cy="45" r="8"/><circle class="pinch-b" cx="60" cy="45" r="8"/></svg><b>捏合</b><span>縮放</span></div>
+        <div><svg viewBox="0 0 120 90"><rect x="4" y="4" width="112" height="82" rx="12"/><g class="swipe"><circle cx="40" cy="48" r="8"/><circle cx="60" cy="42" r="8"/><circle cx="80" cy="46" r="8"/></g></svg><b>三指</b><span>切換桌面</span></div>
+      </div>
+    </section>
+
+    <section class="center every">
+      <h2 class="reveal">在 iPhone Duo 上。<br><span class="grad">也在每一部 iPhone 上。</span></h2>
+      <p class="sub reveal">沒有 iPhone Duo？在任何執行 iOS 17 或以上版本的 iPhone 上，都有同樣的 Mac、鍵盤和觸控式軌跡板。</p>
+      <img class="wide-shot reveal" src="../assets/home/every-iphone.webp" width="2400" height="1400" loading="lazy" alt="一部 iPhone 立在像筆記型電腦一樣摺疊的 iPhone Duo 旁邊，兩者都在鍵盤和觸控式軌跡板上方顯示 Mac 桌面">
+    </section>
+
+    <div class="light">
+      <section class="looks" id="looks">
+        <h2 class="reveal">Apple 四十年。<br>45 款外觀。</h2>
+        <p class="sub reveal">把 DuoBook 裝扮成現今的 MacBook Pro、1984 年的 Macintosh，以及兩者之間的幾乎每一款。每款外觀都有自己的按鍵、觸控式軌跡板、聲音和上蓋。</p>
+        <div class="picker reveal">
+          <div class="machine"><img src="../assets/home/look-space-black.webp" width="1000" height="1000" loading="lazy" alt="DuoBook: MacBook Pro"></div>
+          <p class="name" aria-live="polite"><b>MacBook Pro</b><span>今日</span></p>
+          <div class="chips" role="group" aria-label="選擇外觀">
+            <button aria-pressed="true" data-look="space-black" data-year="今日" style="--c:#2d2d30">MacBook Pro</button>
+            <button aria-pressed="false" data-look="neo-citrus" data-year="今日，柑橘色" style="--c:#e4e18d">MacBook Neo</button>
+            <button aria-pressed="false" data-look="imac-g4" data-year="2002" style="--c:#ffffff">iMac G4</button>
+            <button aria-pressed="false" data-look="tangerine" data-year="1999" style="--c:#f08a24">iBook</button>
+            <button aria-pressed="false" data-look="bondi-blue" data-year="1998" style="--c:#1e9da8">iMac G3</button>
+            <button aria-pressed="false" data-look="powerbook-100" data-year="1991" style="--c:#4a4a4d">PowerBook</button>
+            <button aria-pressed="false" data-look="macintosh" data-year="1984" style="--c:#d8cdb4">Macintosh</button>
+            <button aria-pressed="false" data-look="apple-iie" data-year="1983" style="--c:#b7a98c">Apple IIe</button>
+          </div>
+        </div>
+        <p class="small">17 款外觀免費。其餘包含在一次性購買的 Classics 中。</p>
+      </section>
+
+      <section class="lids">
+        <h2 class="reveal">闔上，就是上蓋。</h2>
+        <p class="sub reveal">在 iPhone Duo 上設計你自己的上蓋：選擇顏色和質感，再加上圓環、條紋、姓名縮寫或照片。</p>
+        <div class="strip" tabindex="0" aria-label="上蓋設計">
+          <img src="../assets/home/lid-cherry-rings.webp" width="700" height="485" loading="lazy" alt="帶有發光圓環的櫻桃紅上蓋">
+          <img src="../assets/home/lid-sky-initials.webp" width="700" height="485" loading="lazy" alt="帶有姓名縮寫的天藍色上蓋">
+          <img src="../assets/home/lid-midnight-rings.webp" width="700" height="485" loading="lazy" alt="帶有發光圓環的午夜藍上蓋">
+          <img src="../assets/home/lid-tangerine-monogram.webp" width="700" height="485" loading="lazy" alt="帶有字母組合圖案的橘色上蓋">
+          <img src="../assets/home/lid-lilac-stripes.webp" width="700" height="485" loading="lazy" alt="帶有條紋的淡紫色上蓋">
+          <img src="../assets/home/lid-teal-clear.webp" width="700" height="485" loading="lazy" alt="帶有圓環的半透明藍綠色上蓋">
+          <img src="../assets/home/lid-silver-rings.webp" width="700" height="485" loading="lazy" alt="帶有圓環的銀色上蓋">
+          <img src="../assets/home/lid-rose-stripes.webp" width="700" height="485" loading="lazy" alt="帶有條紋的玫瑰色上蓋">
+        </div>
+      </section>
+
+      <section class="tiles">
+        <h2 class="reveal">為真正的工作而生。</h2>
+        <div class="grid">
+          <article class="tile dark tall reveal">
+            <div><h3>Mac 在家。<br>你在任何地方。</h3><p>無論在什麼網路、什麼路由器後面，DuoBook Anywhere 都能連上你的 Mac。不需設定，第一週免費。或者免費使用你自己的路由器。</p></div>
+            <img src="../assets/home/phone-train.webp" width="800" height="1640" loading="lazy" alt="iPhone 上顯示的 Mac 程式碼編輯器，下方是鍵盤和觸控式軌跡板">
+          </article>
+          <article class="tile tall sunset reveal">
+            <div><h3>Mac 的狀態，一目了然。</h3><p>用小工具和控制中心裡的按鈕，點一下即可連線、鎖定或喚醒你的 Mac。</p></div>
+            <img src="../assets/home/phone-widgets.webp" width="800" height="1640" loading="lazy" alt="iPhone 主畫面上的 DuoBook 小工具">
+          </article>
+          <article class="tile reveal">
+            <div><h3>端對端加密。</h3><p>用兩個螢幕上都顯示的 6 位數代碼配對一次。此後，只有你的 iPhone 和 Mac 擁有密鑰。不需建立帳號。</p></div>
+            <div class="code" aria-hidden="true"><i>4</i><i>1</i><i>7</i><i>9</i><i>0</i><i>2</i></div>
+          </article>
+          <article class="tile reveal">
+            <div><h3>一切隨身。</h3><p>聽到 Mac 的聲音。雙向拷貝和貼上。傳送照片和檔案。打開任何 App，切換螢幕，喚醒睡眠中的 Mac。</p></div>
+            <ul class="pills" aria-hidden="true"><li>聲音</li><li>拷貝和貼上</li><li>照片</li><li>檔案</li><li>聽寫</li><li>每個螢幕</li><li>喚醒</li></ul>
+          </article>
+          <article class="tile wide reveal">
+            <div><h3>iPad 上也行。</h3><p>更大的 Mac，同樣的鍵盤和觸控式軌跡板。為每台 Mac 打開一個視窗，或接上顯示器或電視，讓 Mac 填滿整個螢幕。</p></div>
+            <img src="../assets/home/ipad.webp" width="1200" height="1600" loading="lazy" alt="iPad 在完整的鍵盤和觸控式軌跡板上方顯示 Mac 桌面">
+          </article>
+        </div>
+      </section>
+
+      <section class="setup">
+        <h2 class="reveal">一分鐘設定完成。</h2>
+        <ol class="reveal">
+          <li><b>取得 DuoBook</b><span>在 <a href="https://apps.apple.com/app/id6826643457">App Store</a> 免費下載。</span></li>
+          <li><b>取得 DuoBook Host</b><span>適用於 Mac 的免費選單列 App。<a href="mac/">下載</a></span></li>
+          <li><b>配對一次</b><span>確認代碼一致，按一下「配對」，就可以開始輸入。</span></li>
+        </ol>
+        <p class="small">身邊沒有 Mac？DuoBook 內建了一台示範用 Mac。</p>
+      </section>
+    </div>
+
+    <section class="center last" id="get">
+      <img src="../assets/icon.png" width="112" height="112" loading="lazy" alt="">
+      <h2 class="reveal">把你的 Mac <br><span class="grad">放進口袋。</span></h2>
+      <div class="cta reveal">
+        <a class="badge" href="https://apps.apple.com/app/id6826643457"><img src="../assets/app-store-badge.svg" alt="在 App Store 下載" width="150" height="50"></a>
+        <span class="row"><a class="button" href="mac/">取得 Mac 版 DuoBook Host</a><a class="button" href="web/">在瀏覽器中使用</a></div>
+      <p class="small">免費。適用於 iPhone Duo 和任何執行 iOS 17 或以上版本的 iPhone。需要執行 macOS 14 或以上版本的 Mac。</p>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="mac/">適用於 Mac 的 DuoBook Host</a><a href="web/">DuoBook 網頁版</a><a href="support/">支援</a><a href="router/">外出時</a><a href="privacy/">隱私權</a><a href="https://instagram.com/duobook.app">Instagram</a><a href="mailto:support@getduobook.com">support@getduobook.com</a></p>
+    <p>© 2026 Mehdi Chitsaz</p>
+    <!-- languages --><p class="languages"><a href="../" lang="en" hreflang="en" data-language="en">English</a><a href="../fr/" lang="fr" hreflang="fr" data-language="fr">Français</a><a href="../fr-ca/" lang="fr-CA" hreflang="fr-CA" data-language="fr-ca">Français (Canada)</a><a href="../es/" lang="es" hreflang="es" data-language="es">Español</a><a href="../de/" lang="de" hreflang="de" data-language="de">Deutsch</a><a href="../it/" lang="it" hreflang="it" data-language="it">Italiano</a><a href="../pt-br/" lang="pt-BR" hreflang="pt-BR" data-language="pt-br">Português (Brasil)</a><a href="../nl/" lang="nl" hreflang="nl" data-language="nl">Nederlands</a><a href="../sv/" lang="sv" hreflang="sv" data-language="sv">Svenska</a><a href="../pl/" lang="pl" hreflang="pl" data-language="pl">Polski</a><a href="../tr/" lang="tr" hreflang="tr" data-language="tr">Türkçe</a><a href="../ru/" lang="ru" hreflang="ru" data-language="ru">Русский</a><a href="../ar/" lang="ar" hreflang="ar" data-language="ar">العربية</a><a href="../he/" lang="he" hreflang="he" data-language="he">עברית</a><a href="../ja/" lang="ja" hreflang="ja" data-language="ja">日本語</a><a href="../ko/" lang="ko" hreflang="ko" data-language="ko">한국어</a><a href="../zh-hans/" lang="zh-Hans" hreflang="zh-Hans" data-language="zh-hans">简体中文</a><a href="../zh-hant/" lang="zh-Hant" hreflang="zh-Hant" data-language="zh-hant" aria-current="true">繁體中文</a></p><!-- /languages -->
+  </footer>
+  <script src="../site.js" defer></script>
+  <script src="../home.js" defer></script>
+</body>
+</html>

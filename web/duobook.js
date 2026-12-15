@@ -2,6 +2,7 @@
 // iPhone app (Sources/DuoKit: Relay.swift, FramedConnection.swift, SecureChannel.swift,
 // Protocol.swift), over a WebSocket the relay joins to the Mac's connection.
 
+import { t } from "./text.js";
 import * as dc from "./duocrypto.js";
 
 export const MessageType = {
@@ -20,14 +21,14 @@ export { b64, unb64 };
 /** Why a connection didn't work, in words for the page. */
 export function describeFailure(reason) {
   switch (reason) {
-    case "offline": return "Your Mac isn’t on DuoBook’s relay right now. Check that it’s awake, that DuoBook Host is open, and that DuoBook Anywhere is on in it.";
-    case "subscription": return "This needs DuoBook Anywhere. Open DuoBook on your iPhone (with DuoBook Anywhere) and connect to this Mac once through DuoBook Anywhere, then try again here.";
-    case "busy": return "DuoBook’s relay is busy, or this subscription is already in use on 4 devices. Try again in a moment.";
-    case "timeout": return "Your Mac didn’t answer. Check that it’s awake and try again.";
-    case "rejected": return "Your Mac doesn’t know this browser anymore (it was removed there). Pair it again.";
-    case "decrypt": return "The connection couldn’t be read. Pair this browser with your Mac again.";
-    case "closed": return "The connection closed.";
-    case "network": return "Couldn’t reach DuoBook’s relay. Check this device’s internet connection.";
+    case "offline": return t("Your Mac isn’t on DuoBook’s relay right now. Check that it’s awake, that DuoBook Host is open, and that DuoBook Anywhere is on in it.");
+    case "subscription": return t("This needs DuoBook Anywhere. Open DuoBook on your iPhone (with DuoBook Anywhere) and connect to this Mac once through DuoBook Anywhere, then try again here.");
+    case "busy": return t("DuoBook’s relay is busy, or this subscription is already in use on 4 devices. Try again in a moment.");
+    case "timeout": return t("Your Mac didn’t answer. Check that it’s awake and try again.");
+    case "rejected": return t("Your Mac doesn’t know this browser anymore (it was removed there). Pair it again.");
+    case "decrypt": return t("The connection couldn’t be read. Pair this browser with your Mac again.");
+    case "closed": return t("The connection closed.");
+    case "network": return t("Couldn’t reach DuoBook’s relay. Check this device’s internet connection.");
     default: return reason;
   }
 }

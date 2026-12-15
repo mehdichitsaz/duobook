@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>在外面使用 DuoBook：路由器设置（UPnP） – DuoBook</title>
+  <meta name="description" content="随处连上你的 Mac：在路由器上打开 UPnP 或 NAT-PMP，或使用无需设置的 DuoBook Anywhere。">
+  <link rel="icon" href="../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/icon.png">
+  <link rel="stylesheet" href="../../styles.css">
+  <script>document.documentElement.className = "js"</script>
+  <link rel="canonical" href="https://getduobook.com/zh-hans/router/">
+  <!-- languages -->
+  <link rel="alternate" hreflang="en" href="https://getduobook.com/router/">
+  <link rel="alternate" hreflang="fr" href="https://getduobook.com/fr/router/">
+  <link rel="alternate" hreflang="fr-CA" href="https://getduobook.com/fr-ca/router/">
+  <link rel="alternate" hreflang="es" href="https://getduobook.com/es/router/">
+  <link rel="alternate" hreflang="de" href="https://getduobook.com/de/router/">
+  <link rel="alternate" hreflang="it" href="https://getduobook.com/it/router/">
+  <link rel="alternate" hreflang="pt-BR" href="https://getduobook.com/pt-br/router/">
+  <link rel="alternate" hreflang="nl" href="https://getduobook.com/nl/router/">
+  <link rel="alternate" hreflang="sv" href="https://getduobook.com/sv/router/">
+  <link rel="alternate" hreflang="pl" href="https://getduobook.com/pl/router/">
+  <link rel="alternate" hreflang="tr" href="https://getduobook.com/tr/router/">
+  <link rel="alternate" hreflang="ru" href="https://getduobook.com/ru/router/">
+  <link rel="alternate" hreflang="ar" href="https://getduobook.com/ar/router/">
+  <link rel="alternate" hreflang="he" href="https://getduobook.com/he/router/">
+  <link rel="alternate" hreflang="ja" href="https://getduobook.com/ja/router/">
+  <link rel="alternate" hreflang="ko" href="https://getduobook.com/ko/router/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://getduobook.com/zh-hans/router/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://getduobook.com/zh-hant/router/">
+  <link rel="alternate" hreflang="x-default" href="https://getduobook.com/router/">
+  <script src="../../lang.js" data-page="router/"></script>
+  <!-- /languages -->
+  <meta property="og:title" content="在外面使用 DuoBook：路由器设置（UPnP） – DuoBook">
+  <meta property="og:description" content="随处连上你的 Mac：在路由器上打开 UPnP 或 NAT-PMP，或使用无需设置的 DuoBook Anywhere。">
+  <meta property="og:image" content="https://getduobook.com/assets/og-image.png">
+  <meta property="og:url" content="https://getduobook.com/zh-hans/router/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DuoBook">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="apple-itunes-app" content="app-id=6826643457">
+</head>
+<body class="paper">
+  <header class="bar on-light">
+    <a class="brand" href="../"><img src="../../assets/icon.png" alt="" width="28" height="28">DuoBook</a>
+    <nav><a href="../mac/">Mac App</a><a class="wide" href="../support/">支持</a><a class="open-web" href="../web/">浏览器</a><a class="get" href="https://apps.apple.com/app/id6826643457">获取</a></nav>
+  </header>
+
+  <main>
+    <section class="top">
+      <h1>出门在外，<br>也用 DuoBook。</h1>
+      <p class="sub">两种随处连上 Mac 的方式，都是端对端加密。</p>
+      <div class="cards two">
+        <article class="card"><h3>DuoBook Anywhere</h3><p>最简单的方式，就在 App 中：无需设置，从任何网络都能连上你的 Mac。可选订阅，可免费试用一周。</p><a class="button solid" href="https://apps.apple.com/app/id6826643457">获取 DuoBook</a></article>
+        <article class="card"><h3>你自己的路由器</h3><p>免费。在路由器上打开一项设置，其余的交给 DuoBook Host。本页会告诉你怎么做。</p><a class="button" href="#turn-it-on">开始设置</a></article>
+      </div>
+    </section>
+    <div class="doc">
+      <h2 id="turn-it-on">打开它</h2>
+      <p>打开<strong>随处访问</strong>后，DuoBook Host 会请求路由器允许你的 iPhone 从互联网进入。路由器通过名为 <strong>UPnP</strong>（有时显示为“Universal Plug and Play”）或 <strong>NAT-PMP</strong> 的设置来实现。如果 DuoBook Host 显示<em>“你的路由器没有转发 DuoBook”</em>，说明该设置已关闭。打开一次即可。如果 UPnP 已经打开，而 DuoBook Host 仍显示<em>外出访问已停止工作</em>，请参阅<a href="#upnp-on">UPnP 已打开，但仍无法使用</a>。</p>
+      <ol class="steps">
+        <li>在 Mac 上，从菜单栏打开 DuoBook Host，进入<strong>设置</strong>，然后点按<strong>打开路由器设置</strong>。路由器的页面会在浏览器中打开。（也可以自己输入地址：通常是 <code>192.168.1.1</code>、<code>192.168.0.1</code> 或 <code>10.0.0.1</code>。）有些路由器要在自己的 App 中设置；请参阅下面的列表。</li>
+        <li>登录。如果没有更改过，密码通常在路由器的标签上。</li>
+        <li>找到 <strong>UPnP</strong> 或 <strong>NAT-PMP</strong>，将其打开，然后点按<strong>保存</strong>（或“应用”）。在大多数路由器上，只选择“启用”还不够：保存之后才会生效。常见路由器上的位置见下文。该页面上的其他设置请保持不变。</li>
+        <li>回到 DuoBook Host，关闭<strong>随处访问</strong>，然后重新打开。现在应该会显示路由器正在转发 DuoBook。如果仍没有，请退出 DuoBook Host 并重新打开（它也会每两分钟自动尝试一次）。</li>
+        <li>就这么简单：iPhone 会在你自己的 iCloud 中找到 Mac 的地址，并从任何地方连接。（每次在家连接时，它也会记下地址。）</li>
+      </ol>
+
+      <h2>检查是否可用</h2>
+      <ol class="steps">
+        <li>在 iPhone 的<strong>设置</strong> App 中关闭 Wi-Fi。不要在控制中心关闭：那样只会断开你的网络，iPhone 仍能直接连上同一房间里的 Mac，即使没有互联网，测试也会成功。</li>
+        <li>打开 DuoBook，然后在<strong>你的 Mac</strong>下轻点你的 Mac。（不要轻点“配对”：只有在家中与 Mac 处于同一个 Wi-Fi 网络时才能配对。）</li>
+        <li>它会通过互联网连接。要查看，请打开 DuoBook → 设置 → <strong>显示连接速度</strong>：DuoBook 会在速度旁显示“互联网”，而不是“Wi-Fi”。DuoBook Host 的菜单会显示<em>通过互联网</em>。</li>
+      </ol>
+      <p>在外面时，“自动”画质会使用更轻量的画面来节省蜂窝数据。要让画面更清晰，请在 DuoBook 的设置中（或连接时在 ⋯ 菜单中）将画质设为“高”。</p>
+
+      <h2>在哪里找到它</h2>
+      <p>菜单会因型号和更新而不同，以下是常见位置。如果你的不一样，请在网上搜索路由器型号加“UPnP”。</p>
+      <div class="list">
+      <details><summary>Apple AirPort</summary>
+        <p>NAT-PMP 默认打开。要检查：AirPort 实用工具 → 选择你的基站 → 编辑 → 网络 → <strong>启用 NAT 端口映射协议</strong>。</p></details>
+      <details><summary>eero</summary>
+        <p>在 eero App 中：Settings → Advanced networking → <strong>UPnP</strong>。（旧版 App：Settings → Network settings → Advanced settings → UPnP。）如果 eero 接在运营商的调制解调器上，还要检查调制解调器本身是不是路由器：请参阅<a href="#two-routers">两台路由器</a>。</p></details>
+      <details><summary>Google Nest Wifi, Google Wifi</summary>
+        <p>在 Google Home App 中：Wi-Fi → 设置 → 高级网络 → <strong>UPnP</strong>。</p></details>
+      <details><summary>NETGEAR (Nighthawk, Orbi)</summary>
+        <p>前往 <code>routerlogin.net</code>（Orbi：<code>orbilogin.com</code>） → Advanced → Advanced Setup → UPnP → <strong>Turn UPnP On</strong> → Apply。</p></details>
+      <details><summary>TP-Link (Archer, Deco)</summary>
+        <p>Archer：前往 <code>tplinkwifi.net</code> → Advanced → NAT Forwarding → <strong>UPnP</strong>。Deco：在 Deco App 中，More → Advanced → <strong>UPnP</strong>。</p></details>
+      <details><summary>ASUS</summary>
+        <p>前往 <code>router.asus.com</code> → WAN → Internet Connection → <strong>Enable UPnP: Yes</strong> → Apply。</p></details>
+      <details><summary>Linksys</summary>
+        <p>前往 <code>myrouter.local</code>（或 Linksys App） → Connectivity → Administration → <strong>UPnP</strong>。</p></details>
+      <details id="unifi"><summary>Ubiquiti UniFi (Dream Machine, Dream Router, Cloud Gateway)</summary>
+        <p>适用于 UniFi Dream Machine Pro、Dream Machine、Dream Router、Cloud Gateway 和其他 UniFi 网关。打开 <strong>UniFi Network</strong>（在 UniFi App 中、在 <code>unifi.ui.com</code>，或在浏览器中输入网关地址） → Settings → <strong>Internet</strong> → 打开 <strong>UPnP</strong> → <strong>Apply Changes</strong>。</p>
+        <p>Ubiquiti 建议在不需要时关闭 UPnP。要保持关闭，请在 UniFi Network 中自己转发端口：</p>
+        <ol>
+          <li>Client Devices → 你的 Mac → Settings → 打开 <strong>Fixed IP Address</strong>，让 Mac 的地址保持不变。（如果 Mac 使用 Wi-Fi，请先将其<a href="#port-forward">私有无线局域网地址</a>设为“固定”。）</li>
+          <li>Settings → Policy Engine → <strong>Port Forwarding</strong>（UniFi Network 9.3：Settings → Policy Table → Create New Policy → Port Forwarding）。命名为 DuoBook，选择你的 WAN，From: any，端口 <strong>7701</strong>，Forward IP Address：Mac 的地址，Forward Port <strong>7701</strong>，Protocol <strong>TCP</strong>。</li>
+          <li>在 iPhone 上，将你家的互联网地址输入 DuoBook 的<strong>直接地址</strong>，如<a href="#port-forward">自己转发端口</a>的第 3 步所示。如果 UPnP 之前是打开的，请先关闭：UPnP 已占用的端口无法再次转发。</li>
+        </ol>
+        <p>无论哪种方式，你的 UniFi 网关都需要有自己的公网地址。如果它的互联网（WAN）地址以 192.168、10、172.16 至 172.31 或 100.64 至 100.127 开头，说明它位于运营商设备或共用地址后面：请参阅<a href="#two-routers">两台路由器</a>或<a href="#cgnat">共用地址</a>。</p></details>
+      <details><summary>FRITZ!Box</summary>
+        <p>前往 <code>fritz.box</code> → Internet → Permit Access → Port Sharing → 编辑你的 Mac → 打开 <strong>Permit independent port sharing for this device</strong>。</p></details>
+      <details><summary>Xfinity, Rogers Ignite, Vidéotron Helix, Shaw</summary>
+        <p>这些网关的设置页面相同。前往 <code>10.0.0.1</code> 并登录 → Advanced → Device Discovery → <strong>UPnP: Enable</strong> → <strong>Save</strong>。Advertisement Period、Time To Live 和 Zero Config 请保持不变：DuoBook 不需要它们。（已在 Vidéotron Helix Fi 上测试。）</p></details>
+      <details><summary>Bell Home Hub</summary>
+        <p>前往 <code>192.168.2.1</code> → Advanced tools and settings → <strong>UPnP</strong>。</p></details>
+      </div>
+
+      <h2>仍然不行？</h2>
+      <div class="list">
+      <details id="upnp-on"><summary>UPnP 已打开，但仍无法使用</summary>
+        <p>这通常是因为路由器前面有东西挡着：路由器只能在自己身上开门，无法在它与互联网之间的另一台设备上开门。找到路由器的互联网地址（状态页面或 App 中的 <strong>WAN</strong> 或<strong>外部</strong> IP），并与在网上搜索“我的 IP 地址”时显示的地址比较：</p>
+        <ul>
+          <li><strong>两者相同：</strong> 你的路由器直接连接互联网。将 UPnP 关闭再打开，并重新启动路由器（有些路由器在更新后要这样做，UPnP 才能恢复工作），然后在 DuoBook Host 中将“随处访问”关闭再打开。如果仍无效，请<a href="#port-forward">自己转发端口</a>。</li>
+          <li><strong>以 192.168、10 或 172.16 至 172.31 开头：</strong> 你的路由器前面还有一台路由器。请参阅<a href="#two-routers">两台路由器</a>。</li>
+          <li><strong>以 100.64 至 100.127 开头：</strong> 运营商让许多家庭共用一个地址。请参阅<a href="#cgnat">共用地址</a>。</li>
+        </ul></details>
+      <details id="security"><summary>路由器已转发 DuoBook，但仍有东西拦截（Xfinity 等）</summary>
+        <p>DuoBook Host 1.3.5 及更高版本会从互联网检查 iPhone 是否真的能进入。如果显示<em>来自互联网的连接仍被拦截</em>，说明路由器已同意转发 DuoBook，但它的安全功能仍在拒绝外部连接。在 <strong>Xfinity</strong> 上，这是 <strong>xFi Advanced Security</strong>：在 Xfinity App 中打开 Advanced Security 并将其关闭（或在被阻止的活动列表中找到你的 Mac 并允许）。其他路由器的安全附加功能也可能这样，例如 NETGEAR Armor、TP-Link HomeShield 和 ASUS AiProtection。</p>
+        <p>DuoBook Host 每 30 分钟重新检查一次；将“随处访问”关闭再打开，则会立即检查。无论如何，你的连接都是安全的：只有已配对的 iPhone 才能进入，所有内容都端对端加密。</p></details>
+      <details id="two-routers"><summary>你有两台路由器（运营商的设备加上你自己的）</summary>
+        <p>许多运营商的调制解调器本身也是路由器（即“网关”，通常自带 Wi-Fi）。把你自己的路由器（eero、Orbi、Deco、Google Wifi…）接在上面时，它得到的是私有地址，上面的 UPnP 帮不上忙：DuoBook Host 只能到达它所连接的路由器，而前面的运营商设备挡住了路。位于你的路由器后面、处于桥接模式（或只用于 Wi-Fi）的路由器不算在内；关键是你的路由器与互联网之间的那台设备。</p>
+        <p>解决办法是只让其中一台充当路由器：将<strong>运营商的设备设为桥接模式</strong>（有时称为调制解调器模式、直通或 IP 直通；运营商可以协助），并在你自己的路由器上保持 UPnP 打开。或者将你自己的路由器设为桥接模式（eero：Settings → Advanced networking → DHCP &amp; NAT → Bridge），改在运营商的设备上打开 UPnP。两台都打开 UPnP 没有用。</p>
+        <p>如果两台都不能设为桥接模式，请在两台上都<a href="#port-forward">转发端口</a>：在运营商的设备上，将端口 7701 TCP 转发到你自己的路由器的地址；在你自己的路由器上，将端口 7701 TCP 转发到你的 Mac。</p></details>
+      <details id="cgnat"><summary>Starlink、5G 家庭互联网或共用地址（CGNAT）</summary>
+        <p>有些运营商让许多家庭共用一个互联网地址。Starlink 和大多数 5G 家庭互联网套餐（T-Mobile、Verizon 等）都是如此，一些有线和光纤运营商也一样。这时，路由器的任何设置都无法放行 DuoBook。你可以向运营商申请公网 IP 地址（有些会应要求免费提供），使用 <strong>DuoBook Anywhere</strong>，或在 Mac 和 iPhone 上使用 Tailscale 等免费 VPN，并将 Mac 的 Tailscale 地址输入 DuoBook → 设置 → 你的 Mac → 你的 Mac → 高级 → <strong>直接地址</strong>。</p></details>
+      <details id="port-forward"><summary>自己转发端口</summary>
+        <p>如果 UPnP 无法使用，可以手动开门：</p>
+        <ol>
+          <li>在路由器中，为 Mac 指定固定地址（通常称为<strong>保留地址</strong>或 DHCP 保留）。eero：Settings → Advanced networking → Reservations &amp; port forwarding → 添加你的 Mac。如果 Mac 使用 Wi-Fi，请先将系统设置 → Wi-Fi → 详细信息 → <strong>私有无线局域网地址</strong>设为“固定”（或“关闭”），这样路由器才能一直识别它。</li>
+          <li>将端口 <strong>7701</strong>（<strong>TCP</strong>）转发到你的 Mac。eero：轻点 Mac 的保留地址 → Open a port → 7701、TCP。</li>
+          <li>在 iPhone 上，在 DuoBook → 设置 → 你的 Mac → 你的 Mac → 高级 → <strong>直接地址</strong>中输入你家的互联网地址（搜索“我的 IP 地址”得到的地址），后面加上 <code>:7701</code>，例如 <code>203.0.113.24:7701</code>。</li>
+        </ol>
+        <p>DuoBook Host 只能看到它自己开的门，所以会一直显示<em>外出访问已停止工作</em>：这是正常的。如果运营商不时更换你家的地址，请在连接失效时更新“直接地址”。DuoBook Anywhere 没有这两个问题。</p></details>
+      <details><summary>没有 UPnP 或 NAT-PMP 设置</summary>
+        <p>有些办公室和大楼的网络不提供此设置。请改用上面的 VPN 方法。</p></details>
+      </div>
+
+      <h2>安全吗？</h2>
+      <p>只有你配对过的 iPhone 才能连接，而且只能在你自己的 Wi-Fi 上，用两块屏幕上都显示的代码配对。每次连接都端对端加密。UPnP 允许家庭网络中的 App 请求路由器为它们开门，因此请仅在信任网络中的设备时打开。你可以随时将其关闭。</p>
+      <p>有问题？请发邮件至 <a href="mailto:support@getduobook.com">support@getduobook.com</a>，并注明路由器的品牌和型号。</p>
+    </div>
+  </main>
+
+  <footer>
+    <p><a href="../">首页</a><a href="../mac/">适用于 Mac 的 DuoBook Host</a><a href="../web/">DuoBook 网页版</a><a href="../support/">支持</a><a href="../router/">外出时</a><a href="../privacy/">隐私</a><a href="https://instagram.com/duobook.app">Instagram</a><a href="mailto:support@getduobook.com">support@getduobook.com</a></p>
+    <p>© 2026 Mehdi Chitsaz</p>
+    <!-- languages --><p class="languages"><a href="../../router/" lang="en" hreflang="en" data-language="en">English</a><a href="../../fr/router/" lang="fr" hreflang="fr" data-language="fr">Français</a><a href="../../fr-ca/router/" lang="fr-CA" hreflang="fr-CA" data-language="fr-ca">Français (Canada)</a><a href="../../es/router/" lang="es" hreflang="es" data-language="es">Español</a><a href="../../de/router/" lang="de" hreflang="de" data-language="de">Deutsch</a><a href="../../it/router/" lang="it" hreflang="it" data-language="it">Italiano</a><a href="../../pt-br/router/" lang="pt-BR" hreflang="pt-BR" data-language="pt-br">Português (Brasil)</a><a href="../../nl/router/" lang="nl" hreflang="nl" data-language="nl">Nederlands</a><a href="../../sv/router/" lang="sv" hreflang="sv" data-language="sv">Svenska</a><a href="../../pl/router/" lang="pl" hreflang="pl" data-language="pl">Polski</a><a href="../../tr/router/" lang="tr" hreflang="tr" data-language="tr">Türkçe</a><a href="../../ru/router/" lang="ru" hreflang="ru" data-language="ru">Русский</a><a href="../../ar/router/" lang="ar" hreflang="ar" data-language="ar">العربية</a><a href="../../he/router/" lang="he" hreflang="he" data-language="he">עברית</a><a href="../../ja/router/" lang="ja" hreflang="ja" data-language="ja">日本語</a><a href="../../ko/router/" lang="ko" hreflang="ko" data-language="ko">한국어</a><a href="../../zh-hans/router/" lang="zh-Hans" hreflang="zh-Hans" data-language="zh-hans" aria-current="true">简体中文</a><a href="../../zh-hant/router/" lang="zh-Hant" hreflang="zh-Hant" data-language="zh-hant">繁體中文</a></p><!-- /languages -->
+  </footer>
+  <script src="../../site.js" defer></script>
+</body>
+</html>

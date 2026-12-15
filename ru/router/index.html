@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DuoBook вне дома: настройка роутера (UPnP) – DuoBook</title>
+  <meta name="description" content="Связывайтесь с Mac откуда угодно: включите UPnP или NAT-PMP на роутере или используйте DuoBook Anywhere без настройки.">
+  <link rel="icon" href="../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/icon.png">
+  <link rel="stylesheet" href="../../styles.css">
+  <script>document.documentElement.className = "js"</script>
+  <link rel="canonical" href="https://getduobook.com/ru/router/">
+  <!-- languages -->
+  <link rel="alternate" hreflang="en" href="https://getduobook.com/router/">
+  <link rel="alternate" hreflang="fr" href="https://getduobook.com/fr/router/">
+  <link rel="alternate" hreflang="fr-CA" href="https://getduobook.com/fr-ca/router/">
+  <link rel="alternate" hreflang="es" href="https://getduobook.com/es/router/">
+  <link rel="alternate" hreflang="de" href="https://getduobook.com/de/router/">
+  <link rel="alternate" hreflang="it" href="https://getduobook.com/it/router/">
+  <link rel="alternate" hreflang="pt-BR" href="https://getduobook.com/pt-br/router/">
+  <link rel="alternate" hreflang="nl" href="https://getduobook.com/nl/router/">
+  <link rel="alternate" hreflang="sv" href="https://getduobook.com/sv/router/">
+  <link rel="alternate" hreflang="pl" href="https://getduobook.com/pl/router/">
+  <link rel="alternate" hreflang="tr" href="https://getduobook.com/tr/router/">
+  <link rel="alternate" hreflang="ru" href="https://getduobook.com/ru/router/">
+  <link rel="alternate" hreflang="ar" href="https://getduobook.com/ar/router/">
+  <link rel="alternate" hreflang="he" href="https://getduobook.com/he/router/">
+  <link rel="alternate" hreflang="ja" href="https://getduobook.com/ja/router/">
+  <link rel="alternate" hreflang="ko" href="https://getduobook.com/ko/router/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://getduobook.com/zh-hans/router/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://getduobook.com/zh-hant/router/">
+  <link rel="alternate" hreflang="x-default" href="https://getduobook.com/router/">
+  <script src="../../lang.js" data-page="router/"></script>
+  <!-- /languages -->
+  <meta property="og:title" content="DuoBook вне дома: настройка роутера (UPnP) – DuoBook">
+  <meta property="og:description" content="Связывайтесь с Mac откуда угодно: включите UPnP или NAT-PMP на роутере или используйте DuoBook Anywhere без настройки.">
+  <meta property="og:image" content="https://getduobook.com/assets/og-image.png">
+  <meta property="og:url" content="https://getduobook.com/ru/router/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DuoBook">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="apple-itunes-app" content="app-id=6826643457">
+</head>
+<body class="paper">
+  <header class="bar on-light">
+    <a class="brand" href="../"><img src="../../assets/icon.png" alt="" width="28" height="28">DuoBook</a>
+    <nav><a href="../mac/">Приложение для Mac</a><a class="wide" href="../support/">Поддержка</a><a class="open-web" href="../web/">Браузер</a><a class="get" href="https://apps.apple.com/app/id6826643457">Загрузить</a></nav>
+  </header>
+
+  <main>
+    <section class="top">
+      <h1>DuoBook <br>вне дома.</h1>
+      <p class="sub">Два способа связаться с Mac откуда угодно, оба со сквозным шифрованием.</p>
+      <div class="cards two">
+        <article class="card"><h3>DuoBook Anywhere</h3><p>Самый простой способ, прямо в приложении: связывается с Mac из любой сети без настройки. Необязательная подписка с бесплатной неделей.</p><a class="button solid" href="https://apps.apple.com/app/id6826643457">Загрузите DuoBook</a></article>
+        <article class="card"><h3>Ваш собственный роутер</h3><p>Бесплатно. Включите одну настройку на роутере, а остальное сделает DuoBook Host. Эта страница покажет как.</p><a class="button" href="#turn-it-on">Настроить</a></article>
+      </div>
+    </section>
+    <div class="doc">
+      <h2 id="turn-it-on">Включите</h2>
+      <p>Когда <strong>Доступ отовсюду</strong> включено, DuoBook Host просит роутер впустить ваш iPhone из интернета. Роутеры делают это с помощью настройки <strong>UPnP</strong> (иногда «Universal Plug and Play») или <strong>NAT-PMP</strong>. Если DuoBook Host сообщает <em>«Роутер не перенаправляет DuoBook»</em>, эта настройка выключена. Включите её один раз, и готово. Если UPnP уже включён, а DuoBook Host по-прежнему сообщает <em>Доступ вне дома перестал работать</em>, см. <a href="#upnp-on">UPnP включён, но всё равно не работает</a>.</p>
+      <ol class="steps">
+        <li>На Mac откройте DuoBook Host в строке меню, затем <strong>Настройки</strong> и нажмите <strong>Открыть настройки роутера</strong>. Страница роутера откроется в браузере. (Или введите адрес сами: часто это <code>192.168.1.1</code>, <code>192.168.0.1</code> или <code>10.0.0.1</code>.) Некоторые роутеры настраиваются в собственном приложении; см. список ниже.</li>
+        <li>Войдите. Пароль обычно указан на наклейке на роутере, если вы его не меняли.</li>
+        <li>Найдите <strong>UPnP</strong> или <strong>NAT-PMP</strong>, включите и нажмите <strong>Сохранить</strong> (или «Применить»). На большинстве роутеров выбрать «Включить» недостаточно: ничего не изменится, пока вы не сохраните. Где это находится на распространённых роутерах, описано ниже. Остальные настройки на этой странице оставьте как есть.</li>
+        <li>Вернитесь в DuoBook Host, выключите <strong>Доступ отовсюду</strong> и включите снова. Теперь должно быть сказано, что роутер перенаправляет DuoBook. Если нет, завершите DuoBook Host и откройте его снова (он и сам пробует каждые две минуты).</li>
+        <li>Вот и всё: iPhone находит адрес Mac в вашем собственном iCloud и подключается откуда угодно. (Он также узнаёт его при каждом подключении дома.)</li>
+      </ol>
+
+      <h2>Проверьте, что всё работает</h2>
+      <ol class="steps">
+        <li>На iPhone выключите Wi-Fi в приложении <strong>Настройки</strong>. Не в Пункте управления: там вы только отключаетесь от своей сети, и iPhone всё ещё может напрямую связаться с Mac в той же комнате, поэтому проверка пройдёт даже без интернета.</li>
+        <li>Откройте DuoBook и коснитесь своего Mac в разделе <strong>Ваши Mac</strong>. (Не касайтесь «Создать пару»: создать пару можно только дома, в одной сети Wi-Fi с Mac.)</li>
+        <li>Подключение пойдёт через интернет. Чтобы это увидеть, включите DuoBook → Настройки → <strong>Показывать скорость соединения</strong>: рядом со скоростью DuoBook покажет «Интернет» вместо «Wi-Fi». В меню DuoBook Host будет <em>Через интернет</em>.</li>
+      </ol>
+      <p>Вне дома качество «Автоматически» использует более лёгкое изображение, чтобы экономить сотовые данные. Чтобы оно стало чётче, выберите высокое качество в настройках DuoBook (или в меню ⋯ во время подключения).</p>
+
+      <h2>Где это найти</h2>
+      <p>Меню отличаются в зависимости от модели и обновлений, поэтому здесь указаны обычные места. Если у вас иначе, найдите в интернете модель своего роутера и «UPnP».</p>
+      <div class="list">
+      <details><summary>Apple AirPort</summary>
+        <p>NAT-PMP включён по умолчанию. Чтобы проверить: Утилита AirPort → выберите базовую станцию → Изменить → Сеть → <strong>Включить протокол преобразования портов NAT</strong>.</p></details>
+      <details><summary>eero</summary>
+        <p>В приложении eero: Settings → Advanced networking → <strong>UPnP</strong>. (В старых версиях приложения: Settings → Network settings → Advanced settings → UPnP.) Если eero подключён к модему провайдера, проверьте также, не является ли модем сам роутером: см. <a href="#two-routers">два роутера</a>.</p></details>
+      <details><summary>Google Nest Wifi, Google Wifi</summary>
+        <p>В приложении Google Home: Wi-Fi → Настройки → Расширенные настройки сети → <strong>UPnP</strong>.</p></details>
+      <details><summary>NETGEAR (Nighthawk, Orbi)</summary>
+        <p>Откройте <code>routerlogin.net</code> (Orbi: <code>orbilogin.com</code>) → Advanced → Advanced Setup → UPnP → <strong>Turn UPnP On</strong> → Apply.</p></details>
+      <details><summary>TP-Link (Archer, Deco)</summary>
+        <p>Archer: откройте <code>tplinkwifi.net</code> → Advanced → NAT Forwarding → <strong>UPnP</strong>. Deco: в приложении Deco, More → Advanced → <strong>UPnP</strong>.</p></details>
+      <details><summary>ASUS</summary>
+        <p>Откройте <code>router.asus.com</code> → WAN → Internet Connection → <strong>Enable UPnP: Yes</strong> → Apply.</p></details>
+      <details><summary>Linksys</summary>
+        <p>Откройте <code>myrouter.local</code> (или приложение Linksys) → Connectivity → Administration → <strong>UPnP</strong>.</p></details>
+      <details id="unifi"><summary>Ubiquiti UniFi (Dream Machine, Dream Router, Cloud Gateway)</summary>
+        <p>Для UniFi Dream Machine Pro, Dream Machine, Dream Router, Cloud Gateway и других шлюзов UniFi. Откройте <strong>UniFi Network</strong> (в приложении UniFi, на <code>unifi.ui.com</code> или по адресу шлюза в браузере) → Settings → <strong>Internet</strong> → включите <strong>UPnP</strong> → <strong>Apply Changes</strong>.</p>
+        <p>Ubiquiti советует держать UPnP выключенным, если он вам не нужен. Чтобы оставить его выключенным, перенаправьте порт сами в UniFi Network:</p>
+        <ol>
+          <li>Client Devices → ваш Mac → Settings → включите <strong>Fixed IP Address</strong>, чтобы адрес Mac не менялся. (На Mac с Wi-Fi сначала установите для его <a href="#port-forward">частного адреса Wi-Fi</a> значение «Статический адрес».)</li>
+          <li>Settings → Policy Engine → <strong>Port Forwarding</strong> (UniFi Network 9.3: Settings → Policy Table → Create New Policy → Port Forwarding). Назовите правило DuoBook, выберите свою WAN, From: any, порт <strong>7701</strong>, Forward IP Address: адрес вашего Mac, Forward Port <strong>7701</strong>, Protocol <strong>TCP</strong>.</li>
+          <li>На iPhone введите интернет-адрес своего дома в поле <strong>Прямой адрес</strong> в DuoBook, как в шаге 3 раздела <a href="#port-forward">Перенаправьте порт сами</a>. Сначала выключите UPnP, если он был включён: порт, который уже занят UPnP, нельзя перенаправить ещё раз.</li>
+        </ol>
+        <p>В любом случае шлюзу UniFi нужен собственный публичный адрес. Если его интернет-адрес (WAN) начинается с 192.168, 10, от 172.16 до 172.31 или от 100.64 до 100.127, он находится за устройством провайдера или общим адресом: см. <a href="#two-routers">два роутера</a> или <a href="#cgnat">общий адрес</a>.</p></details>
+      <details><summary>FRITZ!Box</summary>
+        <p>Откройте <code>fritz.box</code> → Internet → Permit Access → Port Sharing → измените свой Mac → включите <strong>Permit independent port sharing for this device</strong>.</p></details>
+      <details><summary>Xfinity, Rogers Ignite, Vidéotron Helix, Shaw</summary>
+        <p>У этих шлюзов одинаковая страница настройки. Откройте <code>10.0.0.1</code> и войдите → Advanced → Device Discovery → <strong>UPnP: Enable</strong> → <strong>Save</strong>. Advertisement Period, Time To Live и Zero Config оставьте как есть: DuoBook они не нужны. (Проверено на Vidéotron Helix Fi.)</p></details>
+      <details><summary>Bell Home Hub</summary>
+        <p>Откройте <code>192.168.2.1</code> → Advanced tools and settings → <strong>UPnP</strong>.</p></details>
+      </div>
+
+      <h2>Все еще не работает?</h2>
+      <div class="list">
+      <details id="upnp-on"><summary>UPnP включён, но всё равно не работает</summary>
+        <p>Тогда обычно мешает что-то перед вашим роутером: роутер может открыть дверь только в самом себе, но не в другом устройстве между ним и интернетом. Найдите интернет-адрес роутера (его <strong>WAN</strong>- или <strong>внешний</strong> IP на странице состояния или в приложении) и сравните его с адресом, который покажет поиск в интернете «какой у меня IP»:</p>
+        <ul>
+          <li><strong>Они совпадают:</strong> ваш роутер напрямую в интернете. Выключите и включите UPnP и перезапустите роутер (на некоторых роутерах UPnP после обновления не работает, пока вы этого не сделаете), затем выключите и включите «Доступ отовсюду» в DuoBook Host. Если не помогло, <a href="#port-forward">перенаправьте порт сами</a>.</li>
+          <li><strong>Он начинается с 192.168, 10 или от 172.16 до 172.31:</strong> перед вашим роутером стоит второй. См. <a href="#two-routers">два роутера</a>.</li>
+          <li><strong>Он начинается от 100.64 до 100.127:</strong> провайдер делит один адрес между многими домами. См. <a href="#cgnat">общий адрес</a>.</li>
+        </ul></details>
+      <details id="security"><summary>Роутер перенаправляет DuoBook, но что-то всё ещё блокирует (Xfinity и другие)</summary>
+        <p>DuoBook Host 1.3.5 и новее проверяет из интернета, действительно ли iPhone может подключиться. Если он сообщает, что <em>что-то всё ещё блокирует его из интернета</em>, роутер согласился перенаправлять DuoBook, но его функция безопасности всё равно отклоняет подключения извне. На <strong>Xfinity</strong> это <strong>xFi Advanced Security</strong>: в приложении Xfinity откройте Advanced Security и выключите (или найдите свой Mac в списке заблокированных действий и разрешите). То же могут делать функции безопасности других роутеров, например NETGEAR Armor, TP-Link HomeShield и ASUS AiProtection.</p>
+        <p>DuoBook Host проверяет снова каждые 30 минут или сразу, если выключить и включить «Доступ отовсюду». Соединение безопасно в любом случае: подключиться могут только ваши iPhone, с которыми создана пара, и всё защищено сквозным шифрованием.</p></details>
+      <details id="two-routers"><summary>У вас два роутера (устройство провайдера и ваш собственный)</summary>
+        <p>Многие модемы провайдеров тоже являются роутерами («шлюз», часто с собственным Wi-Fi). Если к такому подключён ваш роутер (eero, Orbi, Deco, Google Wifi…), он получает частный адрес, и UPnP на нём не поможет: DuoBook Host видит только тот роутер, к которому подключён, а устройство провайдера перед ним преграждает путь. Роутер в режиме моста позади вашего (или используемый только для Wi-Fi) не считается; важно устройство между вашим роутером и интернетом.</p>
+        <p>Решение — оставить роутером только одно из них: переведите <strong>устройство провайдера в режим моста</strong> (иногда его называют режимом модема, passthrough или IP passthrough; провайдер может помочь) и оставьте UPnP включённым на своём роутере. Или переведите в режим моста свой роутер (на eero: Settings → Advanced networking → DHCP &amp; NAT → Bridge) и включите UPnP на устройстве провайдера. Включать UPnP на обоих бесполезно.</p>
+        <p>Если ни одно из них нельзя перевести в режим моста, <a href="#port-forward">перенаправьте порт</a> на обоих: на устройстве провайдера порт 7701 TCP на адрес вашего роутера, а на вашем роутере порт 7701 TCP на Mac.</p></details>
+      <details id="cgnat"><summary>Starlink, домашний интернет 5G или общий адрес (CGNAT)</summary>
+        <p>Некоторые провайдеры делят один интернет-адрес между многими домами. Так работают Starlink и большинство тарифов домашнего интернета 5G (T-Mobile, Verizon и другие), а также некоторые кабельные и оптоволоконные провайдеры. Тогда никакая настройка роутера не впустит DuoBook. Попросите у провайдера публичный IP-адрес (некоторые дают его бесплатно по запросу), используйте <strong>DuoBook Anywhere</strong> или бесплатный VPN, например Tailscale, на Mac и iPhone и введите адрес Tailscale вашего Mac в DuoBook → Настройки → Ваши Mac → ваш Mac → Дополнительно → <strong>Прямой адрес</strong>.</p></details>
+      <details id="port-forward"><summary>Перенаправьте порт сами</summary>
+        <p>Если UPnP не работает, можно открыть дверь вручную:</p>
+        <ol>
+          <li>На роутере задайте для Mac постоянный адрес (часто это называется <strong>резервированием</strong> или резервированием DHCP). На eero: Settings → Advanced networking → Reservations &amp; port forwarding → добавьте свой Mac. На Mac с Wi-Fi сначала установите Системные настройки → Wi-Fi → Подробнее → <strong>Частный адрес Wi-Fi</strong> в значение «Статический адрес» (или «Выкл.»), чтобы роутер продолжал его узнавать.</li>
+          <li>Перенаправьте порт <strong>7701</strong>, <strong>TCP</strong>, на Mac. На eero: коснитесь резервирования вашего Mac → Open a port → 7701, TCP.</li>
+          <li>На iPhone в DuoBook → Настройки → Ваши Mac → ваш Mac → Дополнительно → <strong>Прямой адрес</strong> введите интернет-адрес своего дома (из поиска «какой у меня IP»), а после него <code>:7701</code>, например <code>203.0.113.24:7701</code>.</li>
+        </ol>
+        <p>DuoBook Host видит только те двери, которые открыл сам, поэтому продолжает сообщать <em>Доступ вне дома перестал работать</em>: это нормально. Если провайдер время от времени меняет адрес вашего дома, обновите «Прямой адрес», когда подключение перестанет работать. У DuoBook Anywhere нет ни одной из этих проблем.</p></details>
+      <details><summary>Нет настройки UPnP или NAT-PMP</summary>
+        <p>В некоторых сетях офисов и зданий её нет. Используйте вариант с VPN, описанный выше.</p></details>
+      </div>
+
+      <h2>Это безопасно?</h2>
+      <p>Подключиться могут только iPhone, с которыми вы создали пару, а создать пару можно только в вашей собственной сети Wi-Fi с кодом, который виден на обоих экранах. Каждое соединение защищено сквозным шифрованием. UPnP позволяет приложениям в домашней сети просить роутер открыть для них дверь, поэтому включайте его, только если доверяете устройствам в своей сети. Выключить его можно в любой момент.</p>
+      <p>Вопросы? Напишите на <a href="mailto:support@getduobook.com">support@getduobook.com</a> и укажите марку и модель роутера.</p>
+    </div>
+  </main>
+
+  <footer>
+    <p><a href="../">Главная</a><a href="../mac/">DuoBook Host для Mac</a><a href="../web/">DuoBook в браузере</a><a href="../support/">Поддержка</a><a href="../router/">Вне дома</a><a href="../privacy/">Конфиденциальность</a><a href="https://instagram.com/duobook.app">Instagram</a><a href="mailto:support@getduobook.com">support@getduobook.com</a></p>
+    <p>© 2026 Mehdi Chitsaz</p>
+    <!-- languages --><p class="languages"><a href="../../router/" lang="en" hreflang="en" data-language="en">English</a><a href="../../fr/router/" lang="fr" hreflang="fr" data-language="fr">Français</a><a href="../../fr-ca/router/" lang="fr-CA" hreflang="fr-CA" data-language="fr-ca">Français (Canada)</a><a href="../../es/router/" lang="es" hreflang="es" data-language="es">Español</a><a href="../../de/router/" lang="de" hreflang="de" data-language="de">Deutsch</a><a href="../../it/router/" lang="it" hreflang="it" data-language="it">Italiano</a><a href="../../pt-br/router/" lang="pt-BR" hreflang="pt-BR" data-language="pt-br">Português (Brasil)</a><a href="../../nl/router/" lang="nl" hreflang="nl" data-language="nl">Nederlands</a><a href="../../sv/router/" lang="sv" hreflang="sv" data-language="sv">Svenska</a><a href="../../pl/router/" lang="pl" hreflang="pl" data-language="pl">Polski</a><a href="../../tr/router/" lang="tr" hreflang="tr" data-language="tr">Türkçe</a><a href="../../ru/router/" lang="ru" hreflang="ru" data-language="ru" aria-current="true">Русский</a><a href="../../ar/router/" lang="ar" hreflang="ar" data-language="ar">العربية</a><a href="../../he/router/" lang="he" hreflang="he" data-language="he">עברית</a><a href="../../ja/router/" lang="ja" hreflang="ja" data-language="ja">日本語</a><a href="../../ko/router/" lang="ko" hreflang="ko" data-language="ko">한국어</a><a href="../../zh-hans/router/" lang="zh-Hans" hreflang="zh-Hans" data-language="zh-hans">简体中文</a><a href="../../zh-hant/router/" lang="zh-Hant" hreflang="zh-Hant" data-language="zh-hant">繁體中文</a></p><!-- /languages -->
+  </footer>
+  <script src="../../site.js" defer></script>
+</body>
+</html>

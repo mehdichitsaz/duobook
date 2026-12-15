@@ -5,6 +5,7 @@
 import { DuoConnection, MessageType, Input, ScrollPhase, MouseButton, readVideoFrame, avcConfig, macKeyCodes,
          describeFailure, b64, unb64, dc } from "./duobook.js";
 import { drawQR } from "./qr.js";
+import { t } from "./text.js";
 import { TrackpadEngine, DirectTouchEngine } from "./touch.js";
 
 const params = new URLSearchParams(location.search);
@@ -38,7 +39,7 @@ function guessName() {
   const iPad = /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   const system = /Windows/.test(ua) ? "Windows" : /CrOS/.test(ua) ? "Chromebook" : /Android/.test(ua) ? "Android"
     : /iPhone/.test(ua) ? "iPhone" : iPad ? "iPad" : /Mac OS X/.test(ua) ? "Mac" : /Linux/.test(ua) ? "Linux" : "";
-  return system ? `${browser} on ${system}` : browser;
+  return system ? t("{browser} on {system}", { browser, system }) : browser;
 }
 
 // MARK: Screens
@@ -65,15 +66,15 @@ function home(message, lock = false) {
     if (mac.once) {
       const once = document.createElement("span");
       once.className = "mac-once";
-      once.textContent = "Just this once";
+      once.textContent = t("Just this once");
       name.append(once);
     }
     name.onclick = () => connect(mac);
     const remove = document.createElement("button");
     remove.className = "mac-remove";
-    remove.textContent = "Remove";
+    remove.textContent = t("Remove");
     remove.onclick = () => {
-      if (!mac.once && !confirm(`Remove “${mac.hostName}” from this browser? To use it here again, pair it again.`)) return;
+      if (!mac.once && !confirm(t("Remove “{mac}” from this browser? To use it here again, pair it again.", { mac: mac.hostName }))) return;
       onceMacs = onceMacs.filter((m) => m.hostID !== mac.hostID);
       store.macs = store.macs.filter((m) => m.hostID !== mac.hostID);
       save(); home();
@@ -82,7 +83,7 @@ function home(message, lock = false) {
     list.append(row);
   }
   $("macs-section").hidden = macs.length === 0;
-  $("pair-title").textContent = macs.length ? "Add a Mac" : "Use your Mac in this browser";
+  $("pair-title").textContent = macs.length ? t("Add a Mac") : t("Use your Mac in this browser");
   $("browser-name").value = store.name;
   show("home");
   startQR();
@@ -90,7 +91,7 @@ function home(message, lock = false) {
 
 /** A pairing answer from the Mac (either way): remember the Mac (or keep it in this page only), then connect. */
 function paired(result) {
-  if (!result.accepted) return home(result.reason || "Pairing was declined on the Mac.");
+  if (!result.accepted) return home(result.reason || t("Pairing was declined on the Mac."));
   const mac = { hostID: result.hostID, hostName: result.hostName, secret: result.secret };
   if (result.once) {
     // The Mac keeps one pairing per browser: this one replaced any remembered one.
@@ -132,7 +133,7 @@ function startQR() {
   }
   const link = `duobook://browser?t=${b64url(token)}&n=${encodeURIComponent(name)}`;
   qr = { token, name, link, room: dc.qrRoom(token), expires: Date.now() + QR_LIFETIME, conn: null, retry: null };
-  $("qr-status").textContent = "Waiting for your iPhone…";
+  $("qr-status").textContent = t("Waiting for your iPhone…");
   waitForMac(qr);
 }
 
@@ -151,7 +152,7 @@ function waitForMac(q) {
   const conn = new DuoConnection({ relayURL: RELAY_URL, room: q.room, mode: "pair", deviceID: store.deviceID,
                                    deviceName: q.name, psk: q.token });
   q.conn = conn;
-  conn.onOpen = () => { if (qr === q) $("qr-status").textContent = "Approved on your iPhone. Connecting…"; };
+  conn.onOpen = () => { if (qr === q) $("qr-status").textContent = t("Approved on your iPhone. Connecting…"); };
   conn.onMessage = (type, payload) => {
     if (type !== MessageType.pairingResult || qr !== q) return;
     const result = JSON.parse(new TextDecoder().decode(payload));
@@ -165,7 +166,7 @@ function waitForMac(q) {
     const again = reason === "offline" || reason === "timeout" || reason === "closed";
     if (!again) $("qr-status").textContent = describeFailure(reason);
     q.retry = setTimeout(() => {
-      if (qr === q && !again) $("qr-status").textContent = "Waiting for your iPhone…";
+      if (qr === q && !again) $("qr-status").textContent = t("Waiting for your iPhone…");
       waitForMac(q);
     }, again ? (reason === "closed" ? 2000 : 300) : 4000);
   };
@@ -180,7 +181,7 @@ function startPairing(event) {
   event.preventDefault();
   const code = $("pair-code").value.replace(/\D/g, "");
   if (code.length !== 8) {
-    $("pair-error").textContent = "The code has 8 digits. It’s in DuoBook Host on your Mac: Use in a Browser.";
+    $("pair-error").textContent = t("The code has 8 digits. It’s in DuoBook Host on your Mac: Use in a Browser.");
     return;
   }
   store.name = browserName();
@@ -188,13 +189,13 @@ function startPairing(event) {
   stopQR();
   $("pair-error").textContent = "";
   $("pair-compare").textContent = "…";
-  $("pair-status").textContent = "Finding your Mac…";
+  $("pair-status").textContent = t("Finding your Mac…");
   show("pairing");
   pairing = new DuoConnection({ relayURL: RELAY_URL, room: dc.pairingRoom(code), mode: "pair",
                                 deviceID: store.deviceID, deviceName: store.name, psk: null });
   pairing.onCode = (sas) => {
     $("pair-compare").textContent = `${sas.slice(0, 3)} ${sas.slice(3)}`;
-    $("pair-status").textContent = "Your Mac shows a code too. If it’s the same, click Pair on the Mac.";
+    $("pair-status").textContent = t("Your Mac shows a code too. If it’s the same, click Pair on the Mac.");
   };
   pairing.onMessage = (type, payload) => {
     if (type !== MessageType.pairingResult) return;
@@ -208,7 +209,7 @@ function startPairing(event) {
     if (!pairing) return;
     pairing = null;
     home(reason === "offline"
-      ? "No Mac is showing that code. Check the code in DuoBook Host (Use in a Browser), and that it hasn’t run out."
+      ? t("No Mac is showing that code. Check the code in DuoBook Host (Use in a Browser), and that it hasn’t run out.")
       : describeFailure(reason));
   };
   pairing.start();
@@ -230,10 +231,11 @@ function disconnectQuietly(lock = false) {
 function connect(mac) {
   disconnectQuietly();
   if (!("VideoDecoder" in window)) {
-    return home("This browser can’t show your Mac’s screen: it doesn’t have WebCodecs video. Try a recent Chrome, Edge or Safari.");
+    return home(t("This browser can’t show your Mac’s screen: it doesn’t have WebCodecs video. Try a recent Chrome, Edge or Safari."));
   }
   $("session-title").textContent = mac.hostName;
-  $("session-status").textContent = `Connecting to ${mac.hostName}…`;
+  $("session-status").textContent = t("Connecting to {mac}…", { mac: mac.hostName });
+  $("session-status").dataset.connecting = "1";
   $("session-status").hidden = false;
   show("session");
   sound.unlock();
@@ -291,8 +293,8 @@ class Session {
         menu.update();
         switcher.update();
         $("session-title").textContent = info.hostName;
-        if (info.locked) this.notice("Your Mac is locked. Type its password here to unlock it.");
-        else if (info.screenRecordingGranted === false) this.notice("DuoBook Host needs Screen Recording on your Mac before its screen can show here.");
+        if (info.locked) this.notice(t("Your Mac is locked. Type its password here to unlock it."));
+        else if (info.screenRecordingGranted === false) this.notice(t("DuoBook Host needs Screen Recording on your Mac before its screen can show here."));
         break;
       }
       case MessageType.videoFrame: this.video(readVideoFrame(payload)); break;
@@ -310,7 +312,7 @@ class Session {
       case MessageType.macNotice: {
         const notice = JSON.parse(new TextDecoder().decode(payload));
         if (notice.prompt) this.notice("macOS is asking something on your Mac’s own screen that only a click there can answer.");
-        else if (notice.waking) this.notice("Your Mac is waking up…");
+        else if (notice.waking) this.notice(t("Your Mac is waking up…"));
         else this.notice(null);
         break;
       }
@@ -325,6 +327,7 @@ class Session {
   notice(text) {
     clearTimeout(this.flashTimer);
     $("session-status").textContent = text || "";
+    delete $("session-status").dataset.connecting;
     $("session-status").hidden = !text;
   }
 
@@ -363,7 +366,7 @@ class Session {
     videoFrame.close();
     if (!this.shown) {
       this.shown = true;
-      if ($("session-status").textContent.startsWith("Connecting")) this.notice(null);
+      if ($("session-status").dataset.connecting) this.notice(null);
     }
   }
 
@@ -430,11 +433,11 @@ class Session {
       store.macs = store.macs.filter((m) => m.hostID !== this.mac.hostID);
       onceMacs = onceMacs.filter((m) => m.hostID !== this.mac.hostID);
       save();
-      return home(`${this.mac.hostName} doesn’t let this browser in anymore (it was removed there, or not used for 30 days). To use it here again, pair again.`);
+      return home(t("{mac} doesn’t let this browser in anymore (it was removed there, or not used for 30 days). To use it here again, pair again.", { mac: this.mac.hostName }));
     }
     if (this.byeReason && this.byeReason !== "bye") return home(`${this.mac.hostName}: ${this.byeReason}`);
-    if (this.mac.once && this.shown) return home(`The connection to ${this.mac.hostName} ended. It was just this once: to use it here again, pair again.`);
-    home(this.shown ? `The connection to ${this.mac.hostName} ended.` : describeFailure(reason));
+    if (this.mac.once && this.shown) return home(t("The connection to {mac} ended. It was just this once: to use it here again, pair again.", { mac: this.mac.hostName }));
+    home(this.shown ? t("The connection to {mac} ended.", { mac: this.mac.hostName }) : describeFailure(reason));
   }
 }
 
@@ -672,7 +675,7 @@ class MoreMenu {
     $("m-larger").checked = store.largerText === true;
     $("m-quality").value = store.quality || "auto";
     $("m-touch").value = store.touchMode === "direct" ? "direct" : "trackpad";
-    $("m-touch-note").textContent = store.touchMode === "direct" ? "Tap exactly where you want to click" : "Move the pointer like on a MacBook’s trackpad";
+    $("m-touch-note").textContent = store.touchMode === "direct" ? t("Tap exactly where you want to click") : t("Move the pointer like on a MacBook’s trackpad");
     $("m-fps").value = store.frameRate || "fps60";
     $("m-lock").checked = store.lockOnDisconnect !== false;
     const keyboard = session?.keyboard;
@@ -708,8 +711,8 @@ class MoreMenu {
     } else {
       written = Promise.reject(new Error("no clipboard"));
     }
-    written.then(() => session?.flash("Copied from your Mac"), () => {
-      text.then(() => session?.flash("This browser didn’t allow copying."), () => {});
+    written.then(() => session?.flash(t("Copied from your Mac")), () => {
+      text.then(() => session?.flash(t("This browser didn’t allow copying.")), () => {});
     });
     this.close();
   }
@@ -720,7 +723,7 @@ class MoreMenu {
     this.waiting = null;
     if (!waiting) return;
     if (text) waiting.resolve(text);
-    else { waiting.reject(new Error("empty")); session?.flash("Nothing is selected on your Mac."); }
+    else { waiting.reject(new Error("empty")); session?.flash(t("Nothing is selected on your Mac.")); }
   }
 
   /** Puts this device's clipboard on the Mac's and presses ⌘V there. */
@@ -728,8 +731,8 @@ class MoreMenu {
     this.close();
     if (!session || !session.conn) return;
     let text;
-    try { text = await navigator.clipboard.readText(); } catch { return session.flash("This browser didn’t allow pasting."); }
-    if (!text) return session.flash("The clipboard is empty.");
+    try { text = await navigator.clipboard.readText(); } catch { return session.flash(t("This browser didn’t allow pasting.")); }
+    if (!text) return session.flash(t("The clipboard is empty."));
     session.conn.send(MessageType.clipboard, new TextEncoder().encode(text));
     // Give the Mac a moment to take the new clipboard before pasting it.
     setTimeout(() => {
@@ -738,7 +741,7 @@ class MoreMenu {
       session.send(Input.key(macKeyCodes.KeyV, true));
       session.send(Input.key(macKeyCodes.KeyV, false));
       session.send(Input.key(macKeyCodes.MetaLeft, false));
-      session.flash("Pasted on your Mac");
+      session.flash(t("Pasted on your Mac"));
     }, 250);
   }
 }
@@ -761,7 +764,7 @@ class Switcher {
     if (displays.length > 1) {
       const all = displays.find((d) => d.id === ALL_DISPLAYS);
       for (const d of [...(all ? [all] : []), ...displays.filter((d) => d.id !== ALL_DISPLAYS)]) {
-        tabs.push(this.tab(d.id === ALL_DISPLAYS ? "All Displays" : d.name, session.displayID === d.id, () => {
+        tabs.push(this.tab(d.id === ALL_DISPLAYS ? t("All Displays") : d.name, session.displayID === d.id, () => {
           session.displayID = d.id;
           session.spaces = null;
           session.sendSettings();
@@ -773,7 +776,7 @@ class Switcher {
     }
     if (spaces.length > 1) {
       // Two windows of one app full screen go by their titles.
-      const names = spaces.map((sp) => sp.desktop != null ? `Desktop ${sp.desktop}` : sp.name || "Full Screen");
+      const names = spaces.map((sp) => sp.desktop != null ? t("Desktop {n}", { n: sp.desktop }) : sp.name || t("Full Screen"));
       spaces.forEach((sp, i) => {
         const twin = sp.desktop == null && names.filter((n) => n === names[i]).length > 1;
         tabs.push(this.tab(twin && sp.title ? sp.title : names[i], sp.id === session.spaces.current, () => {
@@ -930,8 +933,8 @@ class SoundPlayer {
   updateButton() {
     const button = $("sound");
     if (!this.supported) { button.hidden = true; return; }
-    button.textContent = store.sound === false ? "Sound Off" : "Sound On";
-    button.title = store.sound === false ? "Play your Mac’s sound here" : "Don’t play your Mac’s sound here";
+    button.textContent = store.sound === false ? t("Sound Off") : t("Sound On");
+    button.title = store.sound === false ? t("Play your Mac’s sound here") : t("Don’t play your Mac’s sound here");
   }
 }
 

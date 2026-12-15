@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>밖에서 DuoBook 사용하기: 라우터 설정(UPnP) – DuoBook</title>
+  <meta name="description" content="어디서나 Mac에 연결하세요. 라우터에서 UPnP나 NAT-PMP를 켜거나, 설정이 필요 없는 DuoBook Anywhere를 사용하세요.">
+  <link rel="icon" href="../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/icon.png">
+  <link rel="stylesheet" href="../../styles.css">
+  <script>document.documentElement.className = "js"</script>
+  <link rel="canonical" href="https://getduobook.com/ko/router/">
+  <!-- languages -->
+  <link rel="alternate" hreflang="en" href="https://getduobook.com/router/">
+  <link rel="alternate" hreflang="fr" href="https://getduobook.com/fr/router/">
+  <link rel="alternate" hreflang="fr-CA" href="https://getduobook.com/fr-ca/router/">
+  <link rel="alternate" hreflang="es" href="https://getduobook.com/es/router/">
+  <link rel="alternate" hreflang="de" href="https://getduobook.com/de/router/">
+  <link rel="alternate" hreflang="it" href="https://getduobook.com/it/router/">
+  <link rel="alternate" hreflang="pt-BR" href="https://getduobook.com/pt-br/router/">
+  <link rel="alternate" hreflang="nl" href="https://getduobook.com/nl/router/">
+  <link rel="alternate" hreflang="sv" href="https://getduobook.com/sv/router/">
+  <link rel="alternate" hreflang="pl" href="https://getduobook.com/pl/router/">
+  <link rel="alternate" hreflang="tr" href="https://getduobook.com/tr/router/">
+  <link rel="alternate" hreflang="ru" href="https://getduobook.com/ru/router/">
+  <link rel="alternate" hreflang="ar" href="https://getduobook.com/ar/router/">
+  <link rel="alternate" hreflang="he" href="https://getduobook.com/he/router/">
+  <link rel="alternate" hreflang="ja" href="https://getduobook.com/ja/router/">
+  <link rel="alternate" hreflang="ko" href="https://getduobook.com/ko/router/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://getduobook.com/zh-hans/router/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://getduobook.com/zh-hant/router/">
+  <link rel="alternate" hreflang="x-default" href="https://getduobook.com/router/">
+  <script src="../../lang.js" data-page="router/"></script>
+  <!-- /languages -->
+  <meta property="og:title" content="밖에서 DuoBook 사용하기: 라우터 설정(UPnP) – DuoBook">
+  <meta property="og:description" content="어디서나 Mac에 연결하세요. 라우터에서 UPnP나 NAT-PMP를 켜거나, 설정이 필요 없는 DuoBook Anywhere를 사용하세요.">
+  <meta property="og:image" content="https://getduobook.com/assets/og-image.png">
+  <meta property="og:url" content="https://getduobook.com/ko/router/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DuoBook">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="apple-itunes-app" content="app-id=6826643457">
+</head>
+<body class="paper">
+  <header class="bar on-light">
+    <a class="brand" href="../"><img src="../../assets/icon.png" alt="" width="28" height="28">DuoBook</a>
+    <nav><a href="../mac/">Mac 앱</a><a class="wide" href="../support/">지원</a><a class="open-web" href="../web/">브라우저</a><a class="get" href="https://apps.apple.com/app/id6826643457">받기</a></nav>
+  </header>
+
+  <main>
+    <section class="top">
+      <h1>밖에서도 <br>DuoBook.</h1>
+      <p class="sub">어디서나 Mac에 연결하는 두 가지 방법. 둘 다 종단간 암호화됩니다.</p>
+      <div class="cards two">
+        <article class="card"><h3>DuoBook Anywhere</h3><p>앱에서 사용하는 가장 쉬운 방법입니다. 아무 설정 없이 어떤 네트워크에서든 Mac에 연결합니다. 선택 사항인 구독이며 일주일 무료입니다.</p><a class="button solid" href="https://apps.apple.com/app/id6826643457">DuoBook 받기</a></article>
+        <article class="card"><h3>내 라우터</h3><p>무료입니다. 라우터에서 설정 하나만 켜면 나머지는 DuoBook Host가 합니다. 이 페이지에서 방법을 알려 드립니다.</p><a class="button" href="#turn-it-on">설정하기</a></article>
+      </div>
+    </section>
+    <div class="doc">
+      <h2 id="turn-it-on">켜기</h2>
+      <p><strong>어디서나 접근</strong>이 켜져 있으면 DuoBook Host가 라우터에 인터넷에서 오는 iPhone을 들여보내 달라고 요청합니다. 라우터는 <strong>UPnP</strong>(‘Universal Plug and Play’라고도 함) 또는 <strong>NAT-PMP</strong>라는 설정으로 이를 처리합니다. DuoBook Host에 <em>‘라우터가 DuoBook을 전달하지 않습니다’</em>라고 표시되면 그 설정이 꺼져 있는 것입니다. 한 번만 켜면 됩니다. UPnP가 이미 켜져 있는데도 DuoBook Host에 <em>외부에서 접속이 작동하지 않음</em>이라고 표시되면 <a href="#upnp-on">UPnP가 켜져 있는데도 작동하지 않아요</a>를 참고하세요.</p>
+      <ol class="steps">
+        <li>Mac의 메뉴 막대에서 DuoBook Host를 열고 <strong>설정</strong>에서 <strong>라우터 설정 열기</strong>를 클릭하세요. 라우터 페이지가 브라우저에서 열립니다. (주소를 직접 입력해도 됩니다. 보통 <code>192.168.1.1</code>, <code>192.168.0.1</code> 또는 <code>10.0.0.1</code>입니다.) 일부 라우터는 전용 앱에서 설정합니다. 아래 목록을 참고하세요.</li>
+        <li>로그인하세요. 변경하지 않았다면 암호는 보통 라우터의 스티커에 있습니다.</li>
+        <li><strong>UPnP</strong> 또는 <strong>NAT-PMP</strong>를 찾아 켜고 <strong>저장</strong>(또는 적용)을 클릭하세요. 대부분의 라우터에서는 사용을 선택하는 것만으로는 부족하며, 저장해야 변경됩니다. 널리 쓰이는 라우터에서의 위치는 아래에 있습니다. 그 페이지의 다른 설정은 그대로 두세요.</li>
+        <li>DuoBook Host로 돌아가 <strong>어디서나 접근</strong>을 껐다가 다시 켜세요. 이제 라우터가 DuoBook을 전달한다고 표시되어야 합니다. 아직도 아니라면 DuoBook Host를 종료했다가 다시 여세요(2분마다 자동으로도 시도합니다).</li>
+        <li>이제 끝입니다. iPhone이 내 iCloud에서 Mac의 주소를 찾아 어디서나 연결합니다. (집에서 연결할 때마다 주소를 익히기도 합니다.)</li>
+      </ol>
+
+      <h2>작동하는지 확인하기</h2>
+      <ol class="steps">
+        <li>iPhone의 <strong>설정</strong> 앱에서 Wi-Fi를 끄세요. 제어 센터에서 끄지 마세요. 제어 센터에서는 네트워크 연결만 해제되고 iPhone이 같은 방의 Mac에 여전히 직접 연결될 수 있어, 인터넷 없이도 테스트가 성공해 버립니다.</li>
+        <li>DuoBook을 열고 <strong>내 Mac</strong>에서 Mac을 탭하세요. (‘페어링’은 탭하지 마세요. 페어링은 집에서 Mac과 같은 Wi-Fi 네트워크에 있을 때만 됩니다.)</li>
+        <li>인터넷을 통해 연결됩니다. 확인하려면 DuoBook → 설정 → <strong>연결 속도 보기</strong>를 켜세요. 속도 옆에 ‘Wi-Fi’ 대신 ‘인터넷’이 표시됩니다. DuoBook Host 메뉴에는 <em>인터넷을 통해</em>라고 표시됩니다.</li>
+      </ol>
+      <p>밖에서는 자동 품질이 셀룰러 데이터를 아끼기 위해 더 가벼운 화면을 사용합니다. 더 선명하게 보려면 DuoBook 설정(또는 연결 중 ⋯ 메뉴)에서 품질을 높음으로 설정하세요.</p>
+
+      <h2>설정 위치</h2>
+      <p>메뉴는 모델과 업데이트에 따라 다르므로 일반적인 위치를 안내합니다. 사용 중인 라우터와 다르다면 웹에서 라우터 모델명과 ‘UPnP’를 검색하세요.</p>
+      <div class="list">
+      <details><summary>Apple AirPort</summary>
+        <p>NAT-PMP는 기본으로 켜져 있습니다. 확인하려면: AirPort 유틸리티 → 베이스 스테이션 선택 → 편집 → 네트워크 → <strong>NAT 포트 매핑 프로토콜 활성화</strong>.</p></details>
+      <details><summary>eero</summary>
+        <p>eero 앱에서: Settings → Advanced networking → <strong>UPnP</strong>. (이전 버전의 앱: Settings → Network settings → Advanced settings → UPnP.) eero가 통신사 모뎀에 연결되어 있다면 모뎀 자체도 라우터인지 확인하세요. <a href="#two-routers">라우터 두 대</a>를 참고하세요.</p></details>
+      <details><summary>Google Nest Wifi, Google Wifi</summary>
+        <p>Google Home 앱에서: Wi-Fi → 설정 → 고급 네트워킹 → <strong>UPnP</strong>.</p></details>
+      <details><summary>NETGEAR (Nighthawk, Orbi)</summary>
+        <p><code>routerlogin.net</code>(Orbi: <code>orbilogin.com</code>) 열기 → Advanced → Advanced Setup → UPnP → <strong>Turn UPnP On</strong> → Apply.</p></details>
+      <details><summary>TP-Link (Archer, Deco)</summary>
+        <p>Archer: <code>tplinkwifi.net</code> 열기 → Advanced → NAT Forwarding → <strong>UPnP</strong>. Deco: Deco 앱에서 More → Advanced → <strong>UPnP</strong>.</p></details>
+      <details><summary>ASUS</summary>
+        <p><code>router.asus.com</code> 열기 → WAN → Internet Connection → <strong>Enable UPnP: Yes</strong> → Apply.</p></details>
+      <details><summary>Linksys</summary>
+        <p><code>myrouter.local</code>(또는 Linksys 앱) 열기 → Connectivity → Administration → <strong>UPnP</strong>.</p></details>
+      <details id="unifi"><summary>Ubiquiti UniFi (Dream Machine, Dream Router, Cloud Gateway)</summary>
+        <p>UniFi Dream Machine Pro, Dream Machine, Dream Router, Cloud Gateway 및 기타 UniFi 게이트웨이용. <strong>UniFi Network</strong> 열기(UniFi 앱, <code>unifi.ui.com</code> 또는 브라우저에서 게이트웨이 주소) → Settings → <strong>Internet</strong> → <strong>UPnP</strong> 켜기 → <strong>Apply Changes</strong>.</p>
+        <p>Ubiquiti는 필요하지 않으면 UPnP를 꺼 두라고 권장합니다. 꺼 둔 채로 사용하려면 UniFi Network에서 직접 포트를 전달하세요.</p>
+        <ol>
+          <li>Client Devices → 내 Mac → Settings → <strong>Fixed IP Address</strong>를 켜서 Mac의 주소가 바뀌지 않게 하세요. (Wi-Fi를 사용하는 Mac에서는 먼저 <a href="#port-forward">개인 Wi-Fi 주소</a>를 ‘고정식’으로 설정하세요.)</li>
+          <li>Settings → Policy Engine → <strong>Port Forwarding</strong>(UniFi Network 9.3: Settings → Policy Table → Create New Policy → Port Forwarding). 이름은 DuoBook으로 하고, WAN을 선택하고, From: any, 포트 <strong>7701</strong>, Forward IP Address: Mac의 주소, Forward Port <strong>7701</strong>, Protocol <strong>TCP</strong>로 설정하세요.</li>
+          <li>iPhone에서 <a href="#port-forward">직접 포트 전달하기</a>의 3단계처럼 DuoBook의 <strong>직접 주소</strong>에 집의 인터넷 주소를 입력하세요. UPnP가 켜져 있었다면 먼저 끄세요. UPnP가 이미 사용 중인 포트는 다시 전달할 수 없습니다.</li>
+        </ol>
+        <p>어느 방법이든 UniFi 게이트웨이에 자체 공인 주소가 있어야 합니다. 인터넷(WAN) 주소가 192.168, 10, 172.16–172.31 또는 100.64–100.127로 시작하면 통신사 장비나 공유 주소 뒤에 있는 것입니다. <a href="#two-routers">라우터 두 대</a> 또는 <a href="#cgnat">공유 주소</a>를 참고하세요.</p></details>
+      <details><summary>FRITZ!Box</summary>
+        <p><code>fritz.box</code> 열기 → Internet → Permit Access → Port Sharing → Mac 편집 → <strong>Permit independent port sharing for this device</strong> 켜기.</p></details>
+      <details><summary>Xfinity, Rogers Ignite, Vidéotron Helix, Shaw</summary>
+        <p>이 게이트웨이들은 설정 페이지가 같습니다. <code>10.0.0.1</code>을 열고 로그인 → Advanced → Device Discovery → <strong>UPnP: Enable</strong> → <strong>Save</strong>. Advertisement Period, Time To Live, Zero Config는 그대로 두세요. DuoBook에는 필요하지 않습니다. (Vidéotron Helix Fi에서 확인함.)</p></details>
+      <details><summary>Bell Home Hub</summary>
+        <p><code>192.168.2.1</code> 열기 → Advanced tools and settings → <strong>UPnP</strong>.</p></details>
+      </div>
+
+      <h2>여전히 작동하지 않습니까?</h2>
+      <div class="list">
+      <details id="upnp-on"><summary>UPnP가 켜져 있는데도 작동하지 않아요</summary>
+        <p>대개 라우터 앞에 있는 무언가가 막고 있는 경우입니다. 라우터는 자기 자신의 문만 열 수 있고, 인터넷과의 사이에 있는 다른 장비의 문은 열 수 없습니다. 라우터의 인터넷 주소(상태 페이지나 앱에 있는 <strong>WAN</strong> 또는 <strong>외부</strong> IP)를 찾아, 웹에서 ‘내 IP 주소’를 검색했을 때 나오는 주소와 비교하세요.</p>
+        <ul>
+          <li><strong>같은 경우:</strong> 라우터가 인터넷에 직접 연결되어 있습니다. UPnP를 껐다 켜고 라우터를 재시동하세요(일부 라우터는 업데이트 후 이렇게 해야 UPnP가 다시 작동합니다). 그런 다음 DuoBook Host에서 ‘어디서나 접근’을 껐다 켜세요. 그래도 안 되면 <a href="#port-forward">직접 포트를 전달하세요</a>.</li>
+          <li><strong>192.168, 10 또는 172.16–172.31로 시작하는 경우:</strong> 내 라우터 앞에 두 번째 라우터가 있습니다. <a href="#two-routers">라우터 두 대</a>를 참고하세요.</li>
+          <li><strong>100.64–100.127로 시작하는 경우:</strong> 통신사가 하나의 주소를 여러 가정과 공유합니다. <a href="#cgnat">공유 주소</a>를 참고하세요.</li>
+        </ul></details>
+      <details id="security"><summary>라우터가 DuoBook을 전달하는데도 무언가가 차단해요(Xfinity 등)</summary>
+        <p>DuoBook Host 1.3.5 이상은 iPhone이 실제로 들어올 수 있는지 인터넷에서 확인합니다. <em>인터넷에서 무언가가 여전히 차단하고 있다</em>고 표시되면, 라우터가 DuoBook 전달은 허용했지만 라우터의 보안 기능이 외부 연결을 거부하는 것입니다. <strong>Xfinity</strong>에서는 <strong>xFi Advanced Security</strong>가 그 기능입니다. Xfinity 앱에서 Advanced Security를 열고 끄세요(또는 차단된 활동 목록에서 Mac을 찾아 허용하세요). NETGEAR Armor, TP-Link HomeShield, ASUS AiProtection 등 다른 라우터의 보안 기능도 같은 문제를 일으킬 수 있습니다.</p>
+        <p>DuoBook Host는 30분마다 다시 확인하며, ‘어디서나 접근’을 껐다 켜면 바로 확인합니다. 어떤 경우든 연결은 안전합니다. 페어링된 iPhone만 들어올 수 있고, 모든 것이 종단간 암호화됩니다.</p></details>
+      <details id="two-routers"><summary>라우터가 두 대 있어요(통신사 장비와 내 라우터)</summary>
+        <p>통신사 모뎀은 라우터를 겸하는 경우가 많습니다(‘게이트웨이’라고 하며 자체 Wi-Fi가 있는 경우가 많음). 여기에 내 라우터(eero, Orbi, Deco, Google Wifi 등)를 연결하면 사설 주소를 받게 되어, 내 라우터의 UPnP로는 해결되지 않습니다. DuoBook Host는 연결된 라우터까지만 도달할 수 있고, 그 앞의 통신사 장비가 길을 막기 때문입니다. 내 라우터 뒤에 있는 브리지 모드 라우터(또는 Wi-Fi 전용 라우터)는 해당되지 않습니다. 중요한 것은 내 라우터와 인터넷 사이에 있는 장비입니다.</p>
+        <p>해결 방법은 둘 중 하나만 라우터로 쓰는 것입니다. <strong>통신사 장비를 브리지 모드로</strong> 바꾸고(모뎀 모드, 패스스루, IP 패스스루라고도 하며 통신사에서 도와줄 수 있습니다) 내 라우터의 UPnP를 켜 두세요. 또는 내 라우터를 브리지 모드로 바꾸고(eero: Settings → Advanced networking → DHCP &amp; NAT → Bridge) 통신사 장비에서 UPnP를 켜세요. 둘 다 UPnP를 켜는 것은 도움이 되지 않습니다.</p>
+        <p>둘 다 브리지 모드로 바꿀 수 없다면 양쪽에서 <a href="#port-forward">포트를 전달하세요</a>. 통신사 장비에서는 포트 7701 TCP를 내 라우터의 주소로, 내 라우터에서는 포트 7701 TCP를 Mac으로 전달하세요.</p></details>
+      <details id="cgnat"><summary>Starlink, 5G 홈 인터넷 또는 공유 주소(CGNAT)</summary>
+        <p>일부 통신사는 하나의 인터넷 주소를 여러 가정과 공유합니다. Starlink와 대부분의 5G 홈 인터넷 요금제(T-Mobile, Verizon 등)가 그렇고, 일부 케이블 및 광 통신사도 마찬가지입니다. 이 경우 라우터를 어떻게 설정해도 DuoBook을 들여보낼 수 없습니다. 통신사에 공인 IP 주소를 요청하거나(요청하면 무료로 주는 곳도 있습니다), <strong>DuoBook Anywhere</strong>를 사용하거나, Mac과 iPhone에서 Tailscale 같은 무료 VPN을 사용하고 Mac의 Tailscale 주소를 DuoBook → 설정 → 내 Mac → 내 Mac → 고급 → <strong>직접 주소</strong>에 입력하세요.</p></details>
+      <details id="port-forward"><summary>직접 포트 전달하기</summary>
+        <p>UPnP가 작동하지 않으면 직접 문을 열 수 있습니다.</p>
+        <ol>
+          <li>라우터에서 Mac에 고정 주소를 지정하세요(보통 <strong>예약</strong> 또는 DHCP 예약이라고 합니다). eero: Settings → Advanced networking → Reservations &amp; port forwarding → Mac 추가. Wi-Fi를 사용하는 Mac에서는 라우터가 계속 알아볼 수 있도록 먼저 시스템 설정 → Wi-Fi → 세부사항 → <strong>개인 Wi-Fi 주소</strong>를 ‘고정식’(또는 끔)으로 설정하세요.</li>
+          <li>포트 <strong>7701</strong>, <strong>TCP</strong>를 Mac으로 전달하세요. eero: Mac의 예약 탭하기 → Open a port → 7701, TCP.</li>
+          <li>iPhone의 DuoBook → 설정 → 내 Mac → 내 Mac → 고급 → <strong>직접 주소</strong>에 집의 인터넷 주소(‘내 IP 주소’를 검색해 나온 주소)와 이어서 <code>:7701</code>을 입력하세요. 예: <code>203.0.113.24:7701</code>.</li>
+        </ol>
+        <p>DuoBook Host는 자신이 연 문만 볼 수 있어서 계속 <em>외부에서 접속이 작동하지 않음</em>이라고 표시되지만 정상입니다. 통신사가 집 주소를 가끔 바꾼다면 연결이 안 될 때 ‘직접 주소’를 업데이트하세요. DuoBook Anywhere에는 두 문제 모두 없습니다.</p></details>
+      <details><summary>UPnP나 NAT-PMP 설정이 없어요</summary>
+        <p>일부 사무실과 건물 네트워크에서는 제공하지 않습니다. 위의 VPN 방법을 사용하세요.</p></details>
+      </div>
+
+      <h2>안전한가요?</h2>
+      <p>페어링한 iPhone만 연결할 수 있으며, 페어링은 내 Wi-Fi에서 두 화면에 표시되는 코드로만 할 수 있습니다. 모든 연결은 종단간 암호화됩니다. UPnP는 홈 네트워크의 앱이 라우터에 문을 열어 달라고 요청할 수 있게 하므로, 네트워크의 기기를 신뢰하는 경우에만 켜세요. 언제든지 다시 끌 수 있습니다.</p>
+      <p>궁금한 점이 있나요? <a href="mailto:support@getduobook.com">support@getduobook.com</a>으로 라우터의 제조사와 모델을 적어 보내 주세요.</p>
+    </div>
+  </main>
+
+  <footer>
+    <p><a href="../">홈</a><a href="../mac/">Mac용 DuoBook Host</a><a href="../web/">웹에서 DuoBook</a><a href="../support/">지원</a><a href="../router/">외부에서</a><a href="../privacy/">개인정보 보호</a><a href="https://instagram.com/duobook.app">Instagram</a><a href="mailto:support@getduobook.com">support@getduobook.com</a></p>
+    <p>© 2026 Mehdi Chitsaz</p>
+    <!-- languages --><p class="languages"><a href="../../router/" lang="en" hreflang="en" data-language="en">English</a><a href="../../fr/router/" lang="fr" hreflang="fr" data-language="fr">Français</a><a href="../../fr-ca/router/" lang="fr-CA" hreflang="fr-CA" data-language="fr-ca">Français (Canada)</a><a href="../../es/router/" lang="es" hreflang="es" data-language="es">Español</a><a href="../../de/router/" lang="de" hreflang="de" data-language="de">Deutsch</a><a href="../../it/router/" lang="it" hreflang="it" data-language="it">Italiano</a><a href="../../pt-br/router/" lang="pt-BR" hreflang="pt-BR" data-language="pt-br">Português (Brasil)</a><a href="../../nl/router/" lang="nl" hreflang="nl" data-language="nl">Nederlands</a><a href="../../sv/router/" lang="sv" hreflang="sv" data-language="sv">Svenska</a><a href="../../pl/router/" lang="pl" hreflang="pl" data-language="pl">Polski</a><a href="../../tr/router/" lang="tr" hreflang="tr" data-language="tr">Türkçe</a><a href="../../ru/router/" lang="ru" hreflang="ru" data-language="ru">Русский</a><a href="../../ar/router/" lang="ar" hreflang="ar" data-language="ar">العربية</a><a href="../../he/router/" lang="he" hreflang="he" data-language="he">עברית</a><a href="../../ja/router/" lang="ja" hreflang="ja" data-language="ja">日本語</a><a href="../../ko/router/" lang="ko" hreflang="ko" data-language="ko" aria-current="true">한국어</a><a href="../../zh-hans/router/" lang="zh-Hans" hreflang="zh-Hans" data-language="zh-hans">简体中文</a><a href="../../zh-hant/router/" lang="zh-Hant" hreflang="zh-Hant" data-language="zh-hant">繁體中文</a></p><!-- /languages -->
+  </footer>
+  <script src="../../site.js" defer></script>
+</body>
+</html>

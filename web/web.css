@@ -1,64 +1,71 @@
 /* DuoBook on the web: the pairing pages, then the session (the Mac's screen fills the window). */
 
 [hidden] { display: none !important; }
-.web-panel { max-width: 640px; padding-bottom: 60px; }
-.web-panel section { padding: 0 0 12px; }
-.web-h { font-size: 30px; margin: 28px 0 14px; }
-.web-steps { color: var(--muted); padding-left: 22px; margin: 0 0 22px; }
-.web-steps li { margin-bottom: 6px; }
+.web-home { --text: #f5f5f7; --muted: #a1a1a6; --card: #161618; --field: rgba(255, 255, 255, 0.08); min-height: 100vh; min-height: 100svh; }
+.web-panel { max-width: 1000px; margin: 0 auto; padding: 118px 24px 70px; }
+.web-panel section + section { margin-top: 64px; }
+.web-h { font-size: clamp(36px, 5.2vw, 60px); line-height: 1.05; letter-spacing: -0.032em; margin: 0 0 34px; }
+h2.web-h, #macs-section:not([hidden]) + section .web-h { font-size: clamp(28px, 3.4vw, 40px); margin-bottom: 20px; }
+.web-steps { color: var(--muted); padding: 0; margin: 0; list-style: none; counter-reset: w; }
+.web-steps li { counter-increment: w; position: relative; padding: 0 0 18px; padding-inline-start: 42px; font-size: 19px; line-height: 1.4; letter-spacing: -0.014em; }
+.web-steps li::before { content: counter(w); position: absolute; inset-inline-start: 0; top: 1px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, 0.14); color: #fff; font-size: 14px; font-weight: 600; letter-spacing: 0; }
 .web-steps strong { color: var(--text); font-weight: 600; }
-.web-form { display: grid; gap: 14px; }
-.web-form label { display: grid; gap: 6px; font-size: 15px; color: var(--muted); }
-.web-form input {
-  font: inherit; font-size: 20px; color: var(--text); background: rgba(255, 255, 255, 0.07);
-  border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; outline: none;
+.web-form { display: grid; gap: 16px; justify-items: start; }
+.web-form label, .web-name { display: grid; gap: 8px; font-size: 15px; color: var(--muted); width: min(420px, 100%); }
+.web-form input, .web-name input {
+  font: inherit; font-size: 20px; color: var(--text); background: var(--field); width: 100%;
+  border: 1px solid transparent; border-radius: 14px; padding: 13px 16px; outline: none;
 }
-.web-form input:focus { border-color: #8f83ff; }
+.web-form input:focus, .web-name input:focus { border-color: #8f7dff; box-shadow: 0 0 0 3px rgba(143, 125, 255, 0.3); }
 #pair-code { font-size: 30px; letter-spacing: 0.08em; font-variant-numeric: tabular-nums; }
-.web-primary, .web-secondary {
-  font: inherit; font-weight: 600; font-size: 18px; border: 0; border-radius: 999px; padding: 15px 22px; cursor: pointer; color: #fff;
-}
-.web-primary { background: linear-gradient(90deg, #6d5cff, #d04e94); }
-.web-secondary { background: rgba(255, 255, 255, 0.12); margin-top: 18px; }
-.web-error { color: #ff8a8a; min-height: 1em; margin: 0; font-size: 15px; }
-.web-message { background: rgba(255, 160, 90, 0.14); border: 1px solid rgba(255, 160, 90, 0.4); border-radius: 14px; padding: 14px 16px; margin: 10px 0 0; }
-.web-fine { color: var(--muted); font-size: 14px; margin-top: 22px; }
-.web-center { text-align: center; padding-top: 18vh; }
-.web-label { color: var(--muted); margin: 0; }
-.web-code { font-size: 64px; font-weight: 700; letter-spacing: 0.06em; margin: 6px 0 10px; font-variant-numeric: tabular-nums; }
+.web-primary, .web-secondary { font: inherit; font-size: 17px; line-height: 24px; font-weight: 500; cursor: pointer; }
+.web-home .web-primary { margin-top: 0; }
+.web-secondary { background: transparent; margin-top: 30px; }
+.web-error { color: #ff8a8a; margin: 0; font-size: 15px; }
+.web-error:empty { display: none; }
+.web-message { background: rgba(255, 160, 90, 0.16); border-radius: 18px; padding: 16px 20px; margin: 0 0 34px; }
+.web-fine { color: #86868b; font-size: 14px; line-height: 1.5; letter-spacing: -0.008em; margin-top: 34px; max-width: 62em; }
+.web-center { text-align: center; padding-top: 24vh; }
+.web-label { color: var(--muted); font-size: 21px; margin: 0; }
+.web-code { font-size: clamp(64px, 12vw, 120px); line-height: 1.1; font-weight: 600; letter-spacing: 0.02em; margin: 6px 0 14px; font-variant-numeric: tabular-nums; }
 .web-muted { color: var(--muted); }
 
 /* Pairing: the QR code for the iPhone, and the Mac's code as the other way. */
-.qr-pair { display: flex; gap: 24px; align-items: center; margin-bottom: 18px; }
-.qr-box { flex: none; background: #fff; border-radius: 18px; padding: 10px; line-height: 0; }
-#pair-qr { width: 220px; height: 220px; image-rendering: pixelated; }
-.qr-side .web-steps { margin-bottom: 10px; }
-.qr-status { margin: 0; font-size: 15px; }
-.web-name { display: grid; gap: 6px; font-size: 15px; color: var(--muted); margin-bottom: 18px; }
-.web-name input {
-  font: inherit; font-size: 20px; color: var(--text); background: rgba(255, 255, 255, 0.07);
-  border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; outline: none;
-}
-.web-name input:focus { border-color: #8f83ff; }
-.web-code-way { border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
-.web-code-way summary { cursor: pointer; font-weight: 600; }
-.web-code-way[open] summary { margin-bottom: 14px; }
-.mac-once { font-size: 13px; font-weight: 500; color: var(--muted); margin-left: auto; }
-@media (max-width: 560px) {
-  .qr-pair { flex-direction: column; align-items: stretch; }
+.qr-pair { display: flex; gap: 48px; align-items: center; margin-bottom: 20px; background: var(--card); border-radius: 28px; padding: 36px; }
+.qr-box { flex: none; background: #fff; border-radius: 22px; padding: 14px; line-height: 0; }
+#pair-qr { width: 260px; height: 260px; image-rendering: pixelated; }
+.qr-status { display: flex; align-items: center; gap: 10px; margin: 8px 0 0; font-size: 15px; }
+.qr-status::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: #8f7dff; animation: waiting 1.6s infinite ease-in-out; }
+@keyframes waiting { 50% { opacity: 0.25; } }
+.web-name, .web-code-way { background: var(--card); border-radius: 28px; padding: 26px 36px; }
+.web-name { width: auto; margin-bottom: 20px; }
+.web-name input { max-width: 420px; }
+.web-code-way summary { padding: 0; }
+.web-code-way[open] summary { margin-bottom: 26px; }
+.web-code-way > :last-child { margin-bottom: 8px; }
+.mac-once { font-size: 14px; font-weight: 500; color: var(--muted); margin-inline-start: auto; }
+@media (max-width: 700px) {
+  .web-panel { padding: 96px 18px 50px; }
+  .qr-pair { flex-direction: column; align-items: stretch; gap: 26px; padding: 26px; }
   .qr-box { align-self: center; }
+  .web-name, .web-code-way { padding: 24px 26px; }
 }
+@media (prefers-reduced-motion: reduce) { .qr-status::before { animation: none; } }
 
-.mac-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
-.mac-row { display: flex; align-items: stretch; gap: 10px; }
+.mac-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.mac-row { display: flex; align-items: stretch; gap: 12px; }
 .mac-connect {
-  flex: 1; display: flex; align-items: center; gap: 14px; font: inherit; font-size: 20px; font-weight: 600; color: var(--text); text-align: left;
-  background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; cursor: pointer;
+  flex: 1; display: flex; align-items: center; gap: 18px; font: inherit; font-size: 21px; font-weight: 600; color: var(--text); text-align: start;
+  background: var(--card); border: 0; border-radius: 22px; padding: 24px 26px; cursor: pointer;
 }
-.mac-connect:hover { background: rgba(255, 255, 255, 0.1); }
-.mac-icon { width: 34px; height: 22px; border: 2px solid currentColor; border-radius: 4px 4px 2px 2px; position: relative; opacity: 0.85; }
+.mac-connect:hover { background: #232326; }
+.mac-icon { flex: none; width: 34px; height: 22px; border: 2px solid currentColor; border-radius: 4px 4px 2px 2px; position: relative; opacity: 0.85; }
 .mac-icon::after { content: ""; position: absolute; left: -7px; right: -7px; bottom: -6px; height: 3px; border-radius: 0 0 3px 3px; background: currentColor; }
-.mac-remove { font: inherit; font-size: 15px; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 16px; padding: 0 14px; cursor: pointer; }
+.mac-remove { font: inherit; font-size: 15px; color: var(--muted); background: var(--card); border: 0; border-radius: 22px; padding: 0 22px; cursor: pointer; }
+.mac-remove:hover { background: #232326; color: #fff; }
+
+/* The session keeps its own plain text settings, whatever the rest of the website does. */
+.web-session { --muted: rgba(255, 255, 255, 0.68); --line: rgba(255, 255, 255, 0.12); --card: rgba(255, 255, 255, 0.06); color: #fff; letter-spacing: normal; line-height: 1.55; -webkit-font-smoothing: auto; }
 
 /* The session: a bar on top, the Mac's screen below, as big as it fits. */
 body[data-screen="session"] { background: #000; overflow: hidden; overscroll-behavior: none; }
@@ -70,7 +77,7 @@ body[data-screen="session"] { background: #000; overflow: hidden; overscroll-beh
 .web-bar-title { font-weight: 600; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .web-bar button {
   font: inherit; font-size: 14px; color: #fff; background: rgba(255, 255, 255, 0.1); border: 0; border-radius: 8px;
-  padding: 8px 12px; margin-left: 4px; cursor: pointer; min-height: 36px;
+  padding: 8px 12px; margin-inline-start: 4px; cursor: pointer; min-height: 36px;
 }
 .web-bar button:hover { background: rgba(255, 255, 255, 0.18); }
 .web-bar .web-disconnect { background: rgba(255, 90, 90, 0.25); }
@@ -105,7 +112,7 @@ body[data-screen="session"] { background: #000; overflow: hidden; overscroll-beh
 .web-bar #more { font-size: 18px; line-height: 1; padding: 6px 12px; }
 .web-bar #more[aria-expanded="true"] { background: rgba(255, 255, 255, 0.26); }
 .web-menu {
-  position: absolute; right: 8px; top: calc(max(6px, env(safe-area-inset-top)) + 52px); z-index: 5; width: min(320px, calc(100vw - 16px));
+  position: absolute; inset-inline-end: 8px; top: calc(max(6px, env(safe-area-inset-top)) + 52px); z-index: 5; width: min(320px, calc(100vw - 16px));
   max-height: calc(100% - 70px); overflow-y: auto; padding: 8px; color: #fff; font-size: 15px;
   background: rgba(30, 31, 40, 0.96); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 14px;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
@@ -131,9 +138,11 @@ body[data-screen="session"] { background: #000; overflow: hidden; overscroll-beh
 }
 .web-menu select option { color: #000; }
 .web-menu-toggle input { appearance: none; -webkit-appearance: none; width: 44px; height: 26px; flex: none; border-radius: 13px; background: rgba(255, 255, 255, 0.22); position: relative; cursor: pointer; transition: background 0.15s; margin: 0; }
-.web-menu-toggle input::after { content: ""; position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform 0.15s; }
+.web-menu-toggle input::after { content: ""; position: absolute; top: 2px; inset-inline-start: 2px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform 0.15s; }
 .web-menu-toggle input:checked { background: #34c759; }
 .web-menu-toggle input:checked::after { transform: translateX(18px); }
+[dir="rtl"] .web-menu-toggle input:checked::after { transform: translateX(-18px); }
+[dir="rtl"] :is(.web-bar-keys, .web-menu-keys, #m-fps option, #m-fps) { direction: ltr; }
 
 @media (max-width: 720px) {
   .web-bar-keys { display: none; }

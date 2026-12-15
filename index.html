@@ -12,8 +12,33 @@
   <meta name="apple-itunes-app" content="app-id=6826643457">
   <link rel="icon" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="preload" as="image" href="assets/home/open/00.webp">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="home.css">
+  <script>document.documentElement.className = "js"</script>
   <link rel="canonical" href="https://getduobook.com/">
+  <!-- languages -->
+  <link rel="alternate" hreflang="en" href="https://getduobook.com/">
+  <link rel="alternate" hreflang="fr" href="https://getduobook.com/fr/">
+  <link rel="alternate" hreflang="fr-CA" href="https://getduobook.com/fr-ca/">
+  <link rel="alternate" hreflang="es" href="https://getduobook.com/es/">
+  <link rel="alternate" hreflang="de" href="https://getduobook.com/de/">
+  <link rel="alternate" hreflang="it" href="https://getduobook.com/it/">
+  <link rel="alternate" hreflang="pt-BR" href="https://getduobook.com/pt-br/">
+  <link rel="alternate" hreflang="nl" href="https://getduobook.com/nl/">
+  <link rel="alternate" hreflang="sv" href="https://getduobook.com/sv/">
+  <link rel="alternate" hreflang="pl" href="https://getduobook.com/pl/">
+  <link rel="alternate" hreflang="tr" href="https://getduobook.com/tr/">
+  <link rel="alternate" hreflang="ru" href="https://getduobook.com/ru/">
+  <link rel="alternate" hreflang="ar" href="https://getduobook.com/ar/">
+  <link rel="alternate" hreflang="he" href="https://getduobook.com/he/">
+  <link rel="alternate" hreflang="ja" href="https://getduobook.com/ja/">
+  <link rel="alternate" hreflang="ko" href="https://getduobook.com/ko/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://getduobook.com/zh-hans/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://getduobook.com/zh-hant/">
+  <link rel="alternate" hreflang="x-default" href="https://getduobook.com/">
+  <script src="lang.js" data-page="" data-choose></script>
+  <!-- /languages -->
   <meta property="og:url" content="https://getduobook.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="DuoBook">
@@ -43,136 +68,168 @@
   </script>
 </head>
 <body>
-  <div class="wrap">
-    <header class="site">
-      <a class="brand" href="./"><img src="assets/icon.png" alt="">DuoBook</a>
-      <nav><a href="mac/">Mac app</a><a href="web/">Browser</a><a href="support/">Support</a><a href="privacy/">Privacy</a></nav>
-    </header>
+  <header class="bar">
+    <a class="brand" href="./"><img src="assets/icon.png" alt="" width="28" height="28">DuoBook</a>
+    <nav><a href="mac/">Mac app</a><a class="wide" href="support/">Support</a><a class="open-web" href="web/">Browser</a><a class="get" href="https://apps.apple.com/app/id6826643457">Get</a></nav>
+  </header>
 
-    <div class="hero">
-      <div>
-        <a class="new" href="#browser"><b>New</b> Your Mac in any browser</a>
-        <h1>Your Mac,<br><span class="grad">in your pocket.</span></h1>
-        <p class="lede">Control your Mac from your iPhone. Your Mac’s screen shows live above a full Mac keyboard and trackpad, at home or from anywhere. Fold an iPhone Duo like a laptop, or use any iPhone.</p>
-        <div class="cta">
-          <a class="badge" href="https://apps.apple.com/app/id6826643457"><img src="assets/app-store-badge.svg" alt="Download on the App Store"></a>
-          <span class="row"></span>
-          <a class="button ghost" href="mac/">Get DuoBook Host for Mac</a>
-          <a class="button ghost" href="web/">Use in a Browser</a>
+  <main>
+    <!-- The lid opens as you scroll: home.js draws assets/home/open/ on the canvas. -->
+    <section class="open" id="open">
+      <div class="stage">
+        <img class="still" src="assets/home/open/59.webp" width="1600" height="1000" alt="An iPhone Duo folded like a laptop: a Mac’s desktop on the top half, a Mac keyboard and trackpad on the bottom half">
+        <canvas aria-hidden="true"></canvas>
+        <div class="hero">
+          <p class="eyebrow">DuoBook</p>
+          <h1>Your Mac,<br><span class="grad">in your pocket.</span></h1>
+          <p class="sub">Control your Mac from iPhone Duo and every iPhone. Free.</p>
+          <div class="cta">
+            <a class="badge" href="https://apps.apple.com/app/id6826643457"><img src="assets/app-store-badge.svg" alt="Download on the App Store" width="150" height="50"></a>
+            <span class="row"><a class="button" href="mac/">Get DuoBook Host for Mac</a><a class="button" href="web/">Use in a Browser</a></span>
+          </div>
         </div>
-        <p class="note">Free. For iPhone Duo and any iPhone with iOS 17 or later. Needs a Mac with macOS 14 or later.</p>
+        <div class="after" aria-hidden="true"><p>Open it. <br>It’s your Mac.</p></div>
       </div>
-      <img class="shot" src="assets/launch-hero.jpg" alt="An iPhone Duo folded like a laptop and an iPhone standing beside it, both showing a Mac desktop above a full keyboard and trackpad">
+    </section>
+
+    <section class="statement">
+      <p class="lit">Your Mac’s screen, live, above a full Mac keyboard and trackpad. Fold an iPhone Duo like a laptop, or use any iPhone. At home or from anywhere.</p>
+    </section>
+
+    <section class="center" id="browser">
+      <p class="eyebrow reveal">New</p>
+      <h2 class="reveal">Your Mac in<br>any browser.</h2>
+      <p class="sub reveal">On a car’s screen while parked, or on another computer. Scan the code with your iPhone, approve, and your Mac is there.</p>
+      <p class="cta reveal"><a class="button solid" href="web/">Open DuoBook on the web</a></p>
+      <div class="browser reveal">
+        <div class="screen"><img src="assets/home/browser-page.webp" width="1920" height="1200" loading="lazy" alt="A Mac’s desktop in DuoBook’s web page, with buttons for esc, tab, sound, the keyboard and full screen"></div>
+        <img class="phone" src="assets/home/phone-browser.webp" width="800" height="1640" loading="lazy" alt="DuoBook on iPhone asking whether to let “My car” use the Mac: Remember, Just This Once or Don’t Allow">
+      </div>
+      <div class="facts reveal">
+        <p><b>Just This Once.</b> For a computer that isn’t yours. It’s forgotten when it disconnects.</p>
+        <p><b>Sound, keyboard and trackpad.</b> Work on your Mac as if you were sitting at it.</p>
+        <p><b>Comes with DuoBook Anywhere.</b> Encrypted end to end between the browser and your Mac.</p>
+      </div>
+    </section>
+
+    <section class="center">
+      <h2 class="reveal">Every key you know.</h2>
+      <p class="sub reveal">A full Mac keyboard, with the top row, the Touch ID key, and ⌘ ⌥ ⌃ right where your fingers expect them.</p>
+      <img class="wide-shot reveal" src="assets/home/keyboard.webp" width="2400" height="1350" loading="lazy" alt="Close-up of DuoBook’s Mac keyboard and trackpad on an iPhone Duo folded like a laptop">
+      <div class="facts reveal">
+        <p><b>It clicks.</b> Real key sounds, and a tap you can feel.</p>
+        <p><b>It locks.</b> Press the Touch ID key to lock your Mac.</p>
+        <p><b>It speaks your language.</b> Dictation, emoji and your iPhone’s own keyboards work too.</p>
+      </div>
+    </section>
+
+    <section class="pad center">
+      <h2 class="reveal">A real trackpad.</h2>
+      <p class="sub reveal">Every gesture your fingers already know.</p>
+      <div class="gestures reveal">
+        <div><svg viewBox="0 0 120 90"><rect x="4" y="4" width="112" height="82" rx="12"/><circle class="tap" cx="60" cy="45" r="9"/></svg><b>Tap</b><span>to click</span></div>
+        <div><svg viewBox="0 0 120 90"><rect x="4" y="4" width="112" height="82" rx="12"/><g class="scroll"><circle cx="50" cy="45" r="8"/><circle cx="72" cy="42" r="8"/></g></svg><b>Two fingers</b><span>to scroll or right-click</span></div>
+        <div><svg viewBox="0 0 120 90"><rect x="4" y="4" width="112" height="82" rx="12"/><circle class="pinch-a" cx="60" cy="45" r="8"/><circle class="pinch-b" cx="60" cy="45" r="8"/></svg><b>Pinch</b><span>to zoom</span></div>
+        <div><svg viewBox="0 0 120 90"><rect x="4" y="4" width="112" height="82" rx="12"/><g class="swipe"><circle cx="40" cy="48" r="8"/><circle cx="60" cy="42" r="8"/><circle cx="80" cy="46" r="8"/></g></svg><b>Three fingers</b><span>to switch desktops</span></div>
+      </div>
+    </section>
+
+    <section class="center every">
+      <h2 class="reveal">On iPhone Duo.<br><span class="grad">And every iPhone.</span></h2>
+      <p class="sub reveal">No iPhone Duo? You get the same Mac, keyboard and trackpad on any iPhone with iOS 17 or later.</p>
+      <img class="wide-shot reveal" src="assets/home/every-iphone.webp" width="2400" height="1400" loading="lazy" alt="An iPhone standing next to an iPhone Duo folded like a laptop, both showing a Mac’s desktop above a keyboard and trackpad">
+    </section>
+
+    <div class="light">
+      <section class="looks" id="looks">
+        <h2 class="reveal">40 years of Apple.<br>45 looks.</h2>
+        <p class="sub reveal">Dress DuoBook as today’s MacBook Pro, the 1984 Macintosh, and almost everything in between. Each look has its own keys, trackpad, sounds and lid.</p>
+        <div class="picker reveal">
+          <div class="machine"><img src="assets/home/look-space-black.webp" width="1000" height="1000" loading="lazy" alt="DuoBook: MacBook Pro"></div>
+          <p class="name" aria-live="polite"><b>MacBook Pro</b><span>Today</span></p>
+          <div class="chips" role="group" aria-label="Choose a look">
+            <button aria-pressed="true" data-look="space-black" data-year="Today" style="--c:#2d2d30">MacBook Pro</button>
+            <button aria-pressed="false" data-look="neo-citrus" data-year="Today, in Citrus" style="--c:#e4e18d">MacBook Neo</button>
+            <button aria-pressed="false" data-look="imac-g4" data-year="2002" style="--c:#ffffff">iMac G4</button>
+            <button aria-pressed="false" data-look="tangerine" data-year="1999" style="--c:#f08a24">iBook</button>
+            <button aria-pressed="false" data-look="bondi-blue" data-year="1998" style="--c:#1e9da8">iMac G3</button>
+            <button aria-pressed="false" data-look="powerbook-100" data-year="1991" style="--c:#4a4a4d">PowerBook</button>
+            <button aria-pressed="false" data-look="macintosh" data-year="1984" style="--c:#d8cdb4">Macintosh</button>
+            <button aria-pressed="false" data-look="apple-iie" data-year="1983" style="--c:#b7a98c">Apple IIe</button>
+          </div>
+        </div>
+        <p class="small">17 looks are free. The rest come with Classics, a one-time purchase.</p>
+      </section>
+
+      <section class="lids">
+        <h2 class="reveal">Close it. It’s a lid.</h2>
+        <p class="sub reveal">Design your own on iPhone Duo: pick a color and a finish, then add rings, stripes, your initials or a photo.</p>
+        <div class="strip" tabindex="0" aria-label="Lid designs">
+          <img src="assets/home/lid-cherry-rings.webp" width="700" height="485" loading="lazy" alt="A cherry red lid with glowing rings">
+          <img src="assets/home/lid-sky-initials.webp" width="700" height="485" loading="lazy" alt="A sky blue lid with initials">
+          <img src="assets/home/lid-midnight-rings.webp" width="700" height="485" loading="lazy" alt="A midnight blue lid with glowing rings">
+          <img src="assets/home/lid-tangerine-monogram.webp" width="700" height="485" loading="lazy" alt="A tangerine lid with a monogram">
+          <img src="assets/home/lid-lilac-stripes.webp" width="700" height="485" loading="lazy" alt="A lilac lid with stripes">
+          <img src="assets/home/lid-teal-clear.webp" width="700" height="485" loading="lazy" alt="A clear teal lid with rings">
+          <img src="assets/home/lid-silver-rings.webp" width="700" height="485" loading="lazy" alt="A silver lid with rings">
+          <img src="assets/home/lid-rose-stripes.webp" width="700" height="485" loading="lazy" alt="A rose lid with stripes">
+        </div>
+      </section>
+
+      <section class="tiles">
+        <h2 class="reveal">Made for real work.</h2>
+        <div class="grid">
+          <article class="tile dark tall reveal">
+            <div><h3>Your Mac at home.<br>You, anywhere.</h3><p>DuoBook Anywhere reaches your Mac from any network, behind any router. Nothing to set up, and the first week is free. Or use your own router, for free.</p></div>
+            <img src="assets/home/phone-train.webp" width="800" height="1640" loading="lazy" alt="A Mac’s code editor on an iPhone, with the keyboard and trackpad below">
+          </article>
+          <article class="tile tall sunset reveal">
+            <div><h3>Your Mac, at a glance.</h3><p>Widgets and Control Center buttons connect, lock or wake your Mac with a tap.</p></div>
+            <img src="assets/home/phone-widgets.webp" width="800" height="1640" loading="lazy" alt="DuoBook’s widgets on an iPhone’s Home Screen">
+          </article>
+          <article class="tile reveal">
+            <div><h3>Encrypted end to end.</h3><p>Pair once with a 6-digit code shown on both screens. After that, only your iPhone and your Mac hold the keys. There’s no account to create.</p></div>
+            <div class="code" aria-hidden="true"><i>4</i><i>1</i><i>7</i><i>9</i><i>0</i><i>2</i></div>
+          </article>
+          <article class="tile reveal">
+            <div><h3>Everything comes along.</h3><p>Hear your Mac’s sound. Copy and paste both ways. Send photos and files. Open any app, switch displays, and wake a sleeping Mac.</p></div>
+            <ul class="pills" aria-hidden="true"><li>Sound</li><li>Copy and paste</li><li>Photos</li><li>Files</li><li>Dictation</li><li>Every display</li><li>Wake</li></ul>
+          </article>
+          <article class="tile wide reveal">
+            <div><h3>On iPad, too.</h3><p>A bigger Mac with the same keyboard and trackpad. Open a window for each Mac, or connect a monitor or TV and let your Mac fill it.</p></div>
+            <img src="assets/home/ipad.webp" width="1200" height="1600" loading="lazy" alt="An iPad showing a Mac’s desktop above a full keyboard and trackpad">
+          </article>
+        </div>
+      </section>
+
+      <section class="setup">
+        <h2 class="reveal">Set up in a minute.</h2>
+        <ol class="reveal">
+          <li><b>Get DuoBook</b><span>Free on the <a href="https://apps.apple.com/app/id6826643457">App Store</a>.</span></li>
+          <li><b>Get DuoBook Host</b><span>The free menu bar app for your Mac. <a href="mac/">Download</a></span></li>
+          <li><b>Pair once</b><span>Check that the code matches, click Pair, and start typing.</span></li>
+        </ol>
+        <p class="small">No Mac handy? DuoBook has a demo Mac built in.</p>
+      </section>
     </div>
 
-    <section id="browser">
-      <div class="split flip">
-        <div>
-          <h2>Your Mac in <span class="grad">any browser.</span></h2>
-          <p class="lede">On a car’s screen while parked, or on another computer. Open DuoBook on the web, scan its code with your iPhone and approve. Your Mac is there, with sound, keyboard and trackpad.</p>
-          <ul class="ticks">
-            <li>Just This Once, for a computer that isn’t yours</li>
-            <li>Encrypted end to end between the browser and your Mac</li>
-            <li>Comes with DuoBook Anywhere</li>
-          </ul>
-          <p><a class="button ghost" href="web/">Open DuoBook on the web</a></p>
-        </div>
-        <img class="shot" src="assets/browser.jpg" alt="A Mac’s desktop in a browser on a car’s screen, with an iPhone Duo in front asking whether to let the car use the Mac">
+    <section class="center last" id="get">
+      <img src="assets/icon.png" width="112" height="112" loading="lazy" alt="">
+      <h2 class="reveal">Put your Mac<br><span class="grad">in your pocket.</span></h2>
+      <div class="cta reveal">
+        <a class="badge" href="https://apps.apple.com/app/id6826643457"><img src="assets/app-store-badge.svg" alt="Download on the App Store" width="150" height="50"></a>
+        <span class="row"><a class="button" href="mac/">Get DuoBook Host for Mac</a><a class="button" href="web/">Use in a Browser</a></span>
       </div>
+      <p class="small">Free. For iPhone Duo and any iPhone with iOS 17 or later. Needs a Mac with macOS 14 or later.</p>
     </section>
+  </main>
 
-    <section>
-      <div class="split">
-        <div>
-          <h2>Every key you know.</h2>
-          <p class="lede">A full Mac keyboard with the top row for brightness, Mission Control, Spotlight, media, and volume. Hold ⌘ ⌥ ⌃ while you type, or tap to latch. The Touch ID key locks your Mac.</p>
-          <ul class="ticks">
-            <li>Real key click sounds and haptics</li>
-            <li>A Bluetooth keyboard on the iPhone types on the Mac too</li>
-            <li>Dictation, emoji, and other languages through the iPhone keyboard</li>
-          </ul>
-        </div>
-        <img class="shot" src="assets/keyboard.jpg" alt="An iPhone Duo folded like a laptop: a Mac’s screen with Notes open above a full Mac keyboard and trackpad">
-      </div>
-    </section>
-
-    <section>
-      <div class="split flip">
-        <div>
-          <h2>A real trackpad.</h2>
-          <p class="lede">Tap to click, two-finger tap to right-click, scroll with momentum, pinch to zoom, and swipe three fingers to switch desktops.</p>
-        </div>
-        <img class="shot" src="assets/trackpad.jpg" alt="DuoBook mid-swipe, sliding the Mac from one desktop to the next">
-      </div>
-    </section>
-
-    <section>
-      <div class="split">
-        <div>
-          <h2>On iPhone Duo. <span class="grad">And every iPhone.</span></h2>
-          <p class="lede">No iPhone Duo? DuoBook works on any iPhone with iOS 17: your Mac’s screen on top, a full keyboard and trackpad below, all on one screen.</p>
-        </div>
-        <img class="shot" src="assets/every-iphone.jpg" alt="An iPhone showing a Mac’s screen above a keyboard and trackpad, with an iPhone Duo behind it">
-      </div>
-    </section>
-
-    <section>
-      <h2>Your Mac at home. <span class="grad">You, anywhere.</span></h2>
-      <p class="lede">At home it finds your Mac on Wi-Fi in a blink. Away, it reaches it over the internet. There’s no account to create, and nobody but you can see your screen.</p>
-      <div class="cards">
-        <div class="card"><h3>Encrypted end to end</h3><p>Pair once with a 6-digit code shown on both screens. Every connection after that is encrypted, with keys only your iPhone and Mac have.</p></div>
-        <div class="card"><h3>DuoBook Anywhere</h3><p>Reach your Mac from any network, behind any router, with nothing to set up. An optional subscription with a free week.</p></div>
-        <div class="card"><h3>Or use your router</h3><p>Turn on “Access from anywhere” on the Mac. It opens the way on most home routers by itself, for free.</p></div>
-      </div>
-    </section>
-
-    <section class="themes">
-      <h2>40 years of Apple. <span class="grad">45 looks.</span></h2>
-      <p class="lede">Dress DuoBook as any Mac laptop, from today’s MacBook Pro, MacBook Air and MacBook Neo back to the PowerBook 100, or as a classic computer: the 1984 Macintosh, Lisa, Apple II, iMac G3 and G4, eMac, and the G4 Cube. Each has its own keys, trackpad, key sounds, and lid. 11 are free, and the rest come with a one-time Classics unlock.</p>
-      <div class="looks">
-        <img src="assets/looks/macintosh.jpg" alt="DuoBook dressed as the Macintosh (1984) on iPhone" width="540" height="675" loading="lazy">
-        <img src="assets/looks/powerbook-100.jpg" alt="DuoBook dressed as the PowerBook 100 (1991) on iPhone" width="540" height="675" loading="lazy">
-        <img src="assets/looks/imac-g3.jpg" alt="DuoBook dressed as the iMac G3 (1998) on iPhone" width="540" height="675" loading="lazy">
-        <img src="assets/looks/ibook.jpg" alt="DuoBook dressed as the iBook (1999) on iPhone" width="540" height="675" loading="lazy">
-        <img src="assets/looks/imac-g4.jpg" alt="DuoBook dressed as the iMac G4 (2002) on iPhone" width="540" height="675" loading="lazy">
-        <img src="assets/looks/macbook.jpg" alt="DuoBook dressed as the MacBook (2006) on iPhone" width="540" height="675" loading="lazy">
-        <img src="assets/looks/macbook-pro-touch-bar.jpg" alt="DuoBook dressed as the MacBook Pro with Touch Bar (2016) on iPhone" width="540" height="675" loading="lazy">
-        <img src="assets/looks/macbook-pro.jpg" alt="DuoBook dressed as the MacBook Pro (today) on iPhone" width="540" height="675" loading="lazy">
-      </div>
-    </section>
-
-    <section>
-      <h2>More than a remote desktop app.</h2>
-      <p class="lede">Remote desktop and screen sharing apps put your Mac on your iPhone and leave you poking at it. DuoBook gives you the keyboard and trackpad too, laid out like a MacBook, so you can really work: write, code, answer email, and use every Mac app.</p>
-      <ul class="ticks">
-        <li>Hear your Mac’s sound, copy and paste both ways, and send photos and files to your Mac</li>
-        <li>Open any Mac app, and talk to type in your language</li>
-        <li>Every display your Mac has, and a sleeping Mac wakes when you connect</li>
-        <li>A built-in demo Mac, so you can try it before setting up</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Set up in a minute.</h2>
-      <div class="cards">
-        <div class="card"><div class="step">1</div><h3>Get DuoBook</h3><p>Free on the <a href="https://apps.apple.com/app/id6826643457">App Store</a>, for iPhone Duo and any iPhone with iOS 17.</p></div>
-        <div class="card"><div class="step">2</div><h3>Get DuoBook Host</h3><p>A free menu-bar app for your Mac. <a href="mac/">Download</a></p></div>
-        <div class="card"><div class="step">3</div><h3>Pair once, then type</h3><p>Tap your Mac, check the 6-digit code matches, click Pair. No Mac handy? Try the built-in demo.</p></div>
-      </div>
-    </section>
-
-    <section id="get">
-      <h2>Get DuoBook. <span class="grad">It’s free.</span></h2>
-      <p class="lede">For iPhone Duo and any iPhone with iOS 17. Questions or ideas? Follow <a href="https://instagram.com/duobook.app">@duobook.app</a> or write to <a href="mailto:support@getduobook.com">support@getduobook.com</a>.</p>
-      <div class="cta center">
-        <a class="badge" href="https://apps.apple.com/app/id6826643457"><img src="assets/app-store-badge.svg" alt="Download on the App Store"></a>
-      </div>
-    </section>
-
-    <footer class="site">
-      <p><a href="mac/">DuoBook Host for Mac</a><a href="web/">DuoBook on the web</a><a href="support/">Support</a><a href="privacy/">Privacy</a></p>
-      <p>© 2026 Mehdi Chitsaz</p>
-    </footer>
-  </div>
+  <footer>
+    <p><a href="mac/">DuoBook Host for Mac</a><a href="web/">DuoBook on the web</a><a href="support/">Support</a><a href="router/">Away from home</a><a href="privacy/">Privacy</a><a href="https://instagram.com/duobook.app">Instagram</a><a href="mailto:support@getduobook.com">support@getduobook.com</a></p>
+    <p>© 2026 Mehdi Chitsaz</p>
+    <!-- languages --><p class="languages"><a href="./" lang="en" hreflang="en" data-language="en" aria-current="true">English</a><a href="fr/" lang="fr" hreflang="fr" data-language="fr">Français</a><a href="fr-ca/" lang="fr-CA" hreflang="fr-CA" data-language="fr-ca">Français (Canada)</a><a href="es/" lang="es" hreflang="es" data-language="es">Español</a><a href="de/" lang="de" hreflang="de" data-language="de">Deutsch</a><a href="it/" lang="it" hreflang="it" data-language="it">Italiano</a><a href="pt-br/" lang="pt-BR" hreflang="pt-BR" data-language="pt-br">Português (Brasil)</a><a href="nl/" lang="nl" hreflang="nl" data-language="nl">Nederlands</a><a href="sv/" lang="sv" hreflang="sv" data-language="sv">Svenska</a><a href="pl/" lang="pl" hreflang="pl" data-language="pl">Polski</a><a href="tr/" lang="tr" hreflang="tr" data-language="tr">Türkçe</a><a href="ru/" lang="ru" hreflang="ru" data-language="ru">Русский</a><a href="ar/" lang="ar" hreflang="ar" data-language="ar">العربية</a><a href="he/" lang="he" hreflang="he" data-language="he">עברית</a><a href="ja/" lang="ja" hreflang="ja" data-language="ja">日本語</a><a href="ko/" lang="ko" hreflang="ko" data-language="ko">한국어</a><a href="zh-hans/" lang="zh-Hans" hreflang="zh-Hans" data-language="zh-hans">简体中文</a><a href="zh-hant/" lang="zh-Hant" hreflang="zh-Hant" data-language="zh-hant">繁體中文</a></p><!-- /languages -->
+  </footer>
+  <script src="site.js" defer></script>
+  <script src="home.js" defer></script>
 </body>
 </html>

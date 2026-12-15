@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DuoBook – iPhoneからMacを操作</title>
+  <meta name="description" content="iPhoneをMacのノートパソコンに。Macの画面をリアルタイムで表示し、フルサイズのMacキーボードとトラックパッドで操作できます。どこからでも使えます。iPhone DuoとすべてのiPhoneで無料。">
+  <meta property="og:title" content="DuoBook – iPhoneからMacを操作">
+  <meta property="og:description" content="iPhoneをMacのノートパソコンに。Macの画面をリアルタイムで表示し、フルサイズのMacキーボードとトラックパッドで操作できます。どこからでも使えます。iPhone DuoとすべてのiPhoneで無料。">
+  <meta property="og:image" content="https://getduobook.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="apple-itunes-app" content="app-id=6826643457">
+  <link rel="icon" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/icon.png">
+  <link rel="preload" as="image" href="../assets/home/open/00.webp">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../home.css">
+  <script>document.documentElement.className = "js"</script>
+  <link rel="canonical" href="https://getduobook.com/ja/">
+  <!-- languages -->
+  <link rel="alternate" hreflang="en" href="https://getduobook.com/">
+  <link rel="alternate" hreflang="fr" href="https://getduobook.com/fr/">
+  <link rel="alternate" hreflang="fr-CA" href="https://getduobook.com/fr-ca/">
+  <link rel="alternate" hreflang="es" href="https://getduobook.com/es/">
+  <link rel="alternate" hreflang="de" href="https://getduobook.com/de/">
+  <link rel="alternate" hreflang="it" href="https://getduobook.com/it/">
+  <link rel="alternate" hreflang="pt-BR" href="https://getduobook.com/pt-br/">
+  <link rel="alternate" hreflang="nl" href="https://getduobook.com/nl/">
+  <link rel="alternate" hreflang="sv" href="https://getduobook.com/sv/">
+  <link rel="alternate" hreflang="pl" href="https://getduobook.com/pl/">
+  <link rel="alternate" hreflang="tr" href="https://getduobook.com/tr/">
+  <link rel="alternate" hreflang="ru" href="https://getduobook.com/ru/">
+  <link rel="alternate" hreflang="ar" href="https://getduobook.com/ar/">
+  <link rel="alternate" hreflang="he" href="https://getduobook.com/he/">
+  <link rel="alternate" hreflang="ja" href="https://getduobook.com/ja/">
+  <link rel="alternate" hreflang="ko" href="https://getduobook.com/ko/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://getduobook.com/zh-hans/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://getduobook.com/zh-hant/">
+  <link rel="alternate" hreflang="x-default" href="https://getduobook.com/">
+  <script src="../lang.js" data-page=""></script>
+  <!-- /languages -->
+  <meta property="og:url" content="https://getduobook.com/ja/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DuoBook">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "DuoBook: Pocket Mac",
+  "alternateName": "DuoBook",
+  "operatingSystem": "iOS 17 or later",
+  "applicationCategory": "UtilitiesApplication",
+  "url": "https://getduobook.com/ja/",
+  "downloadUrl": "https://apps.apple.com/app/id6826643457",
+  "installUrl": "https://apps.apple.com/app/id6826643457",
+  "image": "https://getduobook.com/assets/og-image.png",
+  "screenshot": "https://getduobook.com/assets/launch-hero.jpg",
+  "softwareVersion": "2.0",
+  "inLanguage": ["en", "fr", "es", "de", "it", "pt-BR", "ja", "ko", "zh-Hans", "zh-Hant", "ar", "he", "nl", "pl", "ru", "sv", "tr"],
+  "description": "iPhoneからMacを操作。Macの画面をリアルタイムで表示し、フルサイズのMacキーボードとトラックパッドで、自宅でもどこからでも使えます。iPhone Duoをノートパソコンのように折りたたんでも、どのiPhoneでも。",
+  "featureList": ["Your Mac’s screen, live, on your iPhone", "Full Mac keyboard with the top row and Touch ID key", "Multi-touch trackpad with Mission Control gestures", "Works from anywhere with DuoBook Anywhere", "Your Mac in any web browser, such as a car’s or another computer’s", "Encrypted end to end", "45 looks, from the 1984 Macintosh to today’s MacBook Pro"],
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="./"><img src="../assets/icon.png" alt="" width="28" height="28">DuoBook</a>
+    <nav><a href="mac/">Macアプリ</a><a class="wide" href="support/">サポート</a><a class="open-web" href="web/">ブラウザ</a><a class="get" href="https://apps.apple.com/app/id6826643457">入手</a></nav>
+  </header>
+
+  <main>
+    <!-- The lid opens as you scroll: home.js draws assets/home/open/ on the canvas. -->
+    <section class="open" id="open">
+      <div class="stage">
+        <img class="still" src="../assets/home/open/59.webp" width="1600" height="1000" alt="ノートパソコンのように折りたたんだiPhone Duo。上にMacのデスクトップ、下にMacのキーボードとトラックパッド">
+        <canvas aria-hidden="true"></canvas>
+        <div class="hero">
+          <p class="eyebrow">DuoBook</p>
+          <h1>あなたのMacが、<br><span class="grad">ポケットに。</span></h1>
+          <p class="sub">iPhone DuoとすべてのiPhoneからMacを操作。無料です。</p>
+          <div class="cta">
+            <a class="badge" href="https://apps.apple.com/app/id6826643457"><img src="../assets/app-store-badge.svg" alt="App Storeからダウンロード" width="150" height="50"></a>
+            <span class="row"><a class="button" href="mac/">Mac用DuoBook Hostを入手</a><a class="button" href="web/">ブラウザで使用</a></div>
+        </div>
+        <div class="after" aria-hidden="true"><p>開けば、<br>そこにあなたのMac。</p></div>
+      </div>
+    </section>
+
+    <section class="statement">
+      <p class="lit">Macの画面をリアルタイムで表示。その下にはフルサイズのMacキーボードとトラックパッド。iPhone Duoをノートパソコンのように折りたたんでも、どのiPhoneでも。自宅でも、どこからでも。</p>
+    </section>
+
+    <section class="center" id="browser">
+      <p class="eyebrow reveal">新登場</p>
+      <h2 class="reveal">あなたのMacを、<br>どのブラウザでも。</h2>
+      <p class="sub reveal">駐車中の車の画面でも、別のコンピュータでも。iPhoneでコードをスキャンして承認すれば、そこにあなたのMacが現れます。</p>
+      <p class="cta reveal"><a class="button solid" href="web/">WebでDuoBookを開く</a></p>
+      <div class="browser reveal">
+        <div class="screen"><img src="../assets/home/browser-page.webp" width="1920" height="1200" loading="lazy" alt="DuoBookのWebページに表示されたMacのデスクトップ。esc、tab、サウンド、キーボード、フルスクリーンのボタン付き"></div>
+        <img class="phone" src="../assets/home/phone-browser.webp" width="800" height="1640" loading="lazy" alt="iPhoneのDuoBookが、「私の車」にMacの使用を許可するか確認している画面：記憶する、今回のみ、許可しない">
+      </div>
+      <div class="facts reveal">
+        <p><b>今回のみ。</b> 自分のものではないコンピュータに。接続を切ると、すぐに削除されます。</p>
+        <p><b>サウンド、キーボード、トラックパッド。</b> 目の前にいるかのようにMacで作業できます。</p>
+        <p><b>DuoBook Anywhereに含まれます。</b> ブラウザとMacの間はエンドツーエンドで暗号化されます。</p>
+      </div>
+    </section>
+
+    <section class="center">
+      <h2 class="reveal">いつものキーが、すべてここに。</h2>
+      <p class="sub reveal">最上段のキー、Touch IDキー、⌘ ⌥ ⌃まで、指が覚えている場所にそろったフルサイズのMacキーボード。</p>
+      <img class="wide-shot reveal" src="../assets/home/keyboard.webp" width="2400" height="1350" loading="lazy" alt="ノートパソコンのように折りたたんだiPhone Duoに表示された、DuoBookのMacキーボードとトラックパッドのクローズアップ">
+      <div class="facts reveal">
+        <p><b>打つ。</b> 本物のキー音と、指に伝わる手応え。</p>
+        <p><b>ロックする。</b> Touch IDキーを押すと、Macがロックされます。</p>
+        <p><b>あなたの言語で。</b> 音声入力も絵文字も、iPhoneのキーボードも使えます。</p>
+      </div>
+    </section>
+
+    <section class="pad center">
+      <h2 class="reveal">本物のトラックパッド。</h2>
+      <p class="sub reveal">指が覚えているジェスチャが、すべて使えます。</p>
+      <div class="gestures reveal">
+        <div><svg viewBox="0 0 120 90"><rect x="4" y="4" width="112" height="82" rx="12"/><circle class="tap" cx="60" cy="45" r="9"/></svg><b>タップ</b><span>クリック</span></div>
+        <div><svg viewBox="0 0 120 90"><rect x="4" y="4" width="112" height="82" rx="12"/><g class="scroll"><circle cx="50" cy="45" r="8"/><circle cx="72" cy="42" r="8"/></g></svg><b>2本指</b><span>スクロール、副ボタンのクリック</span></div>
+        <div><svg viewBox="0 0 120 90"><rect x="4" y="4" width="112" height="82" rx="12"/><circle class="pinch-a" cx="60" cy="45" r="8"/><circle class="pinch-b" cx="60" cy="45" r="8"/></svg><b>ピンチ</b><span>拡大/縮小</span></div>
+        <div><svg viewBox="0 0 120 90"><rect x="4" y="4" width="112" height="82" rx="12"/><g class="swipe"><circle cx="40" cy="48" r="8"/><circle cx="60" cy="42" r="8"/><circle cx="80" cy="46" r="8"/></g></svg><b>3本指</b><span>デスクトップの切り替え</span></div>
+      </div>
+    </section>
+
+    <section class="center every">
+      <h2 class="reveal">iPhone Duoで。<br><span class="grad">すべてのiPhoneでも。</span></h2>
+      <p class="sub reveal">iPhone Duoをお持ちでなくても、iOS 17以降のiPhoneなら、同じMac、同じキーボード、同じトラックパッドが使えます。</p>
+      <img class="wide-shot reveal" src="../assets/home/every-iphone.webp" width="2400" height="1400" loading="lazy" alt="iPhoneと、ノートパソコンのように折りたたんだiPhone Duo。どちらもキーボードとトラックパッドの上にMacのデスクトップを表示">
+    </section>
+
+    <div class="light">
+      <section class="looks" id="looks">
+        <h2 class="reveal">Appleの40年。<br>45種類の外観。</h2>
+        <p class="sub reveal">今のMacBook Proから1984年のMacintosh、そしてその間のほとんどすべてまで、DuoBookを着せ替えられます。外観ごとに、キー、トラックパッド、サウンド、天板が変わります。</p>
+        <div class="picker reveal">
+          <div class="machine"><img src="../assets/home/look-space-black.webp" width="1000" height="1000" loading="lazy" alt="DuoBook: MacBook Pro"></div>
+          <p class="name" aria-live="polite"><b>MacBook Pro</b><span>現在</span></p>
+          <div class="chips" role="group" aria-label="外観を選ぶ">
+            <button aria-pressed="true" data-look="space-black" data-year="現在" style="--c:#2d2d30">MacBook Pro</button>
+            <button aria-pressed="false" data-look="neo-citrus" data-year="現在、シトラス" style="--c:#e4e18d">MacBook Neo</button>
+            <button aria-pressed="false" data-look="imac-g4" data-year="2002" style="--c:#ffffff">iMac G4</button>
+            <button aria-pressed="false" data-look="tangerine" data-year="1999" style="--c:#f08a24">iBook</button>
+            <button aria-pressed="false" data-look="bondi-blue" data-year="1998" style="--c:#1e9da8">iMac G3</button>
+            <button aria-pressed="false" data-look="powerbook-100" data-year="1991" style="--c:#4a4a4d">PowerBook</button>
+            <button aria-pressed="false" data-look="macintosh" data-year="1984" style="--c:#d8cdb4">Macintosh</button>
+            <button aria-pressed="false" data-look="apple-iie" data-year="1983" style="--c:#b7a98c">Apple IIe</button>
+          </div>
+        </div>
+        <p class="small">17種類の外観は無料。残りは、買い切りのClassicsに含まれます。</p>
+      </section>
+
+      <section class="lids">
+        <h2 class="reveal">閉じれば、天板に。</h2>
+        <p class="sub reveal">iPhone Duoで自分だけの天板をデザイン。色と仕上げを選び、リング、ストライプ、イニシャル、写真を加えられます。</p>
+        <div class="strip" tabindex="0" aria-label="天板のデザイン">
+          <img src="../assets/home/lid-cherry-rings.webp" width="700" height="485" loading="lazy" alt="光るリングの入ったチェリーレッドの天板">
+          <img src="../assets/home/lid-sky-initials.webp" width="700" height="485" loading="lazy" alt="イニシャルの入ったスカイブルーの天板">
+          <img src="../assets/home/lid-midnight-rings.webp" width="700" height="485" loading="lazy" alt="光るリングの入ったミッドナイトブルーの天板">
+          <img src="../assets/home/lid-tangerine-monogram.webp" width="700" height="485" loading="lazy" alt="モノグラムの入ったタンジェリンの天板">
+          <img src="../assets/home/lid-lilac-stripes.webp" width="700" height="485" loading="lazy" alt="ストライプの入ったライラックの天板">
+          <img src="../assets/home/lid-teal-clear.webp" width="700" height="485" loading="lazy" alt="リングの入った半透明のティールの天板">
+          <img src="../assets/home/lid-silver-rings.webp" width="700" height="485" loading="lazy" alt="リングの入ったシルバーの天板">
+          <img src="../assets/home/lid-rose-stripes.webp" width="700" height="485" loading="lazy" alt="ストライプの入ったローズの天板">
+        </div>
+      </section>
+
+      <section class="tiles">
+        <h2 class="reveal">本気の仕事のために。</h2>
+        <div class="grid">
+          <article class="tile dark tall reveal">
+            <div><h3>Macは自宅に。<br>あなたはどこへでも。</h3><p>DuoBook Anywhereなら、どんなネットワークからでも、どんなルーター越しでもMacに接続できます。設定は不要で、最初の1週間は無料。自分のルーターを使えば、ずっと無料です。</p></div>
+            <img src="../assets/home/phone-train.webp" width="800" height="1640" loading="lazy" alt="iPhoneに表示されたMacのコードエディタと、その下のキーボードとトラックパッド">
+          </article>
+          <article class="tile tall sunset reveal">
+            <div><h3>Macの様子が、ひと目で。</h3><p>ウィジェットとコントロールセンターのボタンから、ワンタップでMacに接続、ロック、スリープ解除。</p></div>
+            <img src="../assets/home/phone-widgets.webp" width="800" height="1640" loading="lazy" alt="iPhoneのホーム画面にあるDuoBookのウィジェット">
+          </article>
+          <article class="tile reveal">
+            <div><h3>エンドツーエンドで暗号化。</h3><p>両方の画面に表示される6桁のコードで、一度だけペアリング。以降、鍵を持つのはあなたのiPhoneとMacだけです。アカウントを作る必要はありません。</p></div>
+            <div class="code" aria-hidden="true"><i>4</i><i>1</i><i>7</i><i>9</i><i>0</i><i>2</i></div>
+          </article>
+          <article class="tile reveal">
+            <div><h3>すべてを持ち歩く。</h3><p>Macの音を聞く。双方向にコピー＆ペースト。写真やファイルを送る。どのアプリも開き、画面を切り替え、スリープ中のMacを起こせます。</p></div>
+            <ul class="pills" aria-hidden="true"><li>サウンド</li><li>コピー＆ペースト</li><li>写真</li><li>ファイル</li><li>音声入力</li><li>すべての画面</li><li>スリープ解除</li></ul>
+          </article>
+          <article class="tile wide reveal">
+            <div><h3>iPadでも。</h3><p>同じキーボードとトラックパッドで、もっと大きなMacを。Macごとにウインドウを開いたり、モニタやテレビをつないでMacを画面いっぱいに表示したりできます。</p></div>
+            <img src="../assets/home/ipad.webp" width="1200" height="1600" loading="lazy" alt="フルサイズのキーボードとトラックパッドの上にMacのデスクトップを表示するiPad">
+          </article>
+        </div>
+      </section>
+
+      <section class="setup">
+        <h2 class="reveal">1分で準備完了。</h2>
+        <ol class="reveal">
+          <li><b>DuoBookを入手</b><span><a href="https://apps.apple.com/app/id6826643457">App Store</a>で無料。</span></li>
+          <li><b>DuoBook Hostを入手</b><span>Macのメニューバーで動く無料アプリ。<a href="mac/">ダウンロード</a></span></li>
+          <li><b>一度だけペアリング</b><span>コードが一致していることを確認し、「ペアリング」をクリックすれば、すぐに入力できます。</span></li>
+        </ol>
+        <p class="small">近くにMacがなくても大丈夫。DuoBookにはデモ用のMacが入っています。</p>
+      </section>
+    </div>
+
+    <section class="center last" id="get">
+      <img src="../assets/icon.png" width="112" height="112" loading="lazy" alt="">
+      <h2 class="reveal">あなたのMacを、<br><span class="grad">ポケットに。</span></h2>
+      <div class="cta reveal">
+        <a class="badge" href="https://apps.apple.com/app/id6826643457"><img src="../assets/app-store-badge.svg" alt="App Storeからダウンロード" width="150" height="50"></a>
+        <span class="row"><a class="button" href="mac/">Mac用DuoBook Hostを入手</a><a class="button" href="web/">ブラウザで使用</a></div>
+      <p class="small">無料。iPhone Duoと、iOS 17以降のすべてのiPhoneに対応。macOS 14以降を搭載したMacが必要です。</p>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="mac/">Mac用DuoBook Host</a><a href="web/">WebのDuoBook</a><a href="support/">サポート</a><a href="router/">外出先</a><a href="privacy/">プライバシー</a><a href="https://instagram.com/duobook.app">Instagram</a><a href="mailto:support@getduobook.com">support@getduobook.com</a></p>
+    <p>© 2026 Mehdi Chitsaz</p>
+    <!-- languages --><p class="languages"><a href="../" lang="en" hreflang="en" data-language="en">English</a><a href="../fr/" lang="fr" hreflang="fr" data-language="fr">Français</a><a href="../fr-ca/" lang="fr-CA" hreflang="fr-CA" data-language="fr-ca">Français (Canada)</a><a href="../es/" lang="es" hreflang="es" data-language="es">Español</a><a href="../de/" lang="de" hreflang="de" data-language="de">Deutsch</a><a href="../it/" lang="it" hreflang="it" data-language="it">Italiano</a><a href="../pt-br/" lang="pt-BR" hreflang="pt-BR" data-language="pt-br">Português (Brasil)</a><a href="../nl/" lang="nl" hreflang="nl" data-language="nl">Nederlands</a><a href="../sv/" lang="sv" hreflang="sv" data-language="sv">Svenska</a><a href="../pl/" lang="pl" hreflang="pl" data-language="pl">Polski</a><a href="../tr/" lang="tr" hreflang="tr" data-language="tr">Türkçe</a><a href="../ru/" lang="ru" hreflang="ru" data-language="ru">Русский</a><a href="../ar/" lang="ar" hreflang="ar" data-language="ar">العربية</a><a href="../he/" lang="he" hreflang="he" data-language="he">עברית</a><a href="../ja/" lang="ja" hreflang="ja" data-language="ja" aria-current="true">日本語</a><a href="../ko/" lang="ko" hreflang="ko" data-language="ko">한국어</a><a href="../zh-hans/" lang="zh-Hans" hreflang="zh-Hans" data-language="zh-hans">简体中文</a><a href="../zh-hant/" lang="zh-Hant" hreflang="zh-Hant" data-language="zh-hant">繁體中文</a></p><!-- /languages -->
+  </footer>
+  <script src="../site.js" defer></script>
+  <script src="../home.js" defer></script>
+</body>
+</html>

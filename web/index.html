@@ -6,6 +6,28 @@
   <title>DuoBook on the web: your Mac in any browser</title>
   <meta name="description" content="Use your Mac from any browser, in your car or on another computer, with DuoBook Anywhere.">
   <link rel="canonical" href="https://getduobook.com/web/">
+  <!-- languages -->
+  <link rel="alternate" hreflang="en" href="https://getduobook.com/web/">
+  <link rel="alternate" hreflang="fr" href="https://getduobook.com/fr/web/">
+  <link rel="alternate" hreflang="fr-CA" href="https://getduobook.com/fr-ca/web/">
+  <link rel="alternate" hreflang="es" href="https://getduobook.com/es/web/">
+  <link rel="alternate" hreflang="de" href="https://getduobook.com/de/web/">
+  <link rel="alternate" hreflang="it" href="https://getduobook.com/it/web/">
+  <link rel="alternate" hreflang="pt-BR" href="https://getduobook.com/pt-br/web/">
+  <link rel="alternate" hreflang="nl" href="https://getduobook.com/nl/web/">
+  <link rel="alternate" hreflang="sv" href="https://getduobook.com/sv/web/">
+  <link rel="alternate" hreflang="pl" href="https://getduobook.com/pl/web/">
+  <link rel="alternate" hreflang="tr" href="https://getduobook.com/tr/web/">
+  <link rel="alternate" hreflang="ru" href="https://getduobook.com/ru/web/">
+  <link rel="alternate" hreflang="ar" href="https://getduobook.com/ar/web/">
+  <link rel="alternate" hreflang="he" href="https://getduobook.com/he/web/">
+  <link rel="alternate" hreflang="ja" href="https://getduobook.com/ja/web/">
+  <link rel="alternate" hreflang="ko" href="https://getduobook.com/ko/web/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://getduobook.com/zh-hans/web/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://getduobook.com/zh-hant/web/">
+  <link rel="alternate" hreflang="x-default" href="https://getduobook.com/web/">
+  <script src="../lang.js" data-page="web/" data-choose></script>
+  <!-- /languages -->
   <meta property="og:title" content="DuoBook on the web: your Mac in any browser">
   <meta property="og:description" content="Use your Mac from any browser, in your car or on another computer, with DuoBook Anywhere.">
   <meta property="og:image" content="https://getduobook.com/assets/og-image.png">
@@ -20,10 +42,11 @@
 </head>
 <body data-screen="home">
   <main class="web-home" data-screen="home">
-    <header class="site wrap">
-      <a class="brand" href="../"><img src="../assets/icon.png" alt="">DuoBook</a>
+    <header class="bar">
+      <a class="brand" href="../"><img src="../assets/icon.png" alt="" width="28" height="28">DuoBook</a>
+      <nav><a href="../mac/">Mac app</a><a class="wide" href="../support/">Support</a><a class="open-web" href="../web/" aria-current="page">Browser</a><a class="get" href="https://apps.apple.com/app/id6826643457">Get</a></nav>
     </header>
-    <div class="wrap web-panel">
+    <div class="web-panel">
       <p id="home-message" class="web-message" role="alert" hidden></p>
 
       <section id="macs-section" hidden>
@@ -32,7 +55,7 @@
       </section>
 
       <section>
-        <h2 id="pair-title" class="web-h">Use your Mac in this browser</h2>
+        <h1 id="pair-title" class="web-h">Use your Mac in this browser</h1>
         <div class="qr-pair">
           <div class="qr-box"><canvas id="pair-qr" width="280" height="280" role="img" aria-label="Code for DuoBook on your iPhone to scan"></canvas></div>
           <div class="qr-side">
@@ -59,20 +82,22 @@
               <input id="pair-code" inputmode="numeric" placeholder="1234 5678" maxlength="9" autocomplete="one-time-code" required>
             </label>
             <p id="pair-error" class="web-error" role="alert"></p>
-            <button class="btn web-primary" type="submit">Pair with My Mac</button>
+            <button class="button solid web-primary" type="submit">Pair with My Mac</button>
           </form>
         </details>
         <p class="web-fine">Your Mac’s screen, typing and clicks are encrypted end to end between this browser and your Mac, as with the iPhone app. Remembered, only this browser keeps the key, in its own storage. Just this once, the key lives only in this page while it’s open, and your Mac forgets this browser when you disconnect. Use it in a car only while parked.</p>
       </section>
+      <!-- language links -->
+    <!-- languages --><p class="languages"><a href="../web/" lang="en" hreflang="en" data-language="en" aria-current="true">English</a><a href="../fr/web/" lang="fr" hreflang="fr" data-language="fr">Français</a><a href="../fr-ca/web/" lang="fr-CA" hreflang="fr-CA" data-language="fr-ca">Français (Canada)</a><a href="../es/web/" lang="es" hreflang="es" data-language="es">Español</a><a href="../de/web/" lang="de" hreflang="de" data-language="de">Deutsch</a><a href="../it/web/" lang="it" hreflang="it" data-language="it">Italiano</a><a href="../pt-br/web/" lang="pt-BR" hreflang="pt-BR" data-language="pt-br">Português (Brasil)</a><a href="../nl/web/" lang="nl" hreflang="nl" data-language="nl">Nederlands</a><a href="../sv/web/" lang="sv" hreflang="sv" data-language="sv">Svenska</a><a href="../pl/web/" lang="pl" hreflang="pl" data-language="pl">Polski</a><a href="../tr/web/" lang="tr" hreflang="tr" data-language="tr">Türkçe</a><a href="../ru/web/" lang="ru" hreflang="ru" data-language="ru">Русский</a><a href="../ar/web/" lang="ar" hreflang="ar" data-language="ar">العربية</a><a href="../he/web/" lang="he" hreflang="he" data-language="he">עברית</a><a href="../ja/web/" lang="ja" hreflang="ja" data-language="ja">日本語</a><a href="../ko/web/" lang="ko" hreflang="ko" data-language="ko">한국어</a><a href="../zh-hans/web/" lang="zh-Hans" hreflang="zh-Hans" data-language="zh-hans">简体中文</a><a href="../zh-hant/web/" lang="zh-Hant" hreflang="zh-Hant" data-language="zh-hant">繁體中文</a></p><!-- /languages -->
     </div>
   </main>
 
   <main class="web-home" data-screen="pairing" hidden>
-    <div class="wrap web-panel web-center">
+    <div class="web-panel web-center">
       <p class="web-label">Code on this page</p>
       <p id="pair-compare" class="web-code">…</p>
       <p id="pair-status" class="web-muted">Finding your Mac…</p>
-      <button id="pair-cancel" class="btn web-secondary" type="button">Cancel</button>
+      <button id="pair-cancel" class="button web-secondary" type="button">Cancel</button>
     </div>
   </main>
 
@@ -141,7 +166,7 @@
       </label>
     </div>
     <nav id="switcher" class="web-switcher" aria-label="Displays and desktops" hidden></nav>
-    <div id="surface" class="web-surface">
+    <div id="surface" class="web-surface" dir="ltr">
       <canvas id="screen"></canvas>
       <p id="session-status" class="web-status" hidden></p>
     </div>
