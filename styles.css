@@ -46,6 +46,8 @@ h3 { font-size: 22px; font-weight: 650; letter-spacing: -0.01em; }
 .button { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 999px; background: #fff; color: var(--ink);
   font-weight: 650; text-decoration: none; }
 .button:hover { color: var(--ink); filter: brightness(0.94); }
+.new { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 20px; padding: 6px 16px 6px 6px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); color: #fff; font-size: 0.95rem; text-decoration: none; }
+.new b { padding: 3px 10px; border-radius: 999px; background: #fff; color: var(--ink); font-size: 0.8rem; }
 .button.ghost { background: transparent; color: #fff; border: 1.5px solid var(--line); }
 .button.ghost:hover { color: #fff; background: rgba(255,255,255,0.06); }
 .note { color: var(--muted); font-size: 14px; margin-top: 14px; }
