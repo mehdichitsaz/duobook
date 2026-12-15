@@ -240,7 +240,7 @@
  "Where do photos and files I send go?": "我发送的照片和文件到哪里去了？",
  "Into the Mac’s Downloads folder. Use … → Photos & Videos or Files.": "在 Mac 的“下载”文件夹中。使用“… → 照片和视频 / 文件”发送。",
  "Is it secure?": "安全吗？",
- "Pairing happens once, on your own network, with a code shown on both screens. Every connection is encrypted end to end with keys only your iPhone and Mac have. DuoBook collects no data. See the {privacy policy}.": "只需在你自己的网络上，用两块屏幕上都显示的代码配对一次。每次连接都端对端加密，只有你的 iPhone 和 Mac 拥有密钥。DuoBook 不收集数据。请参阅{隐私政策}。",
+ "Pairing happens once, on your own network, with a code shown on both screens. Every connection is encrypted end to end with keys only your iPhone and Mac have. There’s no account, no analytics and no ads. If you subscribe to DuoBook Anywhere, its relay keeps only a small record that your subscription covers your Mac. See the {privacy policy}.": "只需在你自己的网络上，用两块屏幕上都显示的代码配对一次。每次连接都端对端加密，只有你的 iPhone 和 Mac 拥有密钥。没有账户，没有分析，也没有广告。如果你订阅 DuoBook Anywhere，它的中继只会保留一条说明订阅涵盖你的 Mac 的简短记录。请参阅{隐私政策}。",
  "Still stuck? Write to us.": "还没解决？写信给我们。",
  "Write to {support@getduobook.com} with your iPhone model, iOS version, and Mac’s macOS version.": "请发邮件至 {support@getduobook.com}，并注明 iPhone 型号、iOS 版本和 Mac 的 macOS 版本。",
  "To help us find the problem faster, click *Copy Diagnostics* in DuoBook Host’s menu (or in its window, under General → About) while it happens, then paste it into your email. It copies DuoBook Host’s version, permissions and recent activity: no passwords, nothing from your screen.": "为帮助我们更快找到问题，请在问题出现时，在 DuoBook Host 的菜单（或其窗口的“通用” → “关于”）中点按*拷贝诊断信息*，然后粘贴到邮件中。它会拷贝 DuoBook Host 的版本、权限和最近的活动，不含密码，也不含屏幕上的任何内容。",

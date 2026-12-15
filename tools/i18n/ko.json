@@ -240,7 +240,7 @@
  "Where do photos and files I send go?": "보낸 사진과 파일은 어디로 가나요?",
  "Into the Mac’s Downloads folder. Use … → Photos & Videos or Files.": "Mac의 ‘다운로드’ 폴더로 갑니다. ‘… → 사진 및 비디오 / 파일’을 사용하세요.",
  "Is it secure?": "안전한가요?",
- "Pairing happens once, on your own network, with a code shown on both screens. Every connection is encrypted end to end with keys only your iPhone and Mac have. DuoBook collects no data. See the {privacy policy}.": "페어링은 내 네트워크에서 두 화면에 표시되는 코드로 한 번만 합니다. 모든 연결은 내 iPhone과 Mac만 가진 키로 종단간 암호화됩니다. DuoBook은 데이터를 수집하지 않습니다. {개인정보 처리방침}을 참고하세요.",
+ "Pairing happens once, on your own network, with a code shown on both screens. Every connection is encrypted end to end with keys only your iPhone and Mac have. There’s no account, no analytics and no ads. If you subscribe to DuoBook Anywhere, its relay keeps only a small record that your subscription covers your Mac. See the {privacy policy}.": "페어링은 내 네트워크에서 두 화면에 표시되는 코드로 한 번만 합니다. 모든 연결은 내 iPhone과 Mac만 가진 키로 종단간 암호화됩니다. 계정도, 분석도, 광고도 없습니다. DuoBook Anywhere를 구독하면 릴레이는 구독이 내 Mac에 적용된다는 작은 기록만 보관합니다. {개인정보 처리방침}을 참고하세요.",
  "Still stuck? Write to us.": "아직 해결되지 않았나요? 문의해 주세요.",
  "Write to {support@getduobook.com} with your iPhone model, iOS version, and Mac’s macOS version.": "{support@getduobook.com}으로 iPhone 모델, iOS 버전, Mac의 macOS 버전을 적어 이메일을 보내 주세요.",
  "To help us find the problem faster, click *Copy Diagnostics* in DuoBook Host’s menu (or in its window, under General → About) while it happens, then paste it into your email. It copies DuoBook Host’s version, permissions and recent activity: no passwords, nothing from your screen.": "문제를 더 빨리 찾을 수 있도록, 문제가 생기는 동안 DuoBook Host 메뉴(또는 윈도우의 일반 → 정보)에서 *진단 정보 복사*를 클릭한 다음 이메일에 붙여넣어 주세요. DuoBook Host의 버전, 권한, 최근 활동만 복사되며 암호나 화면 내용은 포함되지 않습니다.",
