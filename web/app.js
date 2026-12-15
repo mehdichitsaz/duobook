@@ -48,8 +48,8 @@ function show(screen) {
   document.body.dataset.screen = screen;
 }
 
-function home(message) {
-  disconnectQuietly();
+function home(message, lock = false) {
+  disconnectQuietly(lock);
   $("home-message").textContent = message || "";
   $("home-message").hidden = !message;
   const list = $("mac-list");
@@ -218,10 +218,11 @@ function startPairing(event) {
 
 let session = null;
 
-function disconnectQuietly() {
+/** `lock`: lock the Mac as the session ends (Disconnect, or leaving the page), if that's on. */
+function disconnectQuietly(lock = false) {
   stopQR();
   if (pairing) { const p = pairing; pairing = null; p.close(); }
-  if (session) { const s = session; session = null; s.end(); }
+  if (session) { const s = session; session = null; s.end(lock && store.lockOnDisconnect !== false); }
   menu.close();
   switcher.clear();
 }
@@ -392,10 +393,19 @@ class Session {
 
   send(bytes) { this.conn.send(MessageType.input, bytes); }
 
-  end() {
+  /** Presses keys together, like a shortcut: `["MetaLeft", "Space"]`. */
+  press(names) {
+    const codes = names.map((k) => macKeyCodes[k]);
+    for (const c of codes) this.send(Input.key(c, true));
+    for (const c of codes.reverse()) this.send(Input.key(c, false));
+  }
+
+  /** `lock`: press ⌃⌘Q first (Lock Screen), as the app's Lock button does. */
+  end(lock = false) {
     this.ended = true;
     this.input.stop();
     this.send(Input.releaseAll());
+    if (lock) this.press(["ControlLeft", "MetaLeft", "KeyQ"]);
     this.conn.close();
     this.cleanup();
   }
@@ -600,12 +610,7 @@ class MoreMenu {
       if (!this.el.hidden && !this.el.contains(e.target) && e.target !== this.button) this.close();
     }, true);
     for (const b of this.el.querySelectorAll("[data-keys]")) {
-      b.addEventListener("click", () => {
-        if (!session) return;
-        const codes = b.dataset.keys.split(" ").map((k) => macKeyCodes[k]);
-        for (const c of codes) session.send(Input.key(c, true));
-        for (const c of codes.reverse()) session.send(Input.key(c, false));
-      });
+      b.addEventListener("click", () => session?.press(b.dataset.keys.split(" ")));
     }
     $("m-copy").addEventListener("click", () => this.copy());
     $("m-paste").addEventListener("click", () => this.paste());
@@ -620,6 +625,7 @@ class MoreMenu {
     $("m-quality").addEventListener("change", (e) => { store.quality = e.target.value; this.changed(); });
     $("m-touch").addEventListener("change", (e) => { store.touchMode = e.target.value; save(); this.update(); });
     $("m-fps").addEventListener("change", (e) => { store.frameRate = e.target.value; this.changed(); });
+    $("m-lock").addEventListener("change", (e) => { store.lockOnDisconnect = e.target.checked; save(); });
     $("m-keyboard").addEventListener("change", (e) => {
       if (session && session.conn) session.conn.send(MessageType.selectInputSource, new TextEncoder().encode(e.target.value));
     });
@@ -668,6 +674,7 @@ class MoreMenu {
     $("m-touch").value = store.touchMode === "direct" ? "direct" : "trackpad";
     $("m-touch-note").textContent = store.touchMode === "direct" ? "Tap exactly where you want to click" : "Move the pointer like on a MacBook’s trackpad";
     $("m-fps").value = store.frameRate || "fps60";
+    $("m-lock").checked = store.lockOnDisconnect !== false;
     const keyboard = session?.keyboard;
     const sources = keyboard?.sources || [];
     $("m-keyboard-row").hidden = sources.length < 2;
@@ -950,7 +957,10 @@ $("browser-name").addEventListener("input", () => {
   nameTimer = setTimeout(() => { store.name = browserName(); save(); startQR(); }, 600);
 });
 $("pair-cancel").addEventListener("click", () => home());
-$("disconnect").addEventListener("click", () => home());
+$("disconnect").addEventListener("click", () => home("", true));
+// Closing the tab, reloading or going to another page counts as Disconnect (browsers may not
+// let the last messages out; the Mac then treats it as a dropped connection).
+window.addEventListener("pagehide", () => { if (session) disconnectQuietly(true); });
 $("sound").addEventListener("click", () => sound.toggle());
 // Browsers start sound only after a click or a key: any of them wakes it.
 // (Safari on iPhone and iPad counts only the end of a tap: touchend, pointerup, click.)
@@ -961,12 +971,7 @@ $("full-screen").addEventListener("click", () => {
   else document.documentElement.requestFullscreen?.().catch(() => {});
 });
 for (const [id, keys] of [["key-esc", ["Escape"]], ["key-tab", ["Tab"]], ["key-cmd-space", ["MetaLeft", "Space"]], ["key-cmd-tab", ["MetaLeft", "Tab"]]]) {
-  $(id).addEventListener("click", () => {
-    if (!session) return;
-    const codes = keys.map((k) => macKeyCodes[k]);
-    for (const c of codes) session.send(Input.key(c, true));
-    for (const c of codes.reverse()) session.send(Input.key(c, false));
-  });
+  $(id).addEventListener("click", () => session?.press(keys));
 }
 
 home();
