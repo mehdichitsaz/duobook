@@ -73,6 +73,7 @@ def split_links(run):
     for token in run:
         part.append(token)
         if token == "</a>": parts.append(part); part = []
+    if part: parts.append(part)  # what closes after the last link
     return parts
 
 

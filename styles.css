@@ -187,9 +187,9 @@ footer a:hover { color: #fff; }
 }
 /* Too narrow for every link: the Mac app is also in the footer, and has its own button on the home page.
    Most languages have longer words than English. */
-@media (max-width: 480px) { html:not([lang="en"]) .bar nav a:first-child { display: none; } }
-@media (max-width: 360px) {
-  .bar nav a:first-child { display: none; }
+@media (max-width: 520px) { html:not([lang="en"]) .bar nav a:first-child { display: none; } }
+@media (max-width: 389px) { .bar nav a:first-child { display: none; } }
+@media (max-width: 374px) {
   html:not([lang="en"]) .bar .brand { font-size: 0; }
   .bar nav .open-web { padding-inline: 12px; }
   .bar nav .get { padding-inline: 14px; }
