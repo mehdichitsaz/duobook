@@ -136,8 +136,8 @@ details > :last-child:not(summary) { margin-bottom: 26px; }
 .card strong, .setup li strong { color: var(--ink); font-weight: 600; }
 
 /* What changed, version by version. */
-.history { max-width: 860px; margin: 0 auto; text-align: start; }
-.history .list { margin-top: 56px; }
+.history { max-width: 860px; margin: 0 auto; }
+.history .list { margin-top: 56px; text-align: start; }
 .history ul { margin: 0; padding-inline-start: 20px; color: #6e6e73; }
 .history li + li { margin-top: 10px; }
 .history strong { color: var(--ink); font-weight: 600; }
