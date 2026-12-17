@@ -317,7 +317,7 @@
  "No account, no analytics, no ads. What stays on your iPhone and Mac, what goes through DuoBook’s relay, and why.": "Inget konto, ingen analys, inga annonser. Vad som stannar på din iPhone och Mac, vad som går via DuoBooks relä, och varför.",
  "Privacy Policy – DuoBook": "Integritetspolicy – DuoBook",
  "Privacy Policy": "Integritetspolicy",
- "Last updated December 14, 2026. Covers the DuoBook app, the DuoBook Host Mac app and DuoBook in a browser.": "Senast uppdaterad 14 december 2026. Gäller DuoBook-appen, Mac-appen DuoBook Host och DuoBook i en webbläsare.",
+ "Last updated December 17, 2026. Covers the DuoBook app, the DuoBook Host Mac app and DuoBook in a browser.": "Senast uppdaterad 17 december 2026. Gäller DuoBook-appen, Mac-appen DuoBook Host och DuoBook i en webbläsare.",
  "*The short version:* There’s no account, no analytics, no advertising, and no tracking. Your Mac’s screen, sound, and your typing go between your own iPhone (or a browser you let in) and your own Mac encrypted end to end, directly or through DuoBook’s relay if you use DuoBook Anywhere, and we can’t see any of it. The one thing our relay keeps is a small record that a DuoBook Anywhere subscription covers your Mac, described below.": "*I korthet:* det finns inget konto, ingen analys, ingen reklam och ingen spårning. Din Macs skärm och ljud och det du skriver går end-to-end-krypterat mellan din egen iPhone (eller en webbläsare som du släpper in) och din egen Mac, direkt eller via DuoBooks relä om du använder DuoBook Anywhere, och vi kan inte se något av det. Det enda som vårt relä sparar är en liten post om att ett DuoBook Anywhere-abonnemang omfattar din Mac; den beskrivs nedan.",
  "What stays on your devices": "Det som stannar på dina enheter",
  "*Pairing keys.* When you pair, your iPhone and Mac agree on a secret key. It’s kept in the iPhone’s Keychain and on your Mac, and it never leaves them.": "*Parkopplingsnycklar.* När du parkopplar kommer din iPhone och din Mac överens om en hemlig nyckel. Den sparas i iPhones nyckelring och på din Mac, och lämnar dem aldrig.",
@@ -379,5 +379,10 @@
  "Your Mac doesn’t know this browser anymore (it was removed there). Pair it again.": "Din Mac känner inte längre igen den här webbläsaren (den togs bort där). Parkoppla den igen.",
  "The connection couldn’t be read. Pair this browser with your Mac again.": "Anslutningen kunde inte läsas. Parkoppla den här webbläsaren med din Mac igen.",
  "The connection closed.": "Anslutningen stängdes.",
- "Couldn’t reach DuoBook’s relay. Check this device’s internet connection.": "Det går inte att nå DuoBooks relä. Kontrollera den här enhetens internetanslutning."
+ "Couldn’t reach DuoBook’s relay. Check this device’s internet connection.": "Det går inte att nå DuoBooks relä. Kontrollera den här enhetens internetanslutning.",
+ "*Mac Microphone (DuoBook 2.1).* If you turn it on, apps on your Mac can use your iPhone’s microphone, for example for a call. DuoBook listens only while it’s open and an app on the Mac uses the microphone. The sound goes only to that Mac, encrypted end to end, and nothing is recorded.": "*Mac-mikrofon (DuoBook 2.1).* Om du slår på den kan appar på din Mac använda mikrofonen i din iPhone, till exempel för ett samtal. DuoBook lyssnar bara medan appen är öppen och en app på datorn använder mikrofonen. Ljudet går bara till den datorn, totalsträckskrypterat, och inget spelas in.",
+ "Your iPhone is the microphone": "Din iPhone är mikrofonen",
+ "For calls and voice apps on your Mac. In DuoBook Host, click *Set Up…* under *Screen & Privacy*. Then turn on *Mac Microphone* in the ⋯ menu on your iPhone.": "För samtal och röstappar på din Mac. Klicka på *Ställ in…* under *Skärm och integritet* i DuoBook Host. Slå sedan på *Mac-mikrofon* i menyn ⋯ på din iPhone.",
+ "Smoother video": "Jämnare video",
+ "Videos on your Mac play more smoothly on your iPhone, even when the Wi-Fi is busy.": "Videor på din Mac spelas upp jämnare på din iPhone, även när Wi-Fi-nätet är hårt belastat."
 }

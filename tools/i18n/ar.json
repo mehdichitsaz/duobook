@@ -317,7 +317,7 @@
  "No account, no analytics, no ads. What stays on your iPhone and Mac, what goes through DuoBook’s relay, and why.": "لا حساب ولا تحليلات ولا إعلانات. ما يبقى على الـiPhone والـMac، وما يمر عبر خادم الترحيل الخاص بـ DuoBook، ولماذا.",
  "Privacy Policy – DuoBook": "سياسة الخصوصية – DuoBook",
  "Privacy Policy": "سياسة الخصوصية",
- "Last updated December 14, 2026. Covers the DuoBook app, the DuoBook Host Mac app and DuoBook in a browser.": "آخر تحديث: 14 ديسمبر 2026. تشمل تطبيق DuoBook وتطبيق DuoBook Host للـMac وDuoBook في متصفح.",
+ "Last updated December 17, 2026. Covers the DuoBook app, the DuoBook Host Mac app and DuoBook in a browser.": "آخر تحديث: 17 ديسمبر 2026. تشمل تطبيق DuoBook وتطبيق DuoBook Host للـMac وDuoBook في متصفح.",
  "*The short version:* There’s no account, no analytics, no advertising, and no tracking. Your Mac’s screen, sound, and your typing go between your own iPhone (or a browser you let in) and your own Mac encrypted end to end, directly or through DuoBook’s relay if you use DuoBook Anywhere, and we can’t see any of it. The one thing our relay keeps is a small record that a DuoBook Anywhere subscription covers your Mac, described below.": "*باختصار:* لا حساب ولا تحليلات ولا إعلانات ولا تتبّع. تنتقل شاشة الـMac وصوته وما تكتبه بين الـiPhone الخاص بك (أو متصفح تسمح له) والـMac الخاص بك بتشفير تام، مباشرة أو عبر خادم الترحيل الخاص بـ DuoBook إذا كنت تستخدم DuoBook Anywhere، ولا يمكننا رؤية أي منها. الشيء الوحيد الذي يحتفظ به خادم الترحيل هو سجل صغير يفيد بأن اشتراك DuoBook Anywhere يشمل الـMac، وهو موضّح أدناه.",
  "What stays on your devices": "ما يبقى على أجهزتك",
  "*Pairing keys.* When you pair, your iPhone and Mac agree on a secret key. It’s kept in the iPhone’s Keychain and on your Mac, and it never leaves them.": "*مفاتيح الإقران.* عند الإقران، يتفق الـiPhone والـMac على مفتاح سري. يُحفظ في سلسلة مفاتيح الـiPhone وعلى الـMac، ولا يغادرهما أبدًا.",
@@ -379,5 +379,10 @@
  "Your Mac doesn’t know this browser anymore (it was removed there). Pair it again.": "لم يعد الـMac يعرف هذا المتصفح (أُزيل هناك). أقرنه مرة أخرى.",
  "The connection couldn’t be read. Pair this browser with your Mac again.": "تعذّرت قراءة الاتصال. أقرن هذا المتصفح بالـMac مرة أخرى.",
  "The connection closed.": "أُغلق الاتصال.",
- "Couldn’t reach DuoBook’s relay. Check this device’s internet connection.": "يتعذّر الوصول إلى خادم ترحيل DuoBook. تحقق من اتصال هذا الجهاز بالإنترنت."
+ "Couldn’t reach DuoBook’s relay. Check this device’s internet connection.": "يتعذّر الوصول إلى خادم ترحيل DuoBook. تحقق من اتصال هذا الجهاز بالإنترنت.",
+ "*Mac Microphone (DuoBook 2.1).* If you turn it on, apps on your Mac can use your iPhone’s microphone, for example for a call. DuoBook listens only while it’s open and an app on the Mac uses the microphone. The sound goes only to that Mac, encrypted end to end, and nothing is recorded.": "*ميكروفون الـMac (DuoBook 2.1).* إذا شغّلته، يمكن لتطبيقات الـMac استخدام ميكروفون الـiPhone، لإجراء مكالمة مثلًا. لا يستمع DuoBook إلا عندما يكون مفتوحًا ويستخدم أحد تطبيقات الـMac الميكروفون. يذهب الصوت إلى ذلك الـMac فقط، مشفّرًا من الطرف إلى الطرف، ولا يُسجَّل أي شيء.",
+ "Your iPhone is the microphone": "الـiPhone هو الميكروفون",
+ "For calls and voice apps on your Mac. In DuoBook Host, click *Set Up…* under *Screen & Privacy*. Then turn on *Mac Microphone* in the ⋯ menu on your iPhone.": "للمكالمات والتطبيقات الصوتية على الـMac. في DuoBook Host، انقر على *إعداد…* ضمن *الشاشة والخصوصية*. ثم شغّل *ميكروفون الـMac* من قائمة ⋯ على الـiPhone.",
+ "Smoother video": "فيديو أكثر سلاسة",
+ "Videos on your Mac play more smoothly on your iPhone, even when the Wi-Fi is busy.": "تعمل مقاطع الفيديو على الـMac بسلاسة أكبر على الـiPhone، حتى عندما تكون شبكة Wi-Fi مزدحمة."
 }

@@ -317,7 +317,7 @@
  "No account, no analytics, no ads. What stays on your iPhone and Mac, what goes through DuoBook’s relay, and why.": "Sem conta, sem análise de uso, sem anúncios. O que fica no iPhone e no Mac, o que passa pelo relay do DuoBook, e por quê.",
  "Privacy Policy – DuoBook": "Política de privacidade – DuoBook",
  "Privacy Policy": "Política de privacidade",
- "Last updated December 14, 2026. Covers the DuoBook app, the DuoBook Host Mac app and DuoBook in a browser.": "Última atualização: 14 de dezembro de 2026. Vale para o app DuoBook, o app para Mac DuoBook Host e o DuoBook em um navegador.",
+ "Last updated December 17, 2026. Covers the DuoBook app, the DuoBook Host Mac app and DuoBook in a browser.": "Última atualização: 17 de dezembro de 2026. Vale para o app DuoBook, o app para Mac DuoBook Host e o DuoBook em um navegador.",
  "*The short version:* There’s no account, no analytics, no advertising, and no tracking. Your Mac’s screen, sound, and your typing go between your own iPhone (or a browser you let in) and your own Mac encrypted end to end, directly or through DuoBook’s relay if you use DuoBook Anywhere, and we can’t see any of it. The one thing our relay keeps is a small record that a DuoBook Anywhere subscription covers your Mac, described below.": "*Em resumo:* não há conta, análise de uso, publicidade nem rastreamento. A tela e o som do seu Mac e o que você digita vão entre o seu próprio iPhone (ou um navegador que você deixa entrar) e o seu próprio Mac com criptografia de ponta a ponta, diretamente ou pelo relay do DuoBook se você usa o DuoBook Anywhere, e nós não podemos ver nada disso. A única coisa que nosso relay guarda é um pequeno registro de que uma assinatura do DuoBook Anywhere cobre o seu Mac, descrito abaixo.",
  "What stays on your devices": "O que fica nos seus dispositivos",
  "*Pairing keys.* When you pair, your iPhone and Mac agree on a secret key. It’s kept in the iPhone’s Keychain and on your Mac, and it never leaves them.": "*Chaves de emparelhamento.* Ao emparelhar, o iPhone e o Mac combinam uma chave secreta. Ela fica guardada nas Chaves do iPhone e no seu Mac, e nunca sai deles.",
@@ -379,5 +379,10 @@
  "Your Mac doesn’t know this browser anymore (it was removed there). Pair it again.": "Seu Mac não conhece mais este navegador (ele foi removido lá). Emparelhe-o novamente.",
  "The connection couldn’t be read. Pair this browser with your Mac again.": "Não foi possível ler a conexão. Emparelhe este navegador com o seu Mac novamente.",
  "The connection closed.": "A conexão foi encerrada.",
- "Couldn’t reach DuoBook’s relay. Check this device’s internet connection.": "Não foi possível alcançar o relay do DuoBook. Confira a conexão de internet deste dispositivo."
+ "Couldn’t reach DuoBook’s relay. Check this device’s internet connection.": "Não foi possível alcançar o relay do DuoBook. Confira a conexão de internet deste dispositivo.",
+ "*Mac Microphone (DuoBook 2.1).* If you turn it on, apps on your Mac can use your iPhone’s microphone, for example for a call. DuoBook listens only while it’s open and an app on the Mac uses the microphone. The sound goes only to that Mac, encrypted end to end, and nothing is recorded.": "*Microfone do Mac (DuoBook 2.1).* Se você ativar, os apps do seu Mac podem usar o microfone do iPhone, por exemplo, em uma chamada. O DuoBook só escuta enquanto está aberto e um app no Mac usa o microfone. O som vai apenas para esse Mac, criptografado de ponta a ponta, e nada é gravado.",
+ "Your iPhone is the microphone": "Seu iPhone é o microfone",
+ "For calls and voice apps on your Mac. In DuoBook Host, click *Set Up…* under *Screen & Privacy*. Then turn on *Mac Microphone* in the ⋯ menu on your iPhone.": "Para chamadas e apps de voz no seu Mac. No DuoBook Host, clique em *Configurar…* em *Tela e Privacidade*. Depois, ative *Microfone do Mac* no menu ⋯ do iPhone.",
+ "Smoother video": "Vídeo mais fluido",
+ "Videos on your Mac play more smoothly on your iPhone, even when the Wi-Fi is busy.": "Os vídeos do seu Mac ficam mais fluidos no iPhone, mesmo com o Wi-Fi congestionado."
 }
