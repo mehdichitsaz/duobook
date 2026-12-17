@@ -311,7 +311,7 @@
  "No account, no analytics, no ads. What stays on your iPhone and Mac, what goes through DuoBook’s relay, and why.": "沒有帳號，沒有分析，沒有廣告。哪些內容留在 iPhone 和 Mac 上，哪些經過 DuoBook 的中繼，以及為什麼。",
  "Privacy Policy – DuoBook": "隱私權政策 – DuoBook",
  "Privacy Policy": "隱私權政策",
- "Last updated December 14, 2026. Covers the DuoBook app, the DuoBook Host Mac app and DuoBook in a browser.": "上次更新：2026 年 12 月 14 日。適用於 DuoBook App、Mac App DuoBook Host，以及瀏覽器中的 DuoBook。",
+ "Last updated December 17, 2026. Covers the DuoBook app, the DuoBook Host Mac app and DuoBook in a browser.": "上次更新：2026 年 12 月 17 日。適用於 DuoBook App、Mac App DuoBook Host，以及瀏覽器中的 DuoBook。",
  "*The short version:* There’s no account, no analytics, no advertising, and no tracking. Your Mac’s screen, sound, and your typing go between your own iPhone (or a browser you let in) and your own Mac encrypted end to end, directly or through DuoBook’s relay if you use DuoBook Anywhere, and we can’t see any of it. The one thing our relay keeps is a small record that a DuoBook Anywhere subscription covers your Mac, described below.": "*簡單來說：* 沒有帳號，沒有分析，沒有廣告，也沒有追蹤。你的 Mac 的螢幕和聲音以及你輸入的內容，在你自己的 iPhone（或你允許的瀏覽器）與你自己的 Mac 之間以端對端加密的方式傳輸，直接傳輸，或在你使用 DuoBook Anywhere 時透過 DuoBook 的中繼傳輸，而我們看不到其中任何內容。我們的中繼唯一保留的，是一筆說明 DuoBook Anywhere 訂閱涵蓋你的 Mac 的簡短記錄，詳見下文。",
  "What stays on your devices": "留在你裝置上的內容",
  "*Pairing keys.* When you pair, your iPhone and Mac agree on a secret key. It’s kept in the iPhone’s Keychain and on your Mac, and it never leaves them.": "*配對密鑰。* 配對時，iPhone 和 Mac 會商定一組密鑰。它儲存在 iPhone 的鑰匙圈和你的 Mac 上，絕不會離開它們。",
@@ -373,5 +373,6 @@
  "Your Mac doesn’t know this browser anymore (it was removed there). Pair it again.": "你的 Mac 不再認得此瀏覽器（已在那裡被移除）。請重新配對。",
  "The connection couldn’t be read. Pair this browser with your Mac again.": "無法讀取連線。請將此瀏覽器與你的 Mac 重新配對。",
  "The connection closed.": "連線已關閉。",
- "Couldn’t reach DuoBook’s relay. Check this device’s internet connection.": "無法連上 DuoBook 的中繼。請檢查此裝置的網際網路連線。"
+ "Couldn’t reach DuoBook’s relay. Check this device’s internet connection.": "無法連上 DuoBook 的中繼。請檢查此裝置的網際網路連線。",
+ "*Mac Microphone (DuoBook 2.1).* If you turn it on, apps on your Mac can use your iPhone’s microphone, for example for a call. DuoBook listens only while it’s open and an app on the Mac uses the microphone. The sound goes only to that Mac, encrypted end to end, and nothing is recorded.": "*Mac 麥克風（DuoBook 2.1）。* 開啟後，Mac 上的 App 可以使用 iPhone 的麥克風，例如用於通話。只有在 DuoBook 開啟且 Mac 上有 App 正在使用麥克風時，DuoBook 才會收聽。聲音經端對端加密，只傳送到這台 Mac，不會錄下任何內容。"
 }

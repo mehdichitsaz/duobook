@@ -311,7 +311,7 @@
  "No account, no analytics, no ads. What stays on your iPhone and Mac, what goes through DuoBook’s relay, and why.": "계정도, 분석도, 광고도 없습니다. iPhone과 Mac에 남는 것, DuoBook 릴레이를 거치는 것, 그리고 그 이유.",
  "Privacy Policy – DuoBook": "개인정보 처리방침 – DuoBook",
  "Privacy Policy": "개인정보 처리방침",
- "Last updated December 14, 2026. Covers the DuoBook app, the DuoBook Host Mac app and DuoBook in a browser.": "최종 업데이트: 2026년 12월 14일. DuoBook 앱, Mac용 DuoBook Host 앱, 브라우저의 DuoBook에 적용됩니다.",
+ "Last updated December 17, 2026. Covers the DuoBook app, the DuoBook Host Mac app and DuoBook in a browser.": "최종 업데이트: 2026년 12월 17일. DuoBook 앱, Mac용 DuoBook Host 앱, 브라우저의 DuoBook에 적용됩니다.",
  "*The short version:* There’s no account, no analytics, no advertising, and no tracking. Your Mac’s screen, sound, and your typing go between your own iPhone (or a browser you let in) and your own Mac encrypted end to end, directly or through DuoBook’s relay if you use DuoBook Anywhere, and we can’t see any of it. The one thing our relay keeps is a small record that a DuoBook Anywhere subscription covers your Mac, described below.": "*요약:* 계정, 분석, 광고, 추적이 없습니다. Mac의 화면과 사운드, 입력 내용은 내 iPhone(또는 허용한 브라우저)과 내 Mac 사이에서 종단간 암호화되어 직접, 또는 DuoBook Anywhere를 사용하는 경우 DuoBook 릴레이를 통해 오가며, 저희는 그 내용을 전혀 볼 수 없습니다. 릴레이가 보관하는 유일한 것은 DuoBook Anywhere 구독이 내 Mac에 적용된다는 작은 기록이며, 아래에서 설명합니다.",
  "What stays on your devices": "내 기기에 남는 것",
  "*Pairing keys.* When you pair, your iPhone and Mac agree on a secret key. It’s kept in the iPhone’s Keychain and on your Mac, and it never leaves them.": "*페어링 키.* 페어링할 때 iPhone과 Mac이 비밀 키를 정합니다. 키는 iPhone의 키체인과 Mac에 저장되며 절대 밖으로 나가지 않습니다.",
@@ -373,5 +373,6 @@
  "Your Mac doesn’t know this browser anymore (it was removed there). Pair it again.": "Mac이 더 이상 이 브라우저를 알지 못합니다(Mac에서 제거됨). 다시 페어링하세요.",
  "The connection couldn’t be read. Pair this browser with your Mac again.": "연결을 읽을 수 없습니다. 이 브라우저를 Mac과 다시 페어링하세요.",
  "The connection closed.": "연결이 종료되었습니다.",
- "Couldn’t reach DuoBook’s relay. Check this device’s internet connection.": "DuoBook 릴레이에 연결할 수 없습니다. 이 기기의 인터넷 연결을 확인하세요."
+ "Couldn’t reach DuoBook’s relay. Check this device’s internet connection.": "DuoBook 릴레이에 연결할 수 없습니다. 이 기기의 인터넷 연결을 확인하세요.",
+ "*Mac Microphone (DuoBook 2.1).* If you turn it on, apps on your Mac can use your iPhone’s microphone, for example for a call. DuoBook listens only while it’s open and an app on the Mac uses the microphone. The sound goes only to that Mac, encrypted end to end, and nothing is recorded.": "*Mac 마이크(DuoBook 2.1).* 켜면 Mac의 앱이 통화 등에 iPhone의 마이크를 사용할 수 있습니다. DuoBook은 열려 있고 Mac의 앱이 마이크를 사용하는 동안에만 소리를 듣습니다. 소리는 종단간 암호화되어 해당 Mac으로만 전송되며, 아무것도 녹음되지 않습니다."
 }
