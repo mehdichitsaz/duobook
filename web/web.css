@@ -80,6 +80,9 @@ body[data-screen="session"] { background: #000; overflow: hidden; overscroll-beh
   padding: 8px 12px; margin-inline-start: 4px; cursor: pointer; min-height: 36px;
 }
 .web-bar button:hover { background: rgba(255, 255, 255, 0.18); }
+.web-bar .web-mic { background: rgba(255, 159, 10, 0.9); color: #000; font-weight: 600; }
+.web-bar .web-mic:hover { background: rgb(255, 159, 10); }
+.web-bar .web-mic[hidden] { display: none; }
 .web-bar .web-disconnect { background: rgba(255, 90, 90, 0.25); }
 .web-bar-keys button { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
 .web-surface { position: relative; flex: 1; min-height: 0; touch-action: none; cursor: default; }
@@ -140,6 +143,7 @@ body[data-screen="session"] { background: #000; overflow: hidden; overscroll-beh
 .web-menu-toggle input { appearance: none; -webkit-appearance: none; width: 44px; height: 26px; flex: none; border-radius: 13px; background: rgba(255, 255, 255, 0.22); position: relative; cursor: pointer; transition: background 0.15s; margin: 0; }
 .web-menu-toggle input::after { content: ""; position: absolute; top: 2px; inset-inline-start: 2px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform 0.15s; }
 .web-menu-toggle input:checked { background: #34c759; }
+.web-menu-toggle input:disabled { opacity: 0.4; cursor: default; }
 .web-menu-toggle input:checked::after { transform: translateX(18px); }
 [dir="rtl"] .web-menu-toggle input:checked::after { transform: translateX(-18px); }
 [dir="rtl"] :is(.web-bar-keys, .web-menu-keys, #m-fps option, #m-fps) { direction: ltr; }

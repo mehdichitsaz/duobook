@@ -380,9 +380,17 @@
  "The connection couldn’t be read. Pair this browser with your Mac again.": "Die Verbindung konnte nicht gelesen werden. Koppeln Sie diesen Browser erneut mit Ihrem Mac.",
  "The connection closed.": "Die Verbindung wurde geschlossen.",
  "Couldn’t reach DuoBook’s relay. Check this device’s internet connection.": "Das DuoBook-Relay ist nicht erreichbar. Prüfen Sie die Internetverbindung dieses Geräts.",
- "*Mac Microphone (DuoBook 2.1).* If you turn it on, apps on your Mac can use your iPhone’s microphone, for example for a call. DuoBook listens only while it’s open and an app on the Mac uses the microphone. The sound goes only to that Mac, encrypted end to end, and nothing is recorded.": "*Mac-Mikrofon (DuoBook 2.1).* Wenn Sie es einschalten, können Apps auf Ihrem Mac das Mikrofon Ihres iPhone verwenden, zum Beispiel für einen Anruf. DuoBook hört nur zu, solange es geöffnet ist und eine App auf dem Mac das Mikrofon verwendet. Der Ton geht nur an diesen Mac, Ende-zu-Ende-verschlüsselt, und nichts wird aufgezeichnet.",
+ "*Mac Microphone (DuoBook 2.1).* If you turn it on, apps on your Mac can use your iPhone’s microphone, for example for a call. DuoBook listens only while it’s open and an app on the Mac uses the microphone. The sound goes only to that Mac, encrypted end to end, and nothing is recorded. In a browser it works the same way, with the microphone of the device you’re on, if you allow it there.": "*Mac-Mikrofon (DuoBook 2.1).* Wenn Sie es einschalten, können Apps auf Ihrem Mac das Mikrofon Ihres iPhone verwenden, zum Beispiel für einen Anruf. DuoBook hört nur zu, solange es geöffnet ist und eine App auf dem Mac das Mikrofon verwendet. Der Ton geht nur an diesen Mac, Ende-zu-Ende-verschlüsselt, und nichts wird aufgezeichnet. In einem Browser funktioniert es genauso, mit dem Mikrofon des Geräts, das Sie gerade verwenden, wenn Sie es dort erlauben.",
  "Your iPhone is the microphone": "Ihr iPhone ist das Mikrofon",
  "For calls and voice apps on your Mac. In DuoBook Host, click *Set Up…* under *Screen & Privacy*. Then turn on *Mac Microphone* in the ⋯ menu on your iPhone.": "Für Anrufe und Sprach-Apps auf Ihrem Mac. Klicken Sie in DuoBook Host unter *Bildschirm & Datenschutz* auf *Einrichten …*. Schalten Sie dann auf Ihrem iPhone im Menü ⋯ *Mac-Mikrofon* ein.",
  "Smoother video": "Flüssigere Videos",
- "Videos on your Mac play more smoothly on your iPhone, even when the Wi-Fi is busy.": "Videos auf Ihrem Mac laufen flüssiger auf Ihrem iPhone, auch wenn das WLAN ausgelastet ist."
+ "Videos on your Mac play more smoothly on your iPhone, even when the Wi-Fi is busy.": "Videos auf Ihrem Mac laufen flüssiger auf Ihrem iPhone, auch wenn das WLAN ausgelastet ist.",
+ "Lets apps on your Mac hear you. It’s only on while one is listening.": "Apps auf Ihrem Mac können Sie hören. Es ist nur an, solange eine davon zuhört.",
+ "Microphone On": "Mikrofon ein",
+ "An app on your Mac is using this device’s microphone. Click to turn it off.": "Eine App auf Ihrem Mac verwendet das Mikrofon dieses Geräts. Klicken Sie, um es auszuschalten.",
+ "This browser didn’t allow the microphone.": "Dieser Browser hat das Mikrofon nicht erlaubt.",
+ "No microphone was found on this device.": "Auf diesem Gerät wurde kein Mikrofon gefunden.",
+ "The microphone couldn’t start. Try turning on Mac Microphone again.": "Das Mikrofon konnte nicht gestartet werden. Schalten Sie „Mac-Mikrofon“ noch einmal ein.",
+ "Mac Microphone": "Mac-Mikrofon",
+ "In DuoBook Host on your Mac, open Screen & Privacy and click Set Up next to “iPhone microphone”. Your Mac asks for its password, only this once.": "Öffnen Sie in DuoBook Host auf Ihrem Mac „Bildschirm & Datenschutz“ und klicken Sie neben „iPhone-Mikrofon“ auf „Einrichten“. Ihr Mac fragt nur dieses eine Mal nach seinem Passwort."
 }

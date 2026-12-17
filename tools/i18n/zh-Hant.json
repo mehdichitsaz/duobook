@@ -380,9 +380,17 @@
  "The connection couldn’t be read. Pair this browser with your Mac again.": "無法讀取連線。請將此瀏覽器與你的 Mac 重新配對。",
  "The connection closed.": "連線已關閉。",
  "Couldn’t reach DuoBook’s relay. Check this device’s internet connection.": "無法連上 DuoBook 的中繼。請檢查此裝置的網際網路連線。",
- "*Mac Microphone (DuoBook 2.1).* If you turn it on, apps on your Mac can use your iPhone’s microphone, for example for a call. DuoBook listens only while it’s open and an app on the Mac uses the microphone. The sound goes only to that Mac, encrypted end to end, and nothing is recorded.": "*Mac 麥克風（DuoBook 2.1）。* 開啟後，Mac 上的 App 可以使用 iPhone 的麥克風，例如用於通話。只有在 DuoBook 開啟且 Mac 上有 App 正在使用麥克風時，DuoBook 才會收聽。聲音經端對端加密，只傳送到這台 Mac，不會錄下任何內容。",
+ "*Mac Microphone (DuoBook 2.1).* If you turn it on, apps on your Mac can use your iPhone’s microphone, for example for a call. DuoBook listens only while it’s open and an app on the Mac uses the microphone. The sound goes only to that Mac, encrypted end to end, and nothing is recorded. In a browser it works the same way, with the microphone of the device you’re on, if you allow it there.": "*Mac 麥克風（DuoBook 2.1）。* 開啟後，Mac 上的 App 可以使用 iPhone 的麥克風，例如用於通話。只有在 DuoBook 開啟且 Mac 上有 App 正在使用麥克風時，DuoBook 才會收聽。聲音經端對端加密，只傳送到這台 Mac，不會錄下任何內容。在瀏覽器中也是如此：在你允許後，使用你目前裝置的麥克風。",
  "Your iPhone is the microphone": "iPhone 就是麥克風",
  "For calls and voice apps on your Mac. In DuoBook Host, click *Set Up…* under *Screen & Privacy*. Then turn on *Mac Microphone* in the ⋯ menu on your iPhone.": "適合 Mac 上的通話和語音 App。在 DuoBook Host 的*螢幕與隱私權*中按一下*設定…*，然後在 iPhone 的 ⋯ 選單開啟*Mac 麥克風*。",
  "Smoother video": "影片更流暢",
- "Videos on your Mac play more smoothly on your iPhone, even when the Wi-Fi is busy.": "即使 Wi-Fi 繁忙，Mac 上的影片在 iPhone 上播放也更流暢。"
+ "Videos on your Mac play more smoothly on your iPhone, even when the Wi-Fi is busy.": "即使 Wi-Fi 繁忙，Mac 上的影片在 iPhone 上播放也更流暢。",
+ "Lets apps on your Mac hear you. It’s only on while one is listening.": "讓 Mac 上的 App 聽到你的聲音。只有在 App 收聽時才會開啟。",
+ "Microphone On": "麥克風已開",
+ "An app on your Mac is using this device’s microphone. Click to turn it off.": "Mac 上的 App 正在使用此裝置的麥克風。按一下即可關閉。",
+ "This browser didn’t allow the microphone.": "此瀏覽器不允許使用麥克風。",
+ "No microphone was found on this device.": "在此裝置上找不到麥克風。",
+ "The microphone couldn’t start. Try turning on Mac Microphone again.": "麥克風無法啟動。請嘗試重新開啟「Mac 麥克風」。",
+ "Mac Microphone": "Mac 麥克風",
+ "In DuoBook Host on your Mac, open Screen & Privacy and click Set Up next to “iPhone microphone”. Your Mac asks for its password, only this once.": "在 Mac 上的 DuoBook Host 打開「螢幕與隱私權」，按一下「iPhone 麥克風」旁的「設定」。Mac 只會在這一次要求輸入密碼。"
 }

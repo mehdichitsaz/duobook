@@ -380,9 +380,17 @@
  "The connection couldn’t be read. Pair this browser with your Mac again.": "Bağlantı okunamadı. Bu tarayıcıyı Mac'inizle yeniden eşleyin.",
  "The connection closed.": "Bağlantı kapandı.",
  "Couldn’t reach DuoBook’s relay. Check this device’s internet connection.": "DuoBook'un aktarma sunucusuna ulaşılamıyor. Bu aygıtın internet bağlantısını kontrol edin.",
- "*Mac Microphone (DuoBook 2.1).* If you turn it on, apps on your Mac can use your iPhone’s microphone, for example for a call. DuoBook listens only while it’s open and an app on the Mac uses the microphone. The sound goes only to that Mac, encrypted end to end, and nothing is recorded.": "*Mac Mikrofonu (DuoBook 2.1).* Açarsanız Mac’inizdeki uygulamalar, örneğin bir arama için iPhone’unuzun mikrofonunu kullanabilir. DuoBook yalnızca açıkken ve Mac’teki bir uygulama mikrofonu kullanırken dinler. Ses yalnızca o Mac’e uçtan uca şifreli olarak gider ve hiçbir şey kaydedilmez.",
+ "*Mac Microphone (DuoBook 2.1).* If you turn it on, apps on your Mac can use your iPhone’s microphone, for example for a call. DuoBook listens only while it’s open and an app on the Mac uses the microphone. The sound goes only to that Mac, encrypted end to end, and nothing is recorded. In a browser it works the same way, with the microphone of the device you’re on, if you allow it there.": "*Mac Mikrofonu (DuoBook 2.1).* Açarsanız Mac’inizdeki uygulamalar, örneğin bir arama için iPhone’unuzun mikrofonunu kullanabilir. DuoBook yalnızca açıkken ve Mac’teki bir uygulama mikrofonu kullanırken dinler. Ses yalnızca o Mac’e uçtan uca şifreli olarak gider ve hiçbir şey kaydedilmez. Tarayıcıda da aynı şekilde çalışır: orada izin verirseniz kullandığınız aygıtın mikrofonu kullanılır.",
  "Your iPhone is the microphone": "iPhone’unuz mikrofon olur",
  "For calls and voice apps on your Mac. In DuoBook Host, click *Set Up…* under *Screen & Privacy*. Then turn on *Mac Microphone* in the ⋯ menu on your iPhone.": "Mac’inizdeki aramalar ve sesli uygulamalar için. DuoBook Host’ta *Ekran ve Gizlilik* altında *Ayarla…* düğmesine tıklayın. Sonra iPhone’unuzdaki ⋯ menüsünde *Mac Mikrofonu* seçeneğini açın.",
  "Smoother video": "Daha akıcı video",
- "Videos on your Mac play more smoothly on your iPhone, even when the Wi-Fi is busy.": "Mac’inizdeki videolar, Wi-Fi yoğun olduğunda bile iPhone’unuzda daha akıcı oynar."
+ "Videos on your Mac play more smoothly on your iPhone, even when the Wi-Fi is busy.": "Mac’inizdeki videolar, Wi-Fi yoğun olduğunda bile iPhone’unuzda daha akıcı oynar.",
+ "Lets apps on your Mac hear you. It’s only on while one is listening.": "Mac’inizdeki uygulamalar sizi duyabilir. Yalnızca biri dinlerken açıktır.",
+ "Microphone On": "Mikrofon açık",
+ "An app on your Mac is using this device’s microphone. Click to turn it off.": "Mac’inizdeki bir uygulama bu aygıtın mikrofonunu kullanıyor. Kapatmak için tıklayın.",
+ "This browser didn’t allow the microphone.": "Bu tarayıcı mikrofona izin vermedi.",
+ "No microphone was found on this device.": "Bu aygıtta mikrofon bulunamadı.",
+ "The microphone couldn’t start. Try turning on Mac Microphone again.": "Mikrofon başlatılamadı. Mac Mikrofonu’nu yeniden açmayı deneyin.",
+ "Mac Microphone": "Mac Mikrofonu",
+ "In DuoBook Host on your Mac, open Screen & Privacy and click Set Up next to “iPhone microphone”. Your Mac asks for its password, only this once.": "Mac'inizde DuoBook Host'ta Ekran ve Gizlilik bölümünü açın ve “iPhone mikrofonu” yanındaki Ayarla düğmesini tıklayın. Mac'iniz parolasını yalnızca bu kez sorar."
 }

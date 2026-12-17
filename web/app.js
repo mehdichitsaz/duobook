@@ -1,6 +1,6 @@
 // DuoBook on the web: pair this browser with a Mac (approved on the iPhone, which scans this page's
 // QR code, or with a code from DuoBook Host), keep the Macs it knows, and show one: its screen, with
-// keyboard, mouse, touch and sound.
+// keyboard, mouse, touch, sound and microphone.
 
 import { DuoConnection, MessageType, Input, ScrollPhase, MouseButton, readVideoFrame, avcConfig, macKeyCodes,
          describeFailure, b64, unb64, dc } from "./duobook.js";
@@ -263,10 +263,11 @@ class Session {
     const box = this.canvas.parentElement.getBoundingClientRect();
     const scale = Math.min(window.devicePixelRatio || 1, 2);
     return { deviceName: store.name, viewportWidth: Math.round(box.width * scale), viewportHeight: Math.round(box.height * scale),
-             path: "relay", quality: store.quality || "auto", audio: sound.wanted(), clipboard: false, appVersion: "web-1.1",
+             path: "relay", quality: store.quality || "auto", audio: sound.wanted(), clipboard: false, appVersion: "web-1.2",
              frameRate: store.frameRate || "fps60", maxFPS: store.frameRate === "fps30" ? 30 : 60, localPointer: false,
              audioCodecs: ["opus"], displayID: this.displayID ?? undefined,
-             phoneShape: store.fill === true, largerText: store.largerText === true };
+             phoneShape: store.fill === true, largerText: store.largerText === true,
+             microphone: microphone.offered(this) || undefined };
   }
 
   /** Tells the Mac about a change made in ⋯ (or the window's new size). */
@@ -300,6 +301,7 @@ class Session {
       case MessageType.videoFrame: this.video(readVideoFrame(payload)); break;
       case MessageType.audioConfig: sound.configure(JSON.parse(new TextDecoder().decode(payload))); break;
       case MessageType.audioPacket: sound.packet(payload); break;
+      case MessageType.microphoneWanted: microphone.wanted(payload[0] === 1); break;
       case MessageType.keyboardLayout: this.keyboard = JSON.parse(new TextDecoder().decode(payload)); menu.update(); break;
       case MessageType.spaces: {
         // Space IDs are kept as text: macOS's numbers can be bigger than JavaScript's exact ones.
@@ -416,6 +418,7 @@ class Session {
   cleanup() {
     clearInterval(this.pinger);
     sound.stop();
+    microphone.wanted(false);
     // Just this once: the Mac forgets this browser when the session ends, so this page does too.
     if (this.mac.once) onceMacs = onceMacs.filter((m) => m.hostID !== this.mac.hostID);
     this.resizeObserver?.disconnect();
@@ -628,6 +631,7 @@ class MoreMenu {
     $("m-quality").addEventListener("change", (e) => { store.quality = e.target.value; this.changed(); });
     $("m-touch").addEventListener("change", (e) => { store.touchMode = e.target.value; save(); this.update(); });
     $("m-fps").addEventListener("change", (e) => { store.frameRate = e.target.value; this.changed(); });
+    $("m-mic").addEventListener("change", (e) => microphone.turn(e.target.checked));
     $("m-lock").addEventListener("change", (e) => { store.lockOnDisconnect = e.target.checked; save(); });
     $("m-keyboard").addEventListener("change", (e) => {
       if (session && session.conn) session.conn.send(MessageType.selectInputSource, new TextEncoder().encode(e.target.value));
@@ -678,6 +682,13 @@ class MoreMenu {
     $("m-touch-note").textContent = store.touchMode === "direct" ? t("Tap exactly where you want to click") : t("Move the pointer like on a MacBook’s trackpad");
     $("m-fps").value = store.frameRate || "fps60";
     $("m-lock").checked = store.lockOnDisconnect !== false;
+    // The Mac says null before DuoBook Host 2.1, and false until DuoBook Microphone is set up on it.
+    $("m-mic-row").hidden = !microphone.supported || info.microphone == null;
+    $("m-mic").disabled = info.microphone === false;
+    $("m-mic").checked = info.microphone === true && microphone.offered(session);
+    $("m-mic-note").textContent = info.microphone === false
+      ? t("In DuoBook Host on your Mac, open Screen & Privacy and click Set Up next to “iPhone microphone”. Your Mac asks for its password, only this once.")
+      : t("Lets apps on your Mac hear you. It’s only on while one is listening.");
     const keyboard = session?.keyboard;
     const sources = keyboard?.sources || [];
     $("m-keyboard-row").hidden = sources.length < 2;
@@ -836,7 +847,8 @@ class SoundPlayer {
     if (!this.wanted()) return;
     // Safari on iPhone and iPad plays web sound as "ambient" sound, which Silent Mode mutes: the
     // Mac's sound is what you came for, like a video's.
-    try { if (navigator.audioSession && navigator.audioSession.type !== "playback") navigator.audioSession.type = "playback"; } catch { /* older Safari */ }
+    // With the microphone on, "playback" would silence it.
+    setAudioSession(microphone.busy ? "play-and-record" : "playback");
     if (!this.ctx) {
       const Context = window.AudioContext || window.webkitAudioContext;
       try { this.ctx = new Context({ sampleRate: 48000, latencyHint: "interactive" }); } catch { this.ctx = new Context(); }
@@ -938,13 +950,182 @@ class SoundPlayer {
   }
 }
 
+/** What Safari on iPhone and iPad does with the page's sound (other browsers don't have this). */
+function setAudioSession(type) {
+  try { if (navigator.audioSession && navigator.audioSession.type !== type) navigator.audioSession.type = type; } catch { /* older Safari */ }
+}
+
+// MARK: Microphone
+
+/**
+ * This device's microphone for the Mac's apps, as "DuoBook Microphone" there (⋯ → Mac Microphone,
+ * off until turned on). As in the app, it listens only while an app on the Mac uses it: the Mac
+ * says when. The browser takes the Mac's own sound out of what it hears, so a call has no echo.
+ * It goes as Opus packets of 20 ms, which DuoBook Host 2.1 and later play into that microphone.
+ */
+class Microphone {
+  constructor() {
+    this.supported = false;
+    this.listening = false;   // an app on the Mac is using it
+    this.asking = false;      // the browser's permission question is up
+    this.running = null;      // { stream, context, encoder } while it's on
+    const config = { codec: "opus", sampleRate: 48000, numberOfChannels: 1, bitrate: 48000 };
+    if ("AudioEncoder" in window && "AudioWorkletNode" in window && navigator.mediaDevices?.getUserMedia) {
+      AudioEncoder.isConfigSupported(config).then((r) => { this.supported = !!r.supported; menu.update(); }).catch(() => {});
+    }
+  }
+
+  /** Turned on. Remembered in this browser, except for a Mac paired just this once: then only for the session. */
+  offered(session) { return this.supported && (session.mac.once ? session.microphone === true : store.microphone === true); }
+
+  get busy() { return this.asking || !!this.running; }
+
+  set(on) {
+    if (session?.mac.once) session.microphone = on;
+    else { store.microphone = on; save(); }
+    menu.update();
+    session?.sendSettings();
+    this.update();
+  }
+
+  /** The switch in ⋯. The browser asks for permission now, not in the middle of a call. */
+  async turn(on) {
+    if (!on) return this.set(false);
+    const asked = session;
+    try {
+      const stream = await this.open();
+      for (const track of stream.getTracks()) track.stop();
+    } catch (error) {
+      if (session === asked) this.failed(error);
+      return;
+    }
+    if (session && session === asked) this.set(true);
+  }
+
+  async open() {
+    this.asking = true;
+    setAudioSession("play-and-record");
+    try {
+      return await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 },
+      });
+    } finally {
+      this.asking = false;
+      if (!this.running && !this.starting) setAudioSession("playback");
+    }
+  }
+
+  failed(error) {
+    this.set(false);
+    session?.flash(error?.name === "NotAllowedError" ? t("This browser didn’t allow the microphone.")
+      : error?.name === "NotFoundError" ? t("No microphone was found on this device.")
+      : t("The microphone couldn’t start. Try turning on Mac Microphone again."));
+  }
+
+  /** From the Mac: an app there started or stopped listening. */
+  wanted(now) {
+    this.listening = now;
+    this.update();
+  }
+
+  update() {
+    const on = this.listening && !!session && this.offered(session);
+    if (on && !this.running && !this.starting) this.start();
+    else if (!on) this.stop();
+    this.updateButton();
+  }
+
+  async start() {
+    const attempt = this.starting = {};
+    const made = {};
+    try {
+      made.stream = await this.open();
+      if (this.starting !== attempt) return this.end(made);
+      setAudioSession("play-and-record");
+      const Context = window.AudioContext;
+      try {
+        made.context = new Context({ sampleRate: 48000, latencyHint: "interactive" });
+        made.source = made.context.createMediaStreamSource(made.stream);
+      } catch {
+        // Firefox wants the microphone's own rate; the encoder takes any.
+        made.context?.close();
+        made.context = new Context({ latencyHint: "interactive" });
+        made.source = made.context.createMediaStreamSource(made.stream);
+      }
+      await made.context.audioWorklet.addModule(new URL("./mic.js", import.meta.url));
+      if (this.starting !== attempt) return this.end(made);
+      this.encode(made);
+      made.context.resume().catch(() => {});
+      this.starting = null;
+      this.running = made;
+      // Unplugged: carry on with another one, if there is one.
+      made.stream.getAudioTracks()[0].onended = () => { if (this.running === made) { this.stop(); this.update(); } };
+    } catch (error) {
+      this.end(made);
+      if (this.starting !== attempt) return;
+      this.starting = null;
+      this.failed(error);
+    }
+    this.updateButton();
+  }
+
+  encode(made) {
+    const conn = session.conn;
+    const rate = made.context.sampleRate;
+    made.encoder = new AudioEncoder({
+      output: (chunk) => {
+        // Old sound is no use: skip it while the connection is backed up.
+        if (conn.backlog > 64 * 1024) return;
+        const packet = new Uint8Array(chunk.byteLength);
+        chunk.copyTo(packet);
+        conn.send(MessageType.microphonePacket, packet);
+        this.sent = (this.sent || 0) + 1;
+      },
+      error: (error) => { if (this.running === made) { this.stop(); this.failed(error); } },
+    });
+    made.encoder.configure({ codec: "opus", sampleRate: rate, numberOfChannels: 1, bitrate: 48000,
+                             opus: { application: "voip", frameDuration: 20000 } });
+    // Opus always plays at 48 kHz, whatever went in.
+    conn.sendJSON(MessageType.microphoneConfig, { codec: "opus", sampleRate: 48000, channels: 1, framesPerPacket: 960 });
+    let frames = 0;
+    made.tap = new AudioWorkletNode(made.context, "microphone-tap", { numberOfInputs: 1, numberOfOutputs: 1, channelCount: 1, channelCountMode: "explicit" });
+    made.tap.port.onmessage = ({ data }) => {
+      if (made.encoder.state !== "configured" || made.encoder.encodeQueueSize > 20) return;
+      const sound = new AudioData({ format: "f32-planar", sampleRate: rate, numberOfChannels: 1, numberOfFrames: data.length,
+                                    timestamp: Math.round(frames * 1e6 / rate), data });
+      frames += data.length;
+      made.encoder.encode(sound);
+      sound.close();
+    };
+    made.source.connect(made.tap);
+    // Silent: it's connected so that every browser keeps it going.
+    made.tap.connect(made.context.destination);
+  }
+
+  stop() {
+    const was = this.running;
+    this.running = this.starting = null;
+    if (was) { this.end(was); setAudioSession("playback"); }
+  }
+
+  end(made) {
+    for (const track of made.stream?.getTracks() || []) { track.onended = null; track.stop(); }
+    try { made.encoder?.close(); } catch { /* closed already */ }
+    made.context?.close().catch(() => {});
+  }
+
+  /** In the bar only while it's on, so it shows in full screen too; a click turns it off. */
+  updateButton() { $("mic").hidden = !this.running; }
+}
+
 const sound = new SoundPlayer();
+const microphone = new Microphone();
 const menu = new MoreMenu();
 const switcher = new Switcher();
 /** DisplayDescriptor.allDisplays: every display in one picture. */
 const ALL_DISPLAYS = 0xffffffff;
 // ?debug: lets tests look at the sound player.
-if (params.has("debug")) window.duobookDebug = { sound, menu, switcher, session: () => session, qrLink: () => qr?.link, onceMacs: () => onceMacs };
+if (params.has("debug")) window.duobookDebug = { sound, microphone, menu, switcher, session: () => session, qrLink: () => qr?.link, onceMacs: () => onceMacs };
 
 // MARK: Toolbar
 
@@ -965,9 +1146,14 @@ $("disconnect").addEventListener("click", () => home("", true));
 // let the last messages out; the Mac then treats it as a dropped connection).
 window.addEventListener("pagehide", () => { if (session) disconnectQuietly(true); });
 $("sound").addEventListener("click", () => sound.toggle());
+$("mic").addEventListener("click", () => microphone.turn(false));
 // Browsers start sound only after a click or a key: any of them wakes it.
 // (Safari on iPhone and iPad counts only the end of a tap: touchend, pointerup, click.)
-for (const event of ["pointerdown", "pointerup", "click", "keydown", "touchend"]) document.addEventListener(event, () => { if (session) sound.unlock(); }, true);
+for (const event of ["pointerdown", "pointerup", "click", "keydown", "touchend"]) document.addEventListener(event, () => {
+  if (!session) return;
+  sound.unlock();
+  if (microphone.running?.context.state === "suspended") microphone.running.context.resume().catch(() => {});
+}, true);
 $("show-keyboard").addEventListener("click", () => { const k = $("keyboard-input"); k.value = ""; k.focus(); });
 $("full-screen").addEventListener("click", () => {
   if (document.fullscreenElement) document.exitFullscreen();

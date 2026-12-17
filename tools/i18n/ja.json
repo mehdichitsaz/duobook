@@ -380,9 +380,17 @@
  "The connection couldn’t be read. Pair this browser with your Mac again.": "接続を読み取れませんでした。このブラウザとMacをもう一度ペアリングしてください。",
  "The connection closed.": "接続が切れました。",
  "Couldn’t reach DuoBook’s relay. Check this device’s internet connection.": "DuoBookのリレーに接続できません。このデバイスのインターネット接続を確認してください。",
- "*Mac Microphone (DuoBook 2.1).* If you turn it on, apps on your Mac can use your iPhone’s microphone, for example for a call. DuoBook listens only while it’s open and an app on the Mac uses the microphone. The sound goes only to that Mac, encrypted end to end, and nothing is recorded.": "*Macのマイク（DuoBook 2.1）。* オンにすると、通話などで、MacのアプリがiPhoneのマイクを使えるようになります。DuoBookが音声を聞き取るのは、DuoBookを開いていて、Macのアプリがマイクを使っている間だけです。音声はエンドツーエンドで暗号化されてそのMacだけに送られ、録音されることはありません。",
+ "*Mac Microphone (DuoBook 2.1).* If you turn it on, apps on your Mac can use your iPhone’s microphone, for example for a call. DuoBook listens only while it’s open and an app on the Mac uses the microphone. The sound goes only to that Mac, encrypted end to end, and nothing is recorded. In a browser it works the same way, with the microphone of the device you’re on, if you allow it there.": "*Macのマイク（DuoBook 2.1）。* オンにすると、通話などで、MacのアプリがiPhoneのマイクを使えるようになります。DuoBookが音声を聞き取るのは、DuoBookを開いていて、Macのアプリがマイクを使っている間だけです。音声はエンドツーエンドで暗号化されてそのMacだけに送られ、録音されることはありません。ブラウザでも同じしくみで、許可した場合に、お使いのデバイスのマイクを使用します。",
  "Your iPhone is the microphone": "iPhoneがマイクに",
  "For calls and voice apps on your Mac. In DuoBook Host, click *Set Up…* under *Screen & Privacy*. Then turn on *Mac Microphone* in the ⋯ menu on your iPhone.": "Macでの通話や音声アプリに使えます。DuoBook Hostの*画面とプライバシー*で*設定…*をクリックし、iPhoneの⋯メニューで*Macのマイク*をオンにしてください。",
  "Smoother video": "動画がよりなめらかに",
- "Videos on your Mac play more smoothly on your iPhone, even when the Wi-Fi is busy.": "Wi-Fiが混み合っていても、Macの動画がiPhoneでよりなめらかに再生されます。"
+ "Videos on your Mac play more smoothly on your iPhone, even when the Wi-Fi is busy.": "Wi-Fiが混み合っていても、Macの動画がiPhoneでよりなめらかに再生されます。",
+ "Lets apps on your Mac hear you. It’s only on while one is listening.": "Macのアプリがあなたの声を聞けます。アプリが使っている間だけオンになります。",
+ "Microphone On": "マイク オン",
+ "An app on your Mac is using this device’s microphone. Click to turn it off.": "Macのアプリがこのデバイスのマイクを使用しています。クリックするとオフになります。",
+ "This browser didn’t allow the microphone.": "このブラウザではマイクが許可されませんでした。",
+ "No microphone was found on this device.": "このデバイスにマイクが見つかりませんでした。",
+ "The microphone couldn’t start. Try turning on Mac Microphone again.": "マイクを開始できませんでした。「Macのマイク」をもう一度オンにしてください。",
+ "Mac Microphone": "Macのマイク",
+ "In DuoBook Host on your Mac, open Screen & Privacy and click Set Up next to “iPhone microphone”. Your Mac asks for its password, only this once.": "MacのDuoBook Hostで「画面とプライバシー」を開き、「iPhoneのマイク」の横の「設定」をクリックします。Macのパスワードを求められるのは今回だけです。"
 }

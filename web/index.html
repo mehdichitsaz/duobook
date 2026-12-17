@@ -111,6 +111,7 @@
         <button id="key-cmd-space" type="button" title="Spotlight (Command-Space)">⌘ space</button>
       </span>
       <span class="web-bar-actions">
+        <button id="mic" type="button" class="web-mic" title="An app on your Mac is using this device’s microphone. Click to turn it off." hidden>Microphone On</button>
         <button id="sound" type="button" title="Play your Mac’s sound here">Sound On</button>
         <button id="show-keyboard" type="button" title="Show the keyboard">Keyboard</button>
         <button id="full-screen" type="button" title="Full screen">Full Screen</button>
@@ -160,6 +161,10 @@
         </select>
       </label>
       <label id="m-keyboard-row" class="web-menu-row" hidden>Mac Keyboard <select id="m-keyboard"></select></label>
+      <label id="m-mic-row" class="web-menu-row web-menu-toggle" hidden>
+        <span>Mac Microphone<small id="m-mic-note">Lets apps on your Mac hear you. It’s only on while one is listening.</small></span>
+        <input id="m-mic" type="checkbox" role="switch">
+      </label>
       <label class="web-menu-row web-menu-toggle">
         <span>Lock Mac on Disconnect<small>Also when you close this page</small></span>
         <input id="m-lock" type="checkbox" role="switch">
