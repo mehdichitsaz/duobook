@@ -392,5 +392,6 @@
  "No microphone was found on this device.": "لم يُعثر على ميكروفون في هذا الجهاز.",
  "The microphone couldn’t start. Try turning on Mac Microphone again.": "تعذّر بدء الميكروفون. حاول تشغيل ميكروفون الـMac مرة أخرى.",
  "Mac Microphone": "ميكروفون الـMac",
- "In DuoBook Host on your Mac, open Screen & Privacy and click Set Up next to “iPhone microphone”. Your Mac asks for its password, only this once.": "في DuoBook Host على الـMac، افتح الشاشة والخصوصية وانقر على إعداد بجانب “ميكروفون الـiPhone”. يطلب الـMac كلمة السر هذه المرة فقط."
+ "In DuoBook Host on your Mac, open Screen & Privacy and click Set Up next to “iPhone microphone”. Your Mac asks for its password, only this once.": "في DuoBook Host على الـMac، افتح الشاشة والخصوصية وانقر على إعداد بجانب “ميكروفون الـiPhone”. يطلب الـMac كلمة السر هذه المرة فقط.",
+ "macOS is asking something on your Mac. Answer it at the Mac.": "يطرح macOS سؤالًا على الـMac. أجب عنه من الـMac."
 }

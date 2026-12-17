@@ -313,7 +313,7 @@ class Session {
       case MessageType.clipboard: menu.copied(new TextDecoder().decode(payload)); break;
       case MessageType.macNotice: {
         const notice = JSON.parse(new TextDecoder().decode(payload));
-        if (notice.prompt) this.notice("macOS is asking something on your Mac’s own screen that only a click there can answer.");
+        if (notice.prompt) this.notice(t("macOS is asking something on your Mac. Answer it at the Mac."));
         else if (notice.waking) this.notice(t("Your Mac is waking up…"));
         else this.notice(null);
         break;

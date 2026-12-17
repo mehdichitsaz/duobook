@@ -392,5 +392,6 @@
  "No microphone was found on this device.": "Ingen mikrofon hittades på den här enheten.",
  "The microphone couldn’t start. Try turning on Mac Microphone again.": "Mikrofonen kunde inte starta. Prova att slå på Mac-mikrofon igen.",
  "Mac Microphone": "Mac-mikrofon",
- "In DuoBook Host on your Mac, open Screen & Privacy and click Set Up next to “iPhone microphone”. Your Mac asks for its password, only this once.": "Öppna Skärm och integritet i DuoBook Host på din Mac och klicka på Ställ in bredvid ”iPhone-mikrofon”. Din Mac frågar efter sitt lösenord, bara den här gången."
+ "In DuoBook Host on your Mac, open Screen & Privacy and click Set Up next to “iPhone microphone”. Your Mac asks for its password, only this once.": "Öppna Skärm och integritet i DuoBook Host på din Mac och klicka på Ställ in bredvid ”iPhone-mikrofon”. Din Mac frågar efter sitt lösenord, bara den här gången.",
+ "macOS is asking something on your Mac. Answer it at the Mac.": "macOS frågar något på din Mac. Svara vid Macen."
 }
