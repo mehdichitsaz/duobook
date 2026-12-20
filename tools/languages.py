@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://getduobook.com/"
-PAGES = {"": ("1.0", "2026-12-17"), "mac/": ("0.9", "2026-12-20"), "web/": ("0.8", "2026-12-17"),
+PAGES = {"": ("1.0", "2026-12-20"), "mac/": ("0.9", "2026-12-20"), "web/": ("0.8", "2026-12-17"),
          "support/": ("0.7", "2026-12-20"), "router/": ("0.5", "2026-12-15"), "privacy/": ("0.3", "2026-12-20")}
 # folder: (language tag, its own name)
 LANGUAGES = {"": ("en", "English"), "fr/": ("fr", "Français"), "fr-ca/": ("fr-CA", "Français (Canada)"), "es/": ("es", "Español"),
