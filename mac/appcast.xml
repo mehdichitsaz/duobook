@@ -4,6 +4,22 @@
         <title>DuoBook Host</title>
         <link>https://mehdichitsaz.github.io/duobook/mac/</link>
         <item>
+            <title>2.1.3</title>
+            <pubDate>Tue, 22 Dec 2026 00:16:18 -0500</pubDate>
+            <link>https://getduobook.com/mac/</link>
+            <sparkle:version>2612220014</sparkle:version>
+            <sparkle:shortVersionString>2.1.3</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://mehdichitsaz.github.io/duobook/downloads/updates/DuoBook-Host-2.1.3.zip" length="7656523" type="application/octet-stream" sparkle:edSignature="+QUl9xgn4XrHyH953d46/odEUYaB/y0eN5l0JP9+TBC4PUPqwB4e/1JEKeiwac6UFcYHLb419bkz47Wym+SlAw=="/>
+            <sparkle:deltas>
+                <enclosure url="https://mehdichitsaz.github.io/duobook/downloads/updates/DuoBook%20Host2612220014-2612200900.delta" sparkle:deltaFrom="2612200900" length="383726" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="NWWRsMdezWk4LrdMrV1x9yw915n6w9U7skCpBRbtYXBEAPVA7/pFOWAgW9DybP+fTI21yg6ejJnTduj1L18XDg=="/>
+                <enclosure url="https://mehdichitsaz.github.io/duobook/downloads/updates/DuoBook%20Host2612220014-2612192349.delta" sparkle:deltaFrom="2612192349" length="484142" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="jLAWer/34jCJjiNMvRaHuv4waeN7Abkd6k2YED1SaRzBMOUyre6NpJa87HI1e5o0cACU93ilHlw7+gYBgcGcAw=="/>
+                <enclosure url="https://mehdichitsaz.github.io/duobook/downloads/updates/DuoBook%20Host2612220014-2612171004.delta" sparkle:deltaFrom="2612171004" length="522134" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="+S5xDhkUL/TB1Im+NXxSKYwJ0R/Mpq7xeRXFaUOtSfAOfqXOQbsBH0yq/qzJdkrDzYPofOsIXVaDW4VzuhlaAA=="/>
+                <enclosure url="https://mehdichitsaz.github.io/duobook/downloads/updates/DuoBook%20Host2612220014-2612151059.delta" sparkle:deltaFrom="2612151059" length="3230022" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="+q9aVGWm/paFFU5wxBK823kcjtyr8kQWypN1OPNw0pxMiItJQhz6K7uozFIIotM9hCb+y0dv1OlL26EZRiXQAw=="/>
+                <enclosure url="https://mehdichitsaz.github.io/duobook/downloads/updates/DuoBook%20Host2612220014-2612131154.delta" sparkle:deltaFrom="2612131154" length="3372022" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="lxOWeohn50Hr22nqmsEhleNfIlu2ug3Cj4xssileUdVXx38dGub3gPqtcvmFz9zEQpswFvI05LGtV0qtnvI7DQ=="/>
+            </sparkle:deltas>
+        </item>
+        <item>
             <title>2.1.2</title>
             <pubDate>Sun, 20 Dec 2026 09:01:58 -0500</pubDate>
             <link>https://getduobook.com/mac/</link>
@@ -33,22 +49,6 @@
                 <enclosure url="https://mehdichitsaz.github.io/duobook/downloads/updates/DuoBook%20Host2612192349-2612131154.delta" sparkle:deltaFrom="2612131154" length="3319982" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="NsSJjkkz/FuJhLgXbTV7mw7p+iYcxIS4crSevoafCS4qQokq5e5DAqD82+diLJa4XIxtnK63rUsvUop7I4SRCA=="/>
                 <enclosure url="https://mehdichitsaz.github.io/duobook/downloads/updates/DuoBook%20Host2612192349-2612111307.delta" sparkle:deltaFrom="2612111307" length="3326946" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="C5LCiztCNgpuy4oPGuSW2D5zbZHRVHYbFOmA4fLLYnrI3ac5ckpV4hB6aVQaQyBROJMSA4Fri/TmAm/N3psVBA=="/>
                 <enclosure url="https://mehdichitsaz.github.io/duobook/downloads/updates/DuoBook%20Host2612192349-2612061141.delta" sparkle:deltaFrom="2612061141" length="3372054" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="OiNbazoxERjCwbxCP7pZUKB4DCfySHIgW8b2aGwOFvtZDz1+8O6uWld6Odat7/YWJhVZ3qlPNhhoEku6s0WfDQ=="/>
-            </sparkle:deltas>
-        </item>
-        <item>
-            <title>2.1</title>
-            <pubDate>Thu, 17 Dec 2026 10:06:21 -0500</pubDate>
-            <link>https://getduobook.com/mac/</link>
-            <sparkle:version>2612171004</sparkle:version>
-            <sparkle:shortVersionString>2.1</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <enclosure url="https://mehdichitsaz.github.io/duobook/downloads/updates/DuoBook-Host-2.1.zip" length="7596723" type="application/octet-stream" sparkle:edSignature="3f4bxJnDEvqdpx7xSUgnXWcvYS7VekNrH+lbnlvKU0aRex4xmvOFvp5ceXBy38Q4S0h49odwH1MSeiNuM4EkDg=="/>
-            <sparkle:deltas>
-                <enclosure url="https://mehdichitsaz.github.io/duobook/downloads/updates/DuoBook%20Host2612171004-2612151059.delta" sparkle:deltaFrom="2612151059" length="3145026" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="RCxQ3Z20UXDf9uTMNIrJKuyT5r9NS3dRXlrHlEoWTIJ0Vgun/+aP8UPIZGkUyqvVpyNkCFh0L3vp9fzfphvRCA=="/>
-                <enclosure url="https://mehdichitsaz.github.io/duobook/downloads/updates/DuoBook%20Host2612171004-2612131154.delta" sparkle:deltaFrom="2612131154" length="3289118" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="z4a+/cNJKc9ssuSflcpKWg2DR1sdK4MX0DEyX/afF7sUDnhJrsGQ67jUl7uT2+9IXRG//lPJB/x02UyPO1qRAQ=="/>
-                <enclosure url="https://mehdichitsaz.github.io/duobook/downloads/updates/DuoBook%20Host2612171004-2612111307.delta" sparkle:deltaFrom="2612111307" length="3302894" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="/Gk6etoIvl8IHyksqekbXSoRf9Ms3THDHxUIDIxPaX3nb4n1zNj6069RCOvTvlzRbKrae09V5gKCdcaJvI2dCg=="/>
-                <enclosure url="https://mehdichitsaz.github.io/duobook/downloads/updates/DuoBook%20Host2612171004-2612061141.delta" sparkle:deltaFrom="2612061141" length="3344914" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="nprWKXBhQctnLfM9uIPObQxtk5mkOxOmXF9GnOiiro8jyByhHhiMWeEw9TU3S9DEgso3s1rntc7Q2REZmCb0Bg=="/>
-                <enclosure url="https://mehdichitsaz.github.io/duobook/downloads/updates/DuoBook%20Host2612171004-2612030920.delta" sparkle:deltaFrom="2612030920" length="3473698" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="XpJGLwjpaWdGBGxXnbk2HteHRWRV3yksvOIfpzCM9kdj04+lcSiXjEJbnGEHOOV5lT/0nPJ/j1UDi+PZANloDg=="/>
             </sparkle:deltas>
         </item>
     </channel>
