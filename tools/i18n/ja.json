@@ -248,6 +248,8 @@
  "With DuoBook Host 1.1, your iPhone shows the Mac’s lock screen: type your Mac’s password on DuoBook’s keyboard and press return. It works away from home too. With an older DuoBook Host, unlock it at the Mac (password, Touch ID, or Apple Watch); {update DuoBook Host} to unlock from your iPhone.": "DuoBook Host 1.1以降では、iPhoneにMacのロック画面が表示されます。DuoBookのキーボードでMacのパスワードを入力し、returnキーを押してください。外出先でも使えます。それより古いDuoBook Hostの場合は、Mac本体でロックを解除してください（パスワード、Touch ID、Apple Watch）。iPhoneから解除するには、{DuoBook Hostをアップデート}してください。",
  "Can I type emoji or other languages?": "絵文字やほかの言語も入力できますか？",
  "Yes. Tap the … button → Type text, and use the iPhone’s own keyboard, including dictation. A Bluetooth keyboard paired with the iPhone types on the Mac too.": "はい。「… → テキストを入力」をタップすると、音声入力も含めてiPhoneのキーボードが使えます。iPhoneとペアリングしたBluetoothキーボードでも、Macに入力できます。",
+ "My Bluetooth keyboard doesn’t type on the Mac": "BluetoothキーボードでMacに入力できません",
+ "On your iPhone, go to Settings → Accessibility → Keyboards & Typing and turn off Full Keyboard Access. That setting uses the keyboard to control the iPhone itself, so its keys don’t reach your Mac.": "iPhoneで「設定」→「アクセシビリティ」→「キーボードと入力」を開き、「フルキーボードアクセス」をオフにしてください。この設定では、キーボードがiPhone自体の操作に使われるため、キー入力がMacに届きません。",
  "Where do photos and files I send go?": "送った写真やファイルはどこに保存されますか？",
  "Into the Mac’s Downloads folder. Use … → Photos & Videos or Files.": "Macの「ダウンロード」フォルダです。「… → 写真とビデオ / ファイル」から送れます。",
  "Is it secure?": "安全ですか？",

@@ -248,6 +248,8 @@
  "With DuoBook Host 1.1, your iPhone shows the Mac’s lock screen: type your Mac’s password on DuoBook’s keyboard and press return. It works away from home too. With an older DuoBook Host, unlock it at the Mac (password, Touch ID, or Apple Watch); {update DuoBook Host} to unlock from your iPhone.": "עם DuoBook Host 1.1, ה‑iPhone מציג את מסך הנעילה של ה‑Mac: יש להקליד את הסיסמה של ה‑Mac במקלדת של DuoBook וללחוץ על Return. זה עובד גם מחוץ לבית. עם גרסה ישנה יותר של DuoBook Host, פותחים את הנעילה ב‑Mac עצמו (סיסמה, Touch ID או Apple Watch); {יש לעדכן את DuoBook Host} כדי לפתוח מה‑iPhone.",
  "Can I type emoji or other languages?": "אפשר להקליד אמוג׳י או בשפות אחרות?",
  "Yes. Tap the … button → Type text, and use the iPhone’s own keyboard, including dictation. A Bluetooth keyboard paired with the iPhone types on the Mac too.": "כן. יש להקיש על ״… ← הקלדת טקסט״ ולהשתמש במקלדת של ה‑iPhone, כולל הכתבה. גם מקלדת Bluetooth שמוצמדת ל‑iPhone מקלידה ב‑Mac.",
+ "My Bluetooth keyboard doesn’t type on the Mac": "מקלדת ה‑Bluetooth שלי לא מקלידה ב‑Mac",
+ "On your iPhone, go to Settings → Accessibility → Keyboards & Typing and turn off Full Keyboard Access. That setting uses the keyboard to control the iPhone itself, so its keys don’t reach your Mac.": "ב‑iPhone, יש לעבור אל הגדרות ← נגישות ← מקלדות והקלדה ולכבות את ״גישה מלאה מהמקלדת״. ההגדרה הזו משתמשת במקלדת כדי לשלוט ב‑iPhone עצמו, ולכן ההקשות לא מגיעות ל‑Mac.",
  "Where do photos and files I send go?": "לאן מגיעים התמונות והקבצים ששולחים?",
  "Into the Mac’s Downloads folder. Use … → Photos & Videos or Files.": "לתיקיית ״הורדות״ ב‑Mac. יש להשתמש ב״… ← תמונות וסרטונים / קבצים״.",
  "Is it secure?": "זה בטוח?",
